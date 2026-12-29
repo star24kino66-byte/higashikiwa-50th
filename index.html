@@ -1340,7 +1340,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 [data-theme="minecraft"] .co-all,[data-theme="minecraft"] .tier-h{color:#14223f;}
 
 /* スピードコンテスト */
-#speedSection{order:5;} #page-top.has-speed #speedSection{order:2;} #page-top.has-speed.has-games #speedSection{order:2;}
 .sr-lead{font-size:15px;line-height:1.8;color:#3a465f;margin:0;} .sr-note{margin:18px 0 0;font-size:13px;line-height:1.7;color:#58637c;}
 .sr-state{display:inline-block;margin-bottom:12px;padding:5px 13px;border-radius:6px;background:#d61f77;color:#fff;font-size:13.5px;font-weight:700;} .sr-state.final{background:#1a3260;color:#ffd95a;font-size:15px;}
 .sr-now{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:13px 14px;border-radius:12px;color:#fff;background:radial-gradient(circle at 92% 0,rgba(224,36,127,.5),transparent 55%),linear-gradient(120deg,#0b1730,#1a3260);} .sr-live{flex:0 0 auto;padding:3px 9px;border-radius:5px;background:#d61f77;font-size:12.5px;font-weight:700;animation:srLive 1.6s ease-in-out infinite;} @keyframes srLive{50%{opacity:.55;}}
@@ -1355,6 +1354,18 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .sp-two{display:flex;gap:10px;margin-bottom:10px;} .sp-two label{position:relative;flex:1;min-width:0;font-size:14px;font-weight:700;color:#1a3260;} .sp-two input{display:block;width:100%;height:66px;margin-top:4px;padding:4px 50px 4px 12px;border:2px solid #1a3260;border-radius:11px;font-family:var(--f-num);font-size:34px !important;font-weight:700;color:#16264a;background:#fff;} .sp-two small{position:absolute;right:11px;bottom:12px;font-size:13px;color:#58637c;font-weight:500;}
 .sp-hide{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;color:#33405c;} .sp-hide input{width:22px;height:22px;} .sp-msg{margin-bottom:10px;padding:11px 13px;border-radius:9px;background:#e7f6ec;color:#14532d;font-size:15px;line-height:1.6;} .sp-msg.ng{background:#fdecef;color:#9b1c3b;} #speedAdmin .admin-form-row select,#speedAdmin .admin-form-row input{font-size:16px;min-height:48px;} #speedAdmin #spSave{min-height:56px;font-size:18px;}
 [data-theme="minecraft"] #page-speed .wrap>#speedPageBody{padding:16px;background:#eef1e6;border:3px solid #2b2b2b;} @media(prefers-reduced-motion:reduce){.sr-live{animation:none;}}
+
+/* スマホの下のメニュー：画面から浮いた丸いバー。後ろの内容がうっすら透ける */
+@media(max-width:700px){
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
+  .page-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom)*.6);width:auto;max-width:520px;margin:0 auto !important;padding:5px;gap:0;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(10,20,44,.84);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 26px rgba(6,14,36,.38),0 2px 6px rgba(6,14,36,.25);}
+  .page-nav-btn{min-width:0;min-height:54px;padding:5px 0 4px;border-radius:99px;color:rgba(255,255,255,.86);font-size:11px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent;} .page-nav-btn:active{background:rgba(255,255,255,.1);}
+  .page-nav-btn.on{background:rgba(255,255,255,.17);color:#fff;} .page-nav-btn.on .ic{color:#ffd95a;}
+  .demo-bar{bottom:calc(88px + env(safe-area-inset-bottom)*.6);} .is-demo body{padding-bottom:160px;}
+  [data-theme="minecraft"] .page-nav{padding:4px;} [data-theme="minecraft"] .page-nav-btn{font-size:10.5px;}
+}
+@media(max-width:350px){.page-nav{left:6px;right:6px;} .page-nav-btn{font-size:10px;}}
+@media(max-width:380px){.demo-bar>span{display:none;} .ph-t{font-size:26px;}}
 </style>
 </head>
 <body>
@@ -1386,6 +1397,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
   <button class="page-nav-btn on" onclick="switchPage(this,'top')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> トップ</button>
   <button class="page-nav-btn" onclick="switchPage(this,'cheer')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg></span> 応援</button>
   <button class="page-nav-btn" onclick="switchPage(this,'photo')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg></span> フォト</button>
+  <button class="page-nav-btn" onclick="switchPage(this,'speed')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span> スピード</button>
   <button class="page-nav-btn" onclick="switchPage(this,'players')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span> 選手紹介</button>
   <button class="page-nav-btn" onclick="openAdminLogin()"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span> 設定</button>
 </nav>
@@ -1472,12 +1484,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
   <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openModal('games')">すべての試合結果を見る</button>
 </div>
 
-
-<!-- スピードコンテスト -->
-<div class="sc" id="speedSection">
-  <div class="sl">スピードコンテスト</div>
-  <div id="speedTopBody"></div>
-</div>
 
 <div class="admin-entry" style="display:none;" onclick="openAdminLogin()">🔒 管理者ログイン</div>
 
@@ -1629,7 +1635,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 <!-- スピードコンテスト -->
 <div class="page-view" id="page-speed">
 <div class="wrap" style="padding-top:.4rem;">
-  <button type="button" class="ph-back" onclick="switchPageByName('top')">← トップへもどる</button>
   <header class="ph"><span class="ph-en">SPEED CONTEST</span><h2 class="ph-t">スピードコンテスト</h2><p class="ph-lead">球速とスイング、学年別の順位表</p></header>
   <div id="speedPageBody" style="margin-top:1.5rem;"></div>
 </div>
@@ -9668,17 +9673,6 @@ function spLatestHtml(){
   return `<div class="sr-now"><span class="sr-live">速報</span><span class="sr-now-who"><b>${esc(r.name)}</b><small>${spGradeLabel(r.grade)}・${esc(r.team||'')}</small></span>${['pitch','swing'].filter(k=>r[k]!=null).map(k=>`<span class="sr-now-v"><small>${SP_KIND[k]}</small>${spNum(r[k])}</span>`).join('')}</div>`;
 }
 const spGrades=()=>[6,5,4,3,2,1,0].filter(g=>g>0||SPEED.some(r=>Number(r.grade)===0));
-// トップページ：最新の記録と、学年ごとの1位
-function renderSpeedTop(){
-  const el=document.getElementById('speedTopBody'), top=document.getElementById('page-top'); if(!el) return;
-  top.classList.toggle('has-speed',spOpen()&&SPEED_STATUS==='live');
-  if(!spOpen()){ el.innerHTML='<p class="sr-lead">球速とスイング速度を測って、学年ごとに表彰します。大会当日、ここで速報と順位をお届けします。</p>'; return; }
-  const max=Math.max(1,...speedRank(_spKind).map(x=>x.v));
-  el.innerHTML=spLatestHtml()+spTabs()+`<div class="sr-h">学年ごとの1位${SPEED_STATUS==='final'?'（最終結果）':''}</div><ul class="sr-list first">`+spGrades().map(g=>{
-    const l=speedRank(_spKind,g).filter(x=>x.rank===1); if(!l.length) return `<li class="sr none"><span class="sr-g">${spGradeLabel(g)}</span><span class="sr-who"><small>まだ記録がありません</small></span></li>`;
-    return l.map(x=>`<li class="sr"><span class="sr-g">${spGradeLabel(g)}</span><span class="sr-who"><b>${esc(x.r.name)}</b><small>${esc(x.r.team||'')}</small><i style="width:${Math.round(x.v/max*100)}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`).join('');
-  }).join('')+'</ul><button type="button" class="more-btn" onclick="switchPageByName(\'speed\')">学年別の順位表を見る</button>';
-}
 // 順位表のページ
 function renderSpeedPage(){
   const el=document.getElementById('speedPageBody'); if(!el) return;
@@ -9700,7 +9694,7 @@ function renderSpeedPage(){
     ${body}<p class="sr-note">何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さは同じ順位です。</p>`;
   if(f){ const i=document.getElementById('spFindInput'); i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} }
 }
-function renderSpeedAll(){ renderSpeedTop(); renderSpeedPage(); renderSpeedAdmin(); }
+function renderSpeedAll(){ renderSpeedPage(); renderSpeedAdmin(); }
 
 /* ---- 記録の入力（運営者） ---- */
 let _spEdit=null;
