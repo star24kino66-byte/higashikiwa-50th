@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltYWFlbW1sZHFxamllYWxhcXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDQxOTcsImV4cCI6MjA5NzgyMDE5N30.x0nk9yN-SG-eVDg8qbIl4yAvw2x0YMOpZ6J7B4zXJ08';
@@ -267,7 +267,7 @@ function friendlyErrorMessage(e, fallback){
   --theme-morebtn-hover-bg:#e0e6f8;
   --theme-ubtn-bg:linear-gradient(90deg,#1a3260,#d63384);
   --theme-ubtn-text:#fff;
-  --theme-body-bg:#f4f6fa;
+  --theme-body-bg:#fff;
   --theme-hero-glow2:rgba(0,0,0,0);
   --theme-hero-ring:none;
   --theme-sc-border:#e8eaf0;
@@ -368,7 +368,7 @@ table.pl-roster .pos-cell{color:#9e1f30;font-weight:700;white-space:nowrap;}
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-body{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:var(--theme-body-bg);color:#222;min-height:100vh;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{font-family:var(--f-body);background:var(--theme-body-bg);color:#222;min-height:100vh;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .wrap{max-width:700px;margin:0 auto;padding:.8rem;}
 
 /* HERO */
@@ -867,7 +867,7 @@ img.clickable-photo{cursor:zoom-in;}
   --theme-morebtn-hover-bg:linear-gradient(135deg,#0e1830,#1a3260);
   --theme-ubtn-bg:linear-gradient(135deg,#a9811d,#e8c96b 50%,#c9a227);
   --theme-ubtn-text:#1a1200;
-  --theme-body-bg:linear-gradient(180deg,#0a1428 0%,#132a4f 140px,#f4f6fa 420px,#f4f6fa 100%);
+  --theme-body-bg:linear-gradient(180deg,#0a1428 0%,#132a4f 140px,#fff 420px,#fff 100%);
   --theme-sc-border:rgba(201,162,39,.3);
   --theme-sc-shadow:0 2px 12px rgba(201,162,39,.1),0 1px 4px rgba(0,0,0,.05);
 }
@@ -1105,7 +1105,7 @@ img{
 .hw-year{display:block;font-size:15px;font-weight:500;letter-spacing:.14em;color:#ffd95a;margin-bottom:5px;text-align:left;}
 .hw-md{display:block;font-size:50px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(180deg,#fffbe0 0%,#ffd95a 45%,#e0961a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .hw-dow{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:4px;border-radius:50%;background:#e0247f;color:#fff;font-family:inherit;font-size:17px;font-weight:700;}
-.hw-plain{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:18px;font-weight:800;line-height:1.4;white-space:normal;}
+.hw-plain{font-family:var(--f-body);font-size:18px;font-weight:800;line-height:1.4;white-space:normal;}
 .hw-place{border-left:1.5px solid rgba(240,201,79,.55);padding-left:13px;text-align:left;min-width:0;}
 .hw-label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:#ffd95a;margin-bottom:5px;}
 .hw-venue{display:block;font-size:17.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
@@ -1224,15 +1224,83 @@ img{
 .ph .ph-lead{max-width:76%;} #page-cheer .cheer-card{min-width:230px;max-width:290px;}
 @media(max-width:350px){.hero .hw-venue{font-size:14px;}}
 /* キャッチコピー */
-.hero-sub{display:flex;flex-direction:column;align-items:center;white-space:normal;padding:0;margin:.1rem 0 .55rem;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:800;}
+.hero-sub{display:flex;flex-direction:column;align-items:center;white-space:normal;padding:0;margin:.1rem 0 .55rem;font-family:var(--f-show);font-weight:800;}
 .hero-sub span{max-width:100%;} .hs-lead{font-size:min(17px,calc((100vw - 66px)/(var(--n)*1.1)));line-height:1.6;letter-spacing:.08em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .hs-main{font-size:max(17px,min(27px,calc((100vw - 66px)/((var(--n) + .5)*1.05))));line-height:1.4;letter-spacing:.04em;background:linear-gradient(180deg,#fffbe0,#ffd95a 48%,#eaa224);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.75));}
 .hs-dot{padding-left:.5em;} /* 句点の右側の余白ぶん、見た目の中心を合わせる */
 [data-theme="pastel"] .hs-main,[data-theme="minecraft"] .hs-main{background:none;color:#fff;} [data-theme="pastel"] .hs-main{filter:drop-shadow(0 2px 2px rgba(120,40,10,.75));} [data-theme="pastel"] .hs-lead{text-shadow:0 1px 4px rgba(120,40,10,.8);}
 @media(min-width:700px){.hs-lead{font-size:20px;}.hs-main{font-size:33px;}}
+
+/* =========================================================
+   文字の決まり（全ページ共通）
+   見せる言葉＝明朝 ／ 読む文字＝ゴシック ／ 数字＝Oswald
+   ========================================================= */
+:root{--f-body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic Medium','Yu Gothic',sans-serif;--f-show:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;--f-num:'Oswald','Arial Narrow',sans-serif;}
+[data-theme="minecraft"],[data-theme="minecraft"] body{--f-body:'DotGothic16',monospace;--f-show:'DotGothic16',monospace;}
+body{font-weight:500;line-height:1.6;letter-spacing:.01em;-webkit-font-smoothing:antialiased;} button,input,select,textarea{font-family:inherit;letter-spacing:inherit;}
+.ic{width:1.35em;height:1.35em;flex:0 0 auto;vertical-align:-.32em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ph-t,.sl,.hero-title,.hw-venue,.sw-msg b,.tm-name,.modal-title,.st-head>span:first-child{font-family:var(--f-show);font-weight:800;font-feature-settings:"palt";}
+.ph{padding:22px 20px 20px;} .ph-t{font-size:31px;letter-spacing:.06em;line-height:1.3;} .ph-en{font-size:12.5px;letter-spacing:.24em;} .ph-lead{font-size:14.5px;}
+.sl{font-size:22px;letter-spacing:.05em;line-height:1.35;gap:14px;margin-bottom:16px;} .sl::before{display:none;} .sl::after{content:'';flex:1;min-width:20px;height:1px;background:linear-gradient(90deg,#d9a63a,rgba(217,166,58,.12));}
+.modal-title{font-size:21px;letter-spacing:.04em;line-height:1.4;}
+.hero-title{font-size:21px;letter-spacing:.09em;} .hw-venue{font-size:19px;letter-spacing:.03em;} .hw-dow,.if-big i{font-family:var(--f-body) !important;font-weight:700;} .hw-label{font-weight:700;letter-spacing:.26em;}
+.sw-msg b{font-size:30px;letter-spacing:.2em;padding-left:.2em;} .sw-msg span{font-size:14.5px;}
+.tm-name{font-size:28px;letter-spacing:.04em;}
+.more-btn,.ubtn,.ev-btns button,.tm-tab,.post-acc>summary,.ph-back{font-weight:700;letter-spacing:.03em;}
+.ev-btns button{min-height:56px;font-size:15.5px;} .ev-btns .ic{color:#d61f77;}
+.play-game-btn{min-height:58px;border-radius:12px;font-size:17px;font-weight:700;letter-spacing:.05em;color:#14223f;background:linear-gradient(180deg,#ffe985,#ffc93c);box-shadow:0 3px 0 #c58a12,0 6px 14px rgba(150,100,0,.2);}
+.page-nav-btn .ic{margin:0 .35em 0 0;} .page-nav-btn{font-weight:700;letter-spacing:.03em;font-size:13.5px;}
+.post-acc>summary{font-size:17px;}
+.dash-card{padding:14px 8px 12px;border-radius:12px;} .dash-icon{font-size:19px;color:#ffd95a;margin-bottom:4px;line-height:1.2;} .dash-icon .ic{margin:0;} .dash-value{font-family:var(--f-num);font-size:32px;font-weight:700;letter-spacing:.01em;line-height:1.15;} .dash-label{font-size:12.5px;font-weight:700;letter-spacing:.02em;}
+[data-theme="pop"] .dash-icon{color:#2f6fed;} [data-theme="pastel"] .dash-icon,[data-theme="pastel"] .dash-label{color:#a8583c;} [data-theme="minecraft"] .dash-value{font-size:18px;}
+.if-k{font-size:13.5px;letter-spacing:.04em;gap:0;} .if-ic{background:#eef1f9;color:#1a3260;font-size:17px;} .if-ic .ic{margin:0;} .if-row .if-v{font-size:16px;}
+.cheer-to{gap:7px;} .cheer-name{font-size:14px;} .cheer-msg{font-size:15.5px;line-height:1.6;color:#22304f;} .cheer-from{font-size:12.5px;} .cheer-card{padding:11px 13px;}
+.pl-player-card .name{font-size:19px;letter-spacing:.04em;} .st-name{font-weight:700;letter-spacing:.02em;} .sp-top .sp-fixed-name{font-weight:700;letter-spacing:.03em;} .sp-top .sp-fixed-msg{font-weight:500;font-size:13px;}
+.best9-desc-item .ic{color:#c48a12;margin-right:.3em;} .notice-box{font-size:13.5px;}
+@media(max-width:700px){.page-nav-btn{font-size:12px;letter-spacing:0;} .page-nav-btn .ni{height:27px;font-size:18.5px;} .page-nav-btn .ic{margin:0;width:25px;height:25px;}}
+@media(max-width:350px){.ev-btns button{font-size:14px;padding:0 4px;} .hero .hw-venue{font-size:15px;} .play-game-btn{font-size:15.5px;} .hero-title{font-size:18px;gap:8px;}}
+[data-theme="minecraft"] .sl{font-size:16px;font-family:var(--f-show);}
+/* 協賛：上の帯は回る、白い枠は全社が並ぶ */
+.sp-top{perspective:500px;} .sp-line{display:flex;align-items:center;gap:8px;margin-bottom:1px;} .sp-top .sp-line .sp-fixed-badge{margin:0;align-self:center;} .sp-count{font-size:12px;font-weight:700;color:#6b4a00;} .sp-count b{font-family:var(--f-num);font-size:15px;}
+.sp-in.roll-in{animation:spIn .42s cubic-bezier(.2,.9,.3,1.15);} .sp-in.roll-out{animation:spOut .32s ease-in forwards;} @keyframes spIn{from{transform:translateY(105%) rotateX(-75deg);opacity:.2;}to{transform:none;opacity:1;}} @keyframes spOut{to{transform:translateY(-105%) rotateX(75deg);opacity:.2;}}
+.sp-prog{position:absolute;left:0;bottom:0;width:100%;height:4px;background:#d61f77;transform-origin:left;animation:spProg linear forwards;} @keyframes spProg{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.st-head{font-size:18px;padding:9px 16px;} .st-num{font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;} .st-num b{font-family:var(--f-num);font-size:18px;margin:0 3px;color:#ffd95a;} .st-body{display:block;}
+.st-list{display:grid;} .st-item{display:flex;align-items:center;gap:13px;width:100%;min-height:86px;padding:13px 15px;border:none;border-bottom:1px solid #efe6cb;background:none;text-align:left;color:#14223f;cursor:pointer;} .st-item:last-child{border-bottom:none;}
+.st-item .sp-logo{width:96px;height:64px;} .st-item .sp-logo.mono,.st-item>.sp-face:first-child{width:64px;height:64px;margin:0 16px;} .st-item>.sp-face:last-child{width:54px;height:54px;margin:0;}
+.st-txt{flex:1;min-width:0;} .st-txt b{display:block;font-size:17.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere;} .st-txt>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:1.55;color:#46526c;}
+.st-list.tiles{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px;padding:12px;} .tiles .st-item{flex-direction:column;justify-content:flex-start;gap:8px;padding:12px 8px;border:1px solid #efe0b0;border-radius:11px;text-align:center;} .tiles .st-item .sp-logo:not(.mono){width:100%;height:70px;box-shadow:none;} .tiles .st-txt b{font-size:14.5px;} .tiles .st-txt>span{display:none;}
+@media(prefers-reduced-motion:reduce){.sp-in.roll-in,.sp-in.roll-out,.sp-prog{animation:none;}}
+
+/* =========================================================
+   枠を減らす：区切りは「見出し・余白・細い線」。色の面は協賛と速報だけに残す
+   （ブロック柄のテーマは背景に模様があるため、枠のままにする）
+   ========================================================= */
+#spStage{margin-bottom:1.7rem;} .st-card{border:none;border-radius:14px;margin:0;background:linear-gradient(120deg,#fff8de,#ffefb8);box-shadow:none;} .st-body{padding:18px;} .st-num{font-family:var(--f-body);color:#6b5a2a;letter-spacing:0;} .st-num b{color:#d61f77;} .st-item{border-bottom:1px solid rgba(160,120,20,.22);}
+.tiles .st-item{border:none;background:#fff;} #spStage .sl .st-num{order:3;}
+.ev-btns{gap:10px;margin-bottom:2.2rem;} .ev-btns button{border:none;color:#fff;background:#1a3260;} .ev-btns #evDonationBtn{background:#d61f77;} .ev-btns .ic{color:#ffd95a;}
+.play-game-btn{margin-bottom:2.4rem;} .sw{border:none;}
+html:not([data-theme="minecraft"]) .page-view:not(#page-admin) .sc{background:none;border:none;box-shadow:none;border-radius:0;padding:0;margin-bottom:2.6rem;}
+html:not([data-theme="minecraft"]) .page-view:not(#page-admin) .uf{background:none;border:none;padding:0;margin-top:1.6rem;}
+html:not([data-theme="minecraft"]) .cheer-row-wrap{background:none;border:none;border-radius:0;padding:3px 0;margin-bottom:7px;}
+.cheer-card{border:none;border-radius:11px;background:#fdeef6;} .empty-note{background:none;border:none;} .page-view:not(#page-admin) .notice-box{border:none;border-radius:10px;} .best9-description{background:none;border:none;padding:0;margin:0 0 1rem;justify-content:flex-start;}
+.sponsor-card{border:none;border-radius:0;background:none;padding:14px 0;} .sponsor-track.is-static .sponsor-card+.sponsor-card,.is-static>.sponsor-card+.sponsor-card{border-top:1px solid var(--line);} .donor-card{border:none;background:#fdeef6;}
+:root{--line:rgba(26,50,96,.14);} .sponsor-row-wrap,.donor-row-wrap{margin-bottom:4px;}
+/* 数字の欄：箱をやめて縦の細線で区切る */
+html:not([data-theme="minecraft"]) .dash-card{background:none;box-shadow:none;border-radius:0;border-left:1px solid var(--line);padding:2px 6px;} html:not([data-theme="minecraft"]) .dash-card::before{display:none;} html:not([data-theme="minecraft"]) .dash-grid{gap:18px 0;}
+html:not([data-theme="minecraft"]) .dash-value{color:var(--theme-sl-color);} html:not([data-theme="minecraft"]) .dash-label{color:#58637c;} html:not([data-theme="minecraft"]) .dash-icon{color:#d61f77;} .dash-grid{overflow:hidden;} html:not([data-theme="minecraft"]) .dash-card{margin-left:-1px;}
+/* 大会要綱：1枚の表のように、横線だけで区切る */
+html:not([data-theme="minecraft"]) .if-grid{gap:0 18px;margin-bottom:0;} html:not([data-theme="minecraft"]) .if-tile,html:not([data-theme="minecraft"]) .if-tile.wide{min-height:0;padding:16px 2px;border:none;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:#16264a;} html:not([data-theme="minecraft"]) .if-tile::before{display:none;}
+html:not([data-theme="minecraft"]) .if-tile.wide .if-k{color:#6a7287;} html:not([data-theme="minecraft"]) .if-tile.wide .if-v{color:#16264a;font-family:var(--f-show);font-size:26px;font-weight:800;} html:not([data-theme="minecraft"]) .if-big small{color:#a87a12;} html:not([data-theme="minecraft"]) .if-big b{color:#16264a;font-size:52px;}
+.if-k .ic{color:#d61f77;} html:not([data-theme="minecraft"]) .if-ic{background:none;color:#d61f77;flex-basis:26px;height:26px;font-size:18px;} html:not([data-theme="minecraft"]) .if-list .if-row{padding:16px 2px;border-bottom:1px solid var(--line);}
+/* 選手カードは写真が主役なので影だけ弱める */
+.pl-player-card,.pl-player-card.accent-red{box-shadow:0 1px 5px rgba(16,27,48,.13);}
+.ph .ph-lead{max-width:none;padding-right:74px;} .post-acc>summary .ic{margin-right:.35em;color:#d61f77;} .post-acc>summary>span{white-space:nowrap;}
+.if-big i{color:#fff;} html:not([data-theme="minecraft"]) .ph+.sc,html:not([data-theme="minecraft"]) .dn-panel+.sc{margin-top:1.9rem;} #spStage{margin-top:.5rem;}
 </style>
 </head>
 <body>
+<!-- 線画アイコン（絵文字は端末ごとに見た目が変わるため、サイト側で用意する） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4.2h3.2L16 19V5.2L7.2 10z"/><path d="M8 14.5l1.2 5h2.6l-1-4"/><path d="M18.8 9.2a4 4 0 0 1 0 5.8"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-2.6h6L16.5 8h4v11.5h-17z"/><circle cx="12" cy="13.3" r="3.7"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M6.3 5.6c3 3.6 3 9.2 0 12.8M17.7 5.6c-3 3.6-3 9.2 0 12.8"/><path d="M7.5 9.3l1.8-.6M7.5 14.7l1.8.6M16.5 9.3l-1.8-.6M16.5 14.7l-1.8.6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h2.5M11 12h9M4 17h7M15.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.7" cy="12" r="2.2"/><circle cx="13.2" cy="17" r="2.2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M14 3.5V8h4.5M9 12h6.5M9 15.8h6.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5C5.5 15.2 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.2A4.3 4.3 0 0 1 20.5 9c0 3-2 6.2-8.5 10.5z"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M5 20.5V4h9v16.5M14 9.5h5v11M3 20.5h18"/><path d="M8 8h3M8 12h3M8 16h3M16.5 13v0M16.5 16.5v0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8 9h8M8 12.3h5"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M4 11h3.5v9H4zM7.5 11.5L11.5 4c2 0 2.6 1.5 2.2 3.2L13 10h5.7c1.3 0 1.9 1 1.6 2.2l-1.6 6.3c-.3 1-1 1.5-2 1.5H7.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12C5 8 8.2 6 12 6s7 2 9.2 6c-2.2 4-5.4 6-9.2 6s-7-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.3-4 2.7-6 6-6s5.7 2 6 6M15 5.6a3.2 3.2 0 0 1 0 6M17 14c2.4.6 3.8 2.4 4 5.5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4.5-5-6.5-8.2-6.5-11a6.5 6.5 0 0 1 13 0c0 2.8-2 6-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.8c0 3.3 1.2 5 3.7 5M17 6h3.2c0 3.3-1.2 5-3.7 5M12 15v3.5M8 20h8"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M9.3 10.5L6 3.5M14.7 10.5L18 3.5M10.5 3.5l1.5 4 1.5-4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z"/><path d="M4 6.5l8 6.5 8-6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.5 2"/></symbol><symbol id="i-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M8.5 7.5l3.5 5 3.5-5M12 12.5V17M9 12.8h6M9 15h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-2.8 7.3-7 9-4.2-1.7-7-4.5-7-9V6z"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6 16.5V19M18 16.5V19"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/></symbol></defs></svg>
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
 <!-- 写真拡大Lightbox -->
@@ -1256,11 +1324,11 @@ img{
 
 <!-- PAGE NAV（常時表示） -->
 <nav class="page-nav" style="max-width:700px;margin:var(--sp-top-height) auto .4rem;">
-  <button class="page-nav-btn on" onclick="switchPage(this,'top')"><span class="ni">🏠</span> トップ</button>
-  <button class="page-nav-btn" onclick="switchPage(this,'cheer')"><span class="ni">📣</span> 応援</button>
-  <button class="page-nav-btn" onclick="switchPage(this,'photo')"><span class="ni">📸</span> フォト</button>
-  <button class="page-nav-btn" onclick="switchPage(this,'players')"><span class="ni">⚾</span> 選手紹介</button>
-  <button class="page-nav-btn" onclick="openAdminLogin()"><span class="ni">⚙️</span> 設定</button>
+  <button class="page-nav-btn on" onclick="switchPage(this,'top')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> トップ</button>
+  <button class="page-nav-btn" onclick="switchPage(this,'cheer')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg></span> 応援</button>
+  <button class="page-nav-btn" onclick="switchPage(this,'photo')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg></span> フォト</button>
+  <button class="page-nav-btn" onclick="switchPage(this,'players')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span> 選手紹介</button>
+  <button class="page-nav-btn" onclick="openAdminLogin()"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span> 設定</button>
 </nav>
 <!-- TOP PAGE -->
 <div class="page-view on" id="page-top">
@@ -1291,44 +1359,44 @@ img{
 
 <!-- 大会要綱・寄付協賛への入口 -->
 <div class="ev-btns" id="eventCard">
-  <button type="button" onclick="switchPageByName('info');window.scrollTo(0,0);">📋 大会要綱を見る</button>
-  <button type="button" id="evDonationBtn" onclick="switchPageByName('donation');window.scrollTo(0,0);">💰 寄付・協賛を見る</button>
+  <button type="button" onclick="switchPageByName('info');window.scrollTo(0,0);"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>大会要綱を見る</button>
+  <button type="button" id="evDonationBtn" onclick="switchPageByName('donation');window.scrollTo(0,0);"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>寄付・協賛を見る</button>
 </div>
 
 <!-- 遊んでみるボタン -->
-<button class="play-game-btn" onclick="openGameModal()">⚾ ホームランチャレンジで遊ぶ</button>
+<button class="play-game-btn" onclick="openGameModal()"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>ホームランチャレンジで遊ぶ</button>
 
 <!-- DASHBOARD -->
 <div class="sc" id="dashboardSection" style="display:none;">
   <div class="sl">大会の盛り上がり</div>
   <div class="dash-grid">
     <div class="dash-card" id="dashTeams">
-      <div class="dash-icon">⚾</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></div>
       <div class="dash-value" id="dashTeamsVal">---</div>
       <div class="dash-label">参加チーム</div>
     </div>
     <div class="dash-card" id="dashSponsors">
-      <div class="dash-icon">🏢</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-bldg"/></svg></div>
       <div class="dash-value" id="dashSponsorsVal">---</div>
       <div class="dash-label">協賛企業・団体</div>
     </div>
     <div class="dash-card" id="dashMessages">
-      <div class="dash-icon">💬</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
       <div class="dash-value" id="dashMessagesVal">---</div>
       <div class="dash-label">応援メッセージ</div>
     </div>
     <div class="dash-card" id="dashPhotos">
-      <div class="dash-icon">📸</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg></div>
       <div class="dash-value" id="dashPhotosVal">---</div>
       <div class="dash-label">投稿フォト数</div>
     </div>
     <div class="dash-card" id="dashPhotoLikes">
-      <div class="dash-icon">👍</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-thumb"/></svg></div>
       <div class="dash-value" id="dashPhotoLikesVal">---</div>
       <div class="dash-label">フォトいいね数</div>
     </div>
     <div class="dash-card" id="dashAccess">
-      <div class="dash-icon">👀</div>
+      <div class="dash-icon"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></div>
       <div class="dash-value" id="dashAccessVal">---</div>
       <div class="dash-label">アクセス数</div>
     </div>
@@ -1379,7 +1447,7 @@ img{
       </div>
     </div>
     <div class="uf" id="cheerFormCard">
-      <details class="post-acc" open><summary>💬 応援メッセージを送る</summary>
+      <details class="post-acc" open><summary><span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>応援メッセージを送る</span></summary>
       <div id="cheerDeadlineNotice" style="display:none;" class="deadline-notice"></div>
       <div id="cheerFormFields">
         <div class="notice-box" style="margin-bottom:.6rem;">
@@ -1438,14 +1506,14 @@ img{
   <!-- 期間中コンテンツ -->
   <div id="photoInPeriod">
     <div class="best9-description">
-      <span class="best9-desc-item">🏅 <b>運営が選んだ6枚</b></span>
+      <span class="best9-desc-item"><svg class="ic" aria-hidden="true"><use href="#i-medal"/></svg><b>運営が選んだ6枚</b></span>
       <span class="best9-desc-sep">＋</span>
-      <span class="best9-desc-item">👍 <b>みんなが選んだ3枚</b></span>
+      <span class="best9-desc-item"><svg class="ic" aria-hidden="true"><use href="#i-thumb"/></svg><b>みんなが選んだ3枚</b></span>
     </div>
     <div id="best9Grid"></div>
     <button class="more-btn" id="photoMoreBtn" style="display:none;" onclick="openModal('photo')">すべての投稿写真を見る</button>
   <div class="uf">
-    <details class="post-acc" open><summary>📸 写真を投稿する</summary>
+    <details class="post-acc" open><summary><span><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg>写真を投稿する</span></summary>
     <div id="photoDeadlineNotice" style="display:none;" class="deadline-notice"></div>
     <div id="photoPeriodNotice" style="display:none;" class="notice-box">⏰ フォトベスト9の受付期間外です。</div>
     <div id="photoFormFields">
@@ -3109,7 +3177,7 @@ const BG=(()=>{
   let cv,cx,raf=0,last=0,clock=0,scale=1,S=null,ac=null,crowd=[],stars=[],parts=[],muted=false,noise=null,low=false;
   try{ muted=localStorage.getItem(SKEY)==='1'; low=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const FONT="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif", NUM="'Oswald','Arial Narrow',sans-serif";
+  const FONT="'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif", NUM="'Oswald','Arial Narrow',sans-serif";
   for(let i=0;i<330;i++) crowd.push({x:rnd(0,W),y:rnd(150,FENCE-22),c:pick(['#ff5fb0','#ffd95a','#fff','#7fb2ff','#d8dff0','#ff8fc6','#3d5a94']),p:rnd(0,6.3)});
   for(let i=0;i<46;i++) stars.push([rnd(0,W),rnd(0,120),rnd(.4,1.3)]);
 
@@ -4378,6 +4446,7 @@ function startSpBanner(){
     return;
   }
   _spIdx=0;
+  renderSpStage(sponsors);
   showSpSlide(sponsors);
 }
 // 上部協賛バナーは掲載企業ごとにメッセージの長さが違い、実際の高さが変動する。
@@ -4396,22 +4465,26 @@ function _syncSpTopHeight(){
 }
 window.addEventListener('resize', ()=>{ _syncSpTopHeight(); });
 
-// 上の帯とトップの大きな枠に、同じ企業を8秒ずつ順番に出す。
-// 大きな枠は全社ぶんを同じ場所に重ねておき、切り替わっても高さ（下の並び）が動かないようにする
-function showSpSlide(sponsors){
-  const top=document.getElementById('spTopBanner'), stage=document.getElementById('spStage'), k=_spIdx%sponsors.length, d=sponsors[k];
-  _spCurrentId=d.id;
-  top.innerHTML=`<span class="sp-in">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-fixed-badge">特別協賛</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>`;
-  top.classList.remove('fade-out'); top.classList.add('fade-in');
+// トップの白い枠：特別協賛の全社をいつも並べて見せる（1社なら大きく、5社以上はタイル状）
+function renderSpStage(sponsors){
+  const stage=document.getElementById('spStage'), n=sponsors.length;
   stage.style.display='';
-  stage.innerHTML=`<div class="st-card"><div class="st-head"><span>特別協賛</span>${sponsors.length>1?'<span class="st-dots" aria-hidden="true">'+sponsors.map((_,i)=>'<i'+(i===k?' class="on"':'')+'></i>').join('')+'</span>':''}</div><div class="st-body">${sponsors.map((x,i)=>`<div class="st-slide${i===k?' on'+(sponsors.length>1?' sw-in':''):''}">${spDetailHtml(x)}</div>`).join('')}</div></div>`;
+  stage.innerHTML=`<div class="sl">特別協賛${n>1?`<span class="st-num">全<b>${n}</b>社</span>`:''}</div><div class="st-card">${n===1?`<div class="st-body">${spDetailHtml(sponsors[0])}</div>`
+    :`<div class="st-list${n>=5?' tiles':''}">${sponsors.map(d=>`<button type="button" class="st-item" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${d.logo?spLogoHtml(d):(spFaceHtml(d)||spLogoHtml(d))}<span class="st-txt"><b>${esc(d.name)}</b><span>${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${d.logo&&n<5?spFaceHtml(d):''}</button>`).join('')}</div>`}</div>`;
+}
+// 上の金色の帯：1社ずつ、下から上へくるっと回して入れ替える。何社目かと残り時間の線も出す
+const SP_TURN=5500;
+function showSpSlide(sponsors){
+  const top=document.getElementById('spTopBanner'), n=sponsors.length, k=_spIdx%n, d=sponsors[k];
+  _spCurrentId=d.id;
+  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>${n>1?`<span class="sp-prog" style="animation-duration:${SP_TURN}ms"></span>`:''}`;
   _syncSpTopHeight();
   if(_spTimer) clearTimeout(_spTimer);
-  if(sponsors.length===1) return; // 1社だけなら切り替え不要
+  if(n===1) return; // 1社だけなら回さない
   _spTimer=setTimeout(()=>{
-    top.classList.remove('fade-in'); top.classList.add('fade-out');
-    setTimeout(()=>{ _spIdx++; showSpSlide(sponsors); },600);
-  },8000);
+    const el=top.querySelector('.sp-in'); if(el) el.className='sp-in roll-out';
+    _spTimer=setTimeout(()=>{ _spIdx++; showSpSlide(sponsors); },320);
+  },SP_TURN);
 }
 
 function openVisitorEdit(){
@@ -8279,8 +8352,9 @@ function formatInfoValue(val){
     return `<div style="${style}">${esc(line)}</div>`;
   }).join('');
 }
-const INFO_ICONS=[['日','📅'],['会場','📍'],['チーム','👥'],['方式','🏆'],['主催','🏠'],['後援','🤝'],['協賛','🎁'],['表彰','🥇'],['問い合わせ','✉️'],['受付','🕗'],['時間','🕗'],['参加費','💴'],['保険','🛡️'],['駐車','🅿️'],['ルール','📖'],['審判','🧢']];
-function infoIcon(k){ const h=INFO_ICONS.find(x=>String(k).includes(x[0])); return h?h[1]:'⚾'; }
+const INFO_ICONS=[['日','cal'],['会場','pin'],['チーム','team'],['方式','cup'],['主催','home'],['後援','heart'],['協賛','bldg'],['表彰','medal'],['問い合わせ','mail'],['受付','clock'],['時間','clock'],['参加費','yen'],['保険','shield'],['駐車','car'],['ルール','book'],['審判','team']];
+function icon(k){ return '<svg class="ic" aria-hidden="true"><use href="#i-'+k+'"/></svg>'; }
+function infoIcon(k){ const h=INFO_ICONS.find(x=>String(k).includes(x[0])); return icon(h?h[1]:'ball'); }
 function infoValueHtml(v){ const t=String(v==null?'':v).trim(); return /^(調整中|準備中|未定|（未設定）|)$/.test(t)?'<span class="if-wait">'+esc(t.replace(/[（）]/g,'')||'調整中')+'</span>':formatInfoValue(v); }
 // 大会要綱：開催日と会場を大きく、短い項目はタイル、残りは一覧で表示する
 function renderTournamentInfo(items){
@@ -8301,7 +8375,7 @@ function renderTournamentInfo(items){
   });
   if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
   const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
-  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?'⚾':infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'');
+  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'');
 }
 
 /* ---------- 対戦チームアコーディオン ---------- */
