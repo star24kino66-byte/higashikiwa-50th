@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=8"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=9"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -9437,7 +9437,7 @@ const spGrades=()=>[6,5,4,3,2,1,0].filter(g=>g>0||SPEED.some(r=>Number(r.grade)=
 // 順位表のページ
 function renderSpeedPage(){
   const el=document.getElementById('speedPageBody'); if(!el) return;
-  if(!spOpen()){ el.innerHTML='<div class="sw"><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-msg" role="status"><b>準備中</b><span>大会当日、測ったその場で<br>速報と順位をお届けします</span></div></div><p class="sr-lead" style="margin-top:16px;">球速とスイング速度を測り、学年ごとに順位を付けます。各学年の1位には記念品を贈ります。何度か挑戦した人は、一番良い記録が残ります。</p>'; return; }
+  if(!spOpen()){ el.innerHTML='<div class="sw"><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-msg" role="status"><b>準備中</b><span>大会当日、測ったその場で<br>速報と順位をお届けします</span></div></div><p class="sr-lead" style="margin-top:16px;">球速とスイング速度を測り、学年ごとに順位を付けます。球速とスイングそれぞれ、各学年の1位に記念品を贈ります。何度か挑戦した人は、一番良い記録が残ります。</p>'; return; }
   const grades=spGrades();
   let body='';
   if(_spFind){
@@ -9452,7 +9452,7 @@ function renderSpeedPage(){
   el.innerHTML=`<div class="sr-state ${SPEED_STATUS}">${SPEED_STATUS==='final'?'最終結果':'速報中　記録が出るたびに自動で変わります'}</div>${spLatestHtml()}${spTabs()}
     <div class="sr-grades" role="group" aria-label="学年"><button type="button" class="${_spGrade==='all'?'on':''}" onclick="setSpeedGrade('all')">全学年</button>${grades.map(g=>`<button type="button" class="${_spGrade===g?'on':''}" onclick="setSpeedGrade(${g})">${spGradeLabel(g)}</button>`).join('')}</div>
     <input type="search" id="spFindInput" class="sr-search" placeholder="名前で探す" aria-label="名前で探す" value="${esc(_spFind)}" oninput="if(!event.isComposing){_spFind=this.value.trim();renderSpeedPage();}" oncompositionend="_spFind=this.value.trim();renderSpeedPage();">
-    ${body}<p class="sr-note">各学年の1位に記念品を贈ります。何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さのときは、先に記録を出した人が上になります。</p>`;
+    ${body}<p class="sr-note">球速とスイングそれぞれ、各学年の1位に記念品を贈ります。何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さのときは、先に記録を出した人が上になります。</p>`;
   if(f){ const i=document.getElementById('spFindInput'); i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} }
 }
 /* ---- コンテストの協賛企業（settings の speed_sponsor：{name,label,logo}） ---- */
