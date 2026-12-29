@@ -6999,6 +6999,7 @@ function switchPage(btn,pageId){
   btn.classList.add('on');
   document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('on'));
   document.getElementById('page-'+pageId).classList.add('on');
+  window.scrollTo(0,0); // 前のページで下へ送った位置を引き継がず、必ず先頭から見せる
   // 寄付金ページに切り替えたらメーター同期
   if(pageId==='donation') syncDonationPage();
   // display:none→blockで再表示された直後は、iOS Safariで寄付者バナー・応援メッセージの
