@@ -1069,7 +1069,7 @@ img{
    ========================================================= */
 #page-top>.wrap{display:flex;flex-direction:column;}
 #page-top>.wrap>*{width:100%;}
-#page-top .hero{order:1;} #eventCard{order:3;} #scoreSection{order:9;} #cheerSection{order:5;} #photoSection{order:6;} .play-game-btn{order:7;} #dashboardSection{order:8;}
+#page-top .hero{order:1;} #eventCard{order:3;} #scoreSection{order:4;} #cheerSection{order:5;} #photoSection{order:6;} .play-game-btn{order:7;} #dashboardSection{order:8;}
 #page-top.has-games #scoreSection{order:2;}
 .logo-wrap{max-width:300px;}
 .hero{padding:1.2rem 1rem 1.1rem;}
@@ -1143,6 +1143,9 @@ img{
 .sl{font-size:18px;font-weight:800;gap:9px;margin-bottom:14px;}
 .sl::before{width:5px;height:21px;border-radius:3px;background:linear-gradient(180deg,#e0247f 0 55%,#f0c94f 55% 100%);}
 .modal-title{font-size:18px;font-weight:800;}
+.sw{position:relative;overflow:hidden;padding:16px 14px;border-radius:12px;background:linear-gradient(180deg,#0e1a35,#070e1f);border:2px solid #2b3d66;}
+.sw-row{display:flex;gap:6px;} .sw-row+.sw-row{margin-top:6px;} .sw-row i{flex:1;height:44px;border-radius:5px;background:linear-gradient(180deg,#1a2a4d 0 49%,#101c38 51% 100%);} .sw-row i:first-child{flex:2.4;}
+.sw-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:#fff;background:rgba(6,12,28,.62);} .sw-msg b{font-size:25px;font-weight:900;letter-spacing:.14em;color:#ffd95a;} .sw-msg span{font-size:14px;line-height:1.5;}
 /* 大会要綱 */
 .if-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
 .if-tile{position:relative;overflow:hidden;min-height:88px;padding:13px 14px 12px;border-radius:14px;background:#fff;border:1px solid var(--theme-sc-border);box-shadow:var(--theme-sc-shadow);}
@@ -1317,11 +1320,9 @@ img{
 <!-- SCOREBOARD -->
 <div class="sc" id="scoreSection" style="display:none;">
   <div class="sl">試合速報・結果</div>
-  <div id="latestScoreboard">
-    <div style="font-size:12px;color:#aaa;text-align:center;padding:1rem 0;">試合結果はまだ登録されていません</div>
-  </div>
+  <div id="latestScoreboard"></div>
   <div id="mvpAwardsSection" style="display:none;"></div>
-  <button class="more-btn" onclick="openModal('games')">すべての試合結果を見る</button>
+  <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openModal('games')">すべての試合結果を見る</button>
 </div>
 
 <!-- MESSAGES -->
@@ -6324,7 +6325,8 @@ function updateTopLayout(){
   const hasGames=GAMES.length>0;
   const top=document.getElementById('page-top'); if(top) top.classList.toggle('has-games',hasGames);
   const score=document.getElementById('scoreSection');
-  if(score) score.style.display=(hasGames||(AWARDS_ENABLED&&AWARDS.length>0))?'':'none';
+  if(score) score.style.display='';
+  const allBtn=document.getElementById('gamesMoreBtn'); if(allBtn) allBtn.style.display=hasGames?'':'none';
   const card=document.getElementById('eventCard');
   if(!card) return;
   document.getElementById('evDonationBtn').style.display=FEATURES.donation?'':'none';
@@ -8241,12 +8243,17 @@ renderAdminAll=function(){
    ============================================================ */
 
 /* -- スコアボード（最新試合を1件表示） -- */
+// 試合が登録されるまでの表示（空のスコアボードに「準備中」）
+function scoreWaitHtml(){
+  const d=parseEventDate(), cells='<i></i>'.repeat(7);
+  return '<div class="sw" role="status"><div class="sw-row" aria-hidden="true">'+cells+'</div><div class="sw-row" aria-hidden="true">'+cells+'</div><div class="sw-msg"><b>準備中</b><span>'+(d?'大会当日（'+(d.getMonth()+1)+'月'+d.getDate()+'日）に、':'大会当日に、')+'<br>ここで試合速報をお届けします</span></div></div>';
+}
 function renderLatestScoreboard(){
   updateTopLayout();
   const el=document.getElementById('latestScoreboard');
   if(!el) return;
   if(GAMES.length===0){
-    el.innerHTML='<div style="font-size:12px;color:#aaa;text-align:center;padding:1rem 0;">試合結果はまだ登録されていません</div>';
+    el.innerHTML=scoreWaitHtml();
     return;
   }
   const liveGames=GAMES.filter(g=>g.status==='live');
@@ -8266,7 +8273,7 @@ function renderLatestScoreboard(){
     return (ao===-1?999:ao)-(bo===-1?999:bo);
   });
   if(displayGames.length===0){
-    el.innerHTML='<div style="font-size:12px;color:#aaa;text-align:center;padding:1rem 0;">試合結果はまだ登録されていません</div>';
+    el.innerHTML=scoreWaitHtml();
     return;
   }
   el.innerHTML=displayGames.map(g=>{
