@@ -1131,6 +1131,66 @@ img{
   .page-nav-btn{font-size:11.5px;line-height:1.35;padding:6px 1px;min-height:52px;border-radius:10px;color:#555;}
   .page-nav-btn .ni{display:block;font-size:19px;line-height:1.25;}
 }
+
+/* =========================================================
+   各ページのデザイン（2026/12/29 刷新）トップのロゴ・日時と同じ紺×金×ピンクで統一
+   ========================================================= */
+.ph{position:relative;overflow:hidden;border-radius:14px;margin-bottom:1rem;padding:18px 18px 17px;background:var(--theme-hero-bg);color:#fff;}
+.ph::before{content:'';position:absolute;top:-30px;bottom:-30px;right:-14px;width:150px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent 0 34%,rgba(240,201,79,.95) 34% 37%,transparent 37% 44%,rgba(224,36,127,.9) 44% 62%,transparent 62% 68%,rgba(224,36,127,.45) 68% 100%);}
+.ph::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f0c94f,#fff3b8 40%,#f0c94f 60%,transparent);}
+.ph-en{position:relative;display:block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:13px;font-weight:500;letter-spacing:.2em;color:#ffd95a;margin-bottom:3px;}
+.ph-t{position:relative;margin:0;font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.45);}
+.sl{font-size:18px;font-weight:800;gap:9px;margin-bottom:14px;}
+.sl::before{width:5px;height:21px;border-radius:3px;background:linear-gradient(180deg,#e0247f 0 55%,#f0c94f 55% 100%);}
+.modal-title{font-size:18px;font-weight:800;}
+/* 大会要綱 */
+.if-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.if-tile{position:relative;overflow:hidden;min-height:88px;padding:13px 14px 12px;border-radius:14px;background:#fff;border:1px solid var(--theme-sc-border);box-shadow:var(--theme-sc-shadow);}
+.if-tile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#e0247f 0 55%,#f0c94f 55% 100%);}
+.if-tile.wide{grid-column:1/-1;min-height:0;color:#fff;background:linear-gradient(120deg,#0b1730,#1a3260 70%,#3a1548);border-color:transparent;}
+.if-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#6a7287;margin-bottom:7px;}
+.if-tile.wide .if-k{color:#ffd95a;} .if-v{font-size:18px;font-weight:800;line-height:1.45;color:#16264a;overflow-wrap:anywhere;} .if-tile.wide .if-v{color:#fff;font-size:20px;}
+.if-big{display:flex;align-items:flex-end;gap:9px;font-family:'Oswald','Arial Narrow',sans-serif;line-height:1;} .if-big small{font-size:19px;font-weight:500;color:#ffd95a;padding-bottom:4px;} .if-big b{font-size:46px;font-weight:700;color:#fff;} .if-big i{font-style:normal;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e0247f;font-size:16px;margin-bottom:3px;}
+.if-wait{display:inline-block;padding:4px 13px;border-radius:99px;background:#eceff6;color:#5c667e;font-size:14px;font-weight:700;}
+.if-list{padding:4px 16px;} .if-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #edf0f6;} .if-row:last-child{border-bottom:none;}
+.if-ic{flex:0 0 38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#f1f3fa;font-size:18px;} .if-row .if-k{margin-bottom:3px;} .if-row .if-v{font-size:15.5px;font-weight:700;line-height:1.65;}
+/* 選手紹介 */
+.pl-wrap{max-width:900px;}
+.tm-tabs{display:flex;gap:8px;width:100%;} .tm-tab{flex:1;min-width:0;min-height:48px;padding:6px 8px;border-radius:12px;border:2px solid #d5dbea;background:#fff;color:#4d5870;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;overflow-wrap:anywhere;} .tm-tab.on{border-color:#e0247f;background:#e0247f;color:#fff;}
+.tm-hero{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(120deg,#0b1730,#1a3260 65%,#3a1548);color:#fff;margin-bottom:1rem;}
+.tm-hero img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;} .tm-cap{position:relative;padding:15px 16px 16px;} .tm-hero.has-photo .tm-cap{margin-top:-64px;padding-top:58px;background:linear-gradient(180deg,rgba(9,18,40,0),rgba(9,18,40,.94) 56px);}
+.tm-name{margin:0;font-size:25px;font-weight:900;line-height:1.25;letter-spacing:.02em;} .tm-tag{display:inline-block;margin-bottom:7px;padding:3px 11px;border-radius:4px;background:#ffd95a;color:#3b2400;font-size:12px;font-weight:800;}
+.tm-staff{display:grid;gap:5px;margin-top:11px;font-size:14.5px;line-height:1.5;} .tm-staff div{display:flex;gap:10px;} .tm-staff span{flex:0 0 3.6em;color:#ffd95a;font-weight:700;} .tm-staff b{font-weight:700;}
+.tm-count{display:flex;align-items:baseline;gap:7px;margin:0 2px .7rem;font-size:15px;font-weight:800;color:#1a3260;} .tm-count b{font-family:'Oswald','Arial Narrow',sans-serif;font-size:27px;color:#e0247f;}
+.pl-player-grid{margin-top:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;}
+.pl-player-card,.pl-player-card.accent-red{max-width:none;border:none;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(16,27,48,.14);}
+.pl-player-card .top,.pl-player-card.accent-red .top{aspect-ratio:1/1.08;background:linear-gradient(160deg,#25457f,#0b1730);} .pl-player-card .top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent,rgba(7,14,32,.9));}
+.pl-player-card .photo{background:none;} .pl-player-card svg.jersey{position:absolute;inset:0;width:100%;height:100%;}
+.pl-player-card .number,.pl-player-card.accent-red .number{top:auto;bottom:6px;left:10px;padding:0;background:none;backdrop-filter:none;font-family:'Oswald','Arial Narrow',sans-serif;font-size:40px;font-weight:700;color:#ffd95a;text-shadow:0 2px 5px rgba(0,0,0,.6);}
+.pl-player-card .top-grade{top:auto;bottom:11px;right:10px;padding:3px 10px;font-size:13px;background:#e0247f;} .pl-player-card .captain-badge{position:absolute;top:9px;left:9px;z-index:2;font-size:12.5px;color:#3b2400;background:#ffd95a;padding:3px 10px;}
+.pl-player-card .body{padding:11px 12px 13px;} .pl-player-card .name{font-size:18px;margin-bottom:4px;} .pl-player-card .pos-line{font-size:13.5px;color:#5a6474;margin-bottom:0;}
+.pl-player-card .dream-box{margin-top:9px;padding:7px 10px;border-radius:8px;background:#fff6dc;} .pl-player-card .dream-label{font-size:11.5px;color:#8a5a00;} .pl-player-card .dream{font-size:14.5px;margin-top:0;color:#3b2a08;}
+/* 寄付・協賛 */
+.dn-panel{position:relative;overflow:hidden;border-radius:14px;padding:20px 18px 18px;margin-bottom:1.2rem;color:#fff;background:linear-gradient(135deg,#0b1730,#1a3260 60%,#3a1548);}
+.dn-top{font-size:15px;font-weight:700;color:#dfe6f6;} .dn-panel .da{display:block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:50px;line-height:1.2;font-weight:700;color:#ffd95a;letter-spacing:.01em;}
+.dn-sub{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;color:#fff;margin:2px 0 14px;} .dn-sub span:last-child{color:#ff9fd0;}
+.dn-bar{position:relative;margin:0 0 30px;} .dn-panel .mbar{height:16px;margin:0;background:rgba(255,255,255,.16);overflow:visible;} .dn-panel .mfill{position:relative;min-width:8px;background:linear-gradient(90deg,#e0247f,#ff8fc6 55%,#ffd95a);}
+.dn-panel .mfill::after{content:'';position:absolute;right:-13px;top:-5px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 4px 50%,transparent 5px,#d61f57 5.4px 6.6px,transparent 7px),radial-gradient(circle at 22px 50%,transparent 5px,#d61f57 5.4px 6.6px,transparent 7px),radial-gradient(circle at 38% 32%,#fff,#e9e3d6);box-shadow:0 2px 6px rgba(0,0,0,.5);}
+.dn-tick{position:absolute;top:22px;transform:translateX(-50%);font-family:'Oswald','Arial Narrow',sans-serif;font-size:13px;color:#c6d0e8;} .dn-tick::before{content:'';position:absolute;left:50%;top:-22px;width:2px;height:16px;background:rgba(255,255,255,.55);} .dn-tick.end{transform:translateX(-100%);} .dn-tick.end::before{left:auto;right:0;}
+.dn-panel .m{border-color:rgba(255,255,255,.3);color:#dfe6f6;} .dn-panel .m.done{background:#ffd95a;border-color:#ffd95a;color:#3b2400;font-weight:800;} .dn-panel .m.next{background:#e0247f;border-color:#e0247f;color:#fff;font-weight:800;}
+.dn-lead{font-size:14.5px;line-height:1.75;color:#444f66;margin:-2px 0 14px;}
+.sponsor-card{align-items:flex-start;gap:12px;padding:13px 14px;min-width:240px;max-width:300px;background:#fff;border:1px solid #e6e2d2;border-left:5px solid #f0c94f;border-radius:12px;}
+.sponsor-name{font-size:17px;font-weight:800;color:#16264a;} .sponsor-msg{font-size:13.5px;line-height:1.6;color:#4d5870;margin-top:3px;} .sponsor-sp{display:inline-block;margin-bottom:5px;padding:2px 9px;border-radius:4px;background:#ffd95a;color:#3b2400;font-size:11.5px;font-weight:800;}
+.sponsor-row-wrap,.donor-row-wrap{border:none;background:none;padding:2px 0;margin-bottom:10px;}
+.donor-row-track.is-static{flex-direction:column;width:100%;} .donor-row-track.is-static>*{max-width:none;min-width:0;width:100%;}
+.donor-card{padding:12px 14px;border-radius:12px;border:1px solid #f3d5e4;border-left:5px solid #e0247f;} .donor-card .dc-name{font-size:16px !important;font-weight:800;color:#16264a;display:block;} .donor-card .dc-note{font-size:13.5px !important;color:#4d5870;}
+.album-slide-title{font-size:16px;} .album-slide-caption{font-size:14px;} .album-slide-counter{font-size:13px;color:#6a7287;} .album-slide-img{height:auto;aspect-ratio:4/3;object-fit:cover;} .album-slideshow{position:relative;display:block;}
+.album-arrow{position:absolute;top:36%;z-index:2;width:44px;height:44px;border:none;background:rgba(9,18,40,.62);color:#fff;} .album-prev{left:8px;} .album-next{right:8px;}
+/* 設定 */
+#adminPanel{padding:.4rem .8rem 80px;background:none;} [data-theme="pastel"] .ph-en{color:#fff;} [data-theme="minecraft"] .ph{background:linear-gradient(120deg,#16294f,#2c4a86);}
+.admin-panel>.ph{margin:0 auto 1rem;max-width:700px;} #siteShareCard,#publicThemeCard{max-width:700px !important;margin:0 auto 1rem !important;padding:1.25rem;border-radius:14px;} #siteShareCard .admin-form-title,#publicThemeCard .admin-form-title{font-size:18px;font-weight:800;} #siteShareCard p,#publicThemeCard p{font-size:14px !important;line-height:1.65;}
+#themePickMenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .theme-pick-btn{margin:0;padding:0 0 10px;border-radius:12px;overflow:hidden;background:#fff;border:2px solid #dde2ee;font-size:14px;text-align:center;} .theme-pick-btn.on{background:#fff;color:#c4166c;border-color:#e0247f;box-shadow:0 0 0 2px rgba(224,36,127,.2);} .theme-pick-btn i{display:block;height:54px;margin-bottom:9px;}
+.theme-pick-reset{font-size:14px;min-height:44px;color:#5c667e;margin-top:10px;} .admin-login{max-width:700px;margin:0 auto 1rem;padding:1rem 1.25rem;}
 </style>
 </head>
 <body>
@@ -1267,11 +1327,11 @@ img{
 <!-- MESSAGES -->
 <div class="sc" id="cheerSection">
   <div class="sl">応援メッセージ</div>
-  <div class="cheer-row-wrap"><div class="cheer-track scroll-left" id="cheerRowA"></div></div>
-  <div class="cheer-row-wrap"><div class="cheer-track scroll-left s2" id="cheerRowB"></div></div>
-  <div class="cheer-row-wrap"><div class="cheer-track scroll-left s3" id="cheerRowC"></div></div>
+  <div class="cheer-row-wrap" style="display:none;"><div class="cheer-track scroll-left" id="cheerRowA"></div></div>
+  <div class="cheer-row-wrap" style="display:none;"><div class="cheer-track scroll-left s2" id="cheerRowB"></div></div>
+  <div class="cheer-row-wrap" style="display:none;"><div class="cheer-track scroll-left s3" id="cheerRowC"></div></div>
   <div class="empty-note" id="cheerEmpty" style="display:none;">まだメッセージはありません。<br>最初の応援を送りませんか？</div>
-  <button class="more-btn" id="cheerMoreBtn" onclick="openModal('cheer')">すべての応援メッセージを見る</button>
+  <button class="more-btn" id="cheerMoreBtn" style="display:none;" onclick="openModal('cheer')">すべての応援メッセージを見る</button>
 
   <!-- 応援メッセージ投稿フォーム（バナー直下） -->
   <div class="cheer-submit-section">
@@ -1348,7 +1408,7 @@ img{
       <span class="best9-desc-item">👍 <b>みんなが選んだ3枚</b></span>
     </div>
     <div id="best9Grid"></div>
-    <button class="more-btn" id="photoMoreBtn" onclick="openModal('photo')">すべての投稿写真を見る</button>
+    <button class="more-btn" id="photoMoreBtn" style="display:none;" onclick="openModal('photo')">すべての投稿写真を見る</button>
   <div class="uf">
     <details class="post-acc"><summary>📸 写真を投稿する</summary>
     <div id="photoDeadlineNotice" style="display:none;" class="deadline-notice"></div>
@@ -1402,10 +1462,35 @@ img{
 <div class="page-view" id="page-donation">
 <div class="wrap" style="padding-top:.4rem;">
 
+  <header class="ph"><span class="ph-en">DONATION &amp; SPONSORS</span><h2 class="ph-t">寄付・協賛</h2></header>
+  <div class="dn-panel">
+    <div class="dn-top">いま集まっている寄付</div>
+    <span class="da" id="dAmt">---</span>
+    <div class="dn-sub dh"><span id="dpl">&nbsp;</span><span id="dGoalPage">&nbsp;</span></div>
+    <div class="dn-bar"><div class="mbar"><div class="mfill" id="mf"></div></div><span class="dn-tick" style="left:30%">30%</span><span class="dn-tick" style="left:50%">50%</span><span class="dn-tick" style="left:70%">70%</span><span class="dn-tick end" style="left:100%">100%</span></div>
+    <div class="ms" id="dMilestones"></div>
+  </div>
+
+  <div class="sc" id="sponsorSection">
+    <div class="sl">ご協賛企業・団体様</div>
+    <p class="dn-lead">いつも子どもたちを支えてくださり、ありがとうございます。</p>
+    <div class="sponsor-row-wrap"><div class="donor-row-track scroll-left slow" id="sponsorRow"></div></div>
+    <button class="more-btn" id="sponsorMoreBtn" onclick="openModal('sponsor')">協賛の一覧を見る</button>
+  </div>
+
+  <div class="sc" id="donorSection">
+    <div class="sl">ご寄付いただいた皆様</div>
+    <p class="dn-lead">温かいお気持ちに、心より感謝申し上げます。</p>
+    <div class="empty-note" id="donorEmpty" style="display:none;">お名前は、ご寄付をいただいた後にこちらでご紹介します。</div>
+    <div class="donor-row-wrap"><div class="donor-row-track scroll-left" id="donorRowA"></div></div>
+    <div class="donor-row-wrap"><div class="donor-row-track scroll-left slow" id="donorRowB"></div></div>
+    <button class="more-btn" id="donorMoreBtn" onclick="openModal('donor')">寄付の一覧を見る</button>
+  </div>
+
   <!-- 活動アルバム -->
   <div class="sc" id="albumSection" style="display:none;">
-    <div class="sl">📸 活動アルバム</div>
-    <p style="font-size:12px;color:#888;margin-bottom:1rem;" id="albumSectionDesc">東岐波クラブの活動の様子をご覧ください。</p>
+    <div class="sl">活動アルバム</div>
+    <p style="font-size:14.5px;color:#444f66;margin-bottom:.8rem;" id="albumSectionDesc">東岐波クラブの活動の様子をご覧ください。</p>
     <div class="album-slideshow">
       <button class="album-arrow album-prev" onclick="albumPrev()">&#8592;</button>
       <div class="album-slide-wrap">
@@ -1420,44 +1505,13 @@ img{
     </div>
   </div>
 
-  <div class="sc">
-    <div class="sl">寄付金メーター</div>
-    <div class="dh">
-      <span class="da" id="dAmt">---</span>
-      <span style="font-size:12px;color:#888;" id="dGoalPage">&nbsp;</span>
-    </div>
-    <div style="display:flex;justify-content:flex-end;margin-bottom:5px;">
-      <span style="font-size:12px;color:#888;" id="dpl">&nbsp;</span>
-    </div>
-    <div class="mbar"><div class="mfill" id="mf"></div></div>
-    <div class="ms" id="dMilestones"></div>
-
-    <div class="donor-section">
-      <div class="donor-thanks">💐 <b>ご寄付いただいた皆様、ありがとうございます。</b><br>皆様の温かいお気持ちに、心より感謝申し上げます。</div>
-      <div class="donor-row-wrap">
-        <div class="donor-row-track scroll-left" id="donorRowA"></div>
-      </div>
-      <div class="donor-row-wrap">
-        <div class="donor-row-track scroll-left slow" id="donorRowB"></div>
-      </div>
-      <button class="more-btn" onclick="openModal('donor')">一覧を見る</button>
-
-      <div class="sponsor-section-title" style="margin-top:1rem;">🏢 ご協賛企業・団体様</div>
-      <div class="donor-thanks">いつも子どもたちを支えてくださり、ありがとうございます。心より感謝申し上げます。</div>
-      <div class="sponsor-row-wrap">
-        <div class="donor-row-track scroll-left slow" id="sponsorRow"></div>
-      </div>
-      <button class="more-btn" onclick="openModal('sponsor')">一覧を見る</button>
-    </div>
-
-  </div>
-
 </div>
 </div><!-- /page-donation -->
 
 <!-- PLAYERS PAGE（wrap外・全幅） -->
 <div class="page-view" id="page-players">
-<div class="pl-wrap">
+<div class="pl-wrap" style="padding-top:.8rem;">
+  <header class="ph"><span class="ph-en">PLAYERS</span><h2 class="ph-t">選手紹介</h2></header>
 
   <!-- チーム切り替えタブ -->
   <div id="plTeamTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;"></div>
@@ -1484,19 +1538,10 @@ img{
     <div class="pl-player-grid" id="playerGrid"></div>
   </div>
 
-  <!-- 対戦チームエリア（タブ切り替えで表示） -->
+  <!-- 選択中のチーム（タブ切り替えで表示） -->
   <div id="plViewOpp" style="display:none;">
-    <div class="pl-section-head">
-      <div class="pl-stripe"></div>
-      <div class="pl-stripe red"></div>
-      <h2 id="plOppTitle">参加チーム <span class="pl-eyebrow">OPPONENT TEAM</span></h2>
-    </div>
-    <div class="pl-team-photo-frame">
-      <div id="plOppPhoto" style="background:#cfd3da;min-height:120px;border-radius:8px;"></div>
-    </div>
-    <div class="pl-main-banner" style="background:linear-gradient(135deg,#2a1b1b 0%,#1b1010 100%);">
-      <div class="staff" id="plOppStaff"></div>
-    </div>
+    <div class="tm-hero" id="tmHero"></div>
+    <div class="tm-count" id="tmCount" style="display:none;"></div>
     <div class="pl-player-grid" id="plOppGrid"></div>
   </div>
 
@@ -1623,20 +1668,11 @@ img{
 <!-- INFO PAGE -->
 <div class="page-view" id="page-info">
 <div class="wrap" style="padding-top:.4rem;">
-
-  <div class="sc">
-    <div class="sl">大会要綱</div>
-    <div id="tournamentInfoBody">
-      <table style="width:100%;border-collapse:collapse;font-size:13px;">
-        <tbody id="tournamentInfoTable">
-          <tr><td style="padding:8px 4px;color:#888;font-size:12px;">読み込み中…</td><td></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <header class="ph"><span class="ph-en">TOURNAMENT GUIDE</span><h2 class="ph-t">大会要綱</h2></header>
+  <div id="tournamentInfoBody"><div class="sc" style="font-size:14px;color:#666;">読み込み中…</div></div>
 
   <div class="sc" id="infoImagesSection" style="display:none;margin-top:1rem;">
-    <div class="sl">📎 参考画像</div>
+    <div class="sl">会場図・組み合わせ</div>
     <div id="infoImagesGrid" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
   </div>
 
@@ -1687,6 +1723,7 @@ img{
 <!-- ADMIN PANEL -->
 <div class="page-view" id="page-admin">
 <div class="admin-panel" id="adminPanel">
+  <header class="ph"><span class="ph-en">SETTINGS</span><h2 class="ph-t">設定</h2></header>
   <div class="admin-form-card" id="siteShareCard" style="max-width:320px;margin:1.5rem auto 0;">
     <div class="admin-form-title">🔗 このサイトを共有</div>
     <p style="font-size:12px;color:#666;margin-bottom:.6rem;">QRコードやリンクで、このサイトを誰でも共有できます。</p>
@@ -2993,7 +3030,7 @@ function buildThemePicker(){
     const b=document.createElement('button');
     b.className='theme-pick-btn';
     b.dataset.themeId=t.id;
-    b.textContent=t.emoji+' '+t.label;
+    b.innerHTML='<i style="background:'+({classic:'linear-gradient(120deg,#0b1730 55%,#e0247f 55% 70%,#f0c94f 70% 76%,#1a3260 76%)',gold:'linear-gradient(120deg,#0a1022 50%,#d8a93a 50% 72%,#fff0a8 72% 78%,#8a5a10 78%)',pop:'linear-gradient(120deg,#2f6fed 50%,#ffd400 50% 72%,#ff4b4b 72%)',pastel:'linear-gradient(120deg,#ffb199,#ff8a66 55%,#ffd36b)',minecraft:'linear-gradient(180deg,#8fd0f4 50%,#5b8f3a 50% 68%,#8a5a33 68%)'}[t.id]||'#ccc')+'"></i>'+esc(t.emoji+' '+t.label);
     b.onclick=()=>pickThemeLocal(t.id);
     menu.appendChild(b);
   });
@@ -3991,7 +4028,7 @@ function animateMeter(){
     if(p<1)requestAnimationFrame(r);
   }
   requestAnimationFrame(r);
-  const goalLabel=document.querySelector('.dh span:last-child');
+  const goalLabel=document.getElementById('dGoalPage');
   if(goalLabel) goalLabel.textContent='目標 ¥'+goal.toLocaleString('ja-JP');
 }
 // MESSAGES（宛先＋30字以内、3列で流れる）
@@ -4221,6 +4258,8 @@ function rebuildDonorRows(){
   const list=currentDonorDisplayList();
   const rowA=[],rowB=[];
   list.forEach((d,i)=>(i%2===0?rowA:rowB).push(d));
+  document.getElementById('donorEmpty').style.display=list.length?'none':'';
+  document.getElementById('donorMoreBtn').style.display=list.length>4?'':'none';
   buildDonorRow('donorRowA',rowA);
   buildDonorRow('donorRowB',rowB);
 }
@@ -4230,9 +4269,10 @@ function rebuildSponsorRow(){
   if(!sponsorTrack) return;
   sponsorTrack.innerHTML='';
   const sponsors=DONORS_EXTRA.filter(d=>d.type==='sponsor');
-  sponsorTrack.parentElement.style.display=sponsors.length===0?'none':'';
+  document.getElementById('sponsorSection').style.display=sponsors.length===0?'none':'';
   if(sponsors.length===0) return;
-  const few=sponsors.length<=2;
+  const few=sponsors.length<=4;
+  document.getElementById('sponsorMoreBtn').style.display=few?'none':'';
   sponsorTrack.classList.toggle('is-static',few);
   const colors=[
     {bg:'#eef1fa',c:'#1a3260'},{bg:'#fdf0f7',c:'#993356'},
@@ -4242,7 +4282,7 @@ function rebuildSponsorRow(){
     const col=colors[i%colors.length];
     const d=document.createElement('div');
     d.className='sponsor-card';
-    d.innerHTML=`<div><span class="sponsor-name">${esc(s.name)}</span><span class="sponsor-msg">${esc(s.note)||'ご協賛ありがとうございます。'}</span></div>`;
+    d.innerHTML=`<div>${isSpecialDonor(s)?'<span class="sponsor-sp">特別協賛</span>':''}<span class="sponsor-name">${esc(s.name)}</span><span class="sponsor-msg">${esc(s.note)||'ご協賛ありがとうございます。'}</span></div>`;
     sponsorTrack.appendChild(d);
   });
 }
@@ -8020,25 +8060,21 @@ function initPlTeamTabs(){
   const tabsEl=document.getElementById('plTeamTabs');
   if(!tabsEl) return;
   tabsEl.innerHTML='';
-  const sel=document.createElement('select');
-  sel.style.cssText='width:100%;font-size:14px;padding:10px 12px;border:2px solid #1b2a4a;border-radius:10px;font-weight:700;color:#1b2a4a;background:#fff;cursor:pointer;';
-  const teams=getDisplayTeams();
-  teams.filter(t=>t.isHost).forEach(t=>{
-    const opt=document.createElement('option');
-    opt.value=t.name; opt.textContent='⚾ '+t.name+'（主催チーム）';
-    sel.appendChild(opt);
-  });
-  teams.filter(t=>!t.isHost).forEach(t=>{
-    const opt=document.createElement('option');
-    opt.value=t.name; opt.textContent=t.name;
-    sel.appendChild(opt);
-  });
+  const teams=[...getDisplayTeams()].sort((a,b)=>(b.isHost?1:0)-(a.isHost?1:0));
+  // 最初に開くのは、名簿が登録済みのチーム
   if((!_plCurrentTeam || !teams.find(t=>t.name===_plCurrentTeam)) && teams.length>0){
-    _plCurrentTeam=teams[0].name;
+    _plCurrentTeam=(teams.find(t=>(t.roster||[]).length>0)||teams[0]).name;
   }
-  sel.value=_plCurrentTeam;
-  sel.onchange=()=>switchPlTeam(sel.value);
-  tabsEl.appendChild(sel);
+  if(teams.length<=3){ // 3チームまではボタン、それより多ければ選択欄
+    const box=document.createElement('div'); box.className='tm-tabs';
+    if(teams.length>1) teams.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.className='tm-tab'+(t.name===_plCurrentTeam?' on':''); b.dataset.team=t.name; b.textContent=t.name; b.onclick=()=>switchPlTeam(t.name); box.appendChild(b); });
+    tabsEl.appendChild(box);
+  }else{
+    const sel=document.createElement('select');
+    sel.style.cssText='width:100%;font-size:16px;padding:12px 14px;border:2px solid #e0247f;border-radius:12px;font-weight:800;color:#1b2a4a;background:#fff;cursor:pointer;';
+    teams.forEach(t=>{ const opt=document.createElement('option'); opt.value=t.name; opt.textContent=t.name+(t.isHost?'（主催チーム）':''); sel.appendChild(opt); });
+    sel.value=_plCurrentTeam; sel.onchange=()=>switchPlTeam(sel.value); tabsEl.appendChild(sel);
+  }
   document.getElementById('plViewMain').style.display='none';
   document.getElementById('plViewOpp').style.display='';
   if(_plCurrentTeam) renderTeamPlayerCards(_plCurrentTeam);
@@ -8048,45 +8084,36 @@ function switchPlTeam(teamName){
   _plCurrentTeam=teamName;
   const sel=document.querySelector('#plTeamTabs select');
   if(sel) sel.value=teamName;
+  document.querySelectorAll('.tm-tab').forEach(b=>b.classList.toggle('on',b.dataset.team===teamName));
   renderTeamPlayerCards(teamName);
 }
 
+// 写真が無い選手は、背番号入りのユニフォームを表示する
+function jerseySvg(num){
+  const n=esc(String(num==null?'':num)).slice(0,8)||'?';
+  return `<svg class="jersey" viewBox="0 0 200 216" aria-hidden="true"><path d="M70 40L38 54L14 104L46 120L56 104V216H144V104L154 120L186 104L162 54L130 40Q100 60 70 40Z" fill="#ef4c9c" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M70 40Q100 60 130 40" fill="none" stroke="#0b1730" stroke-width="7"/><path d="M20 92L52 108M180 92L148 108" stroke="#0b1730" stroke-width="6"/><text x="100" y="142" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="74" fill="#fff" stroke="#0b1730" stroke-width="7" paint-order="stroke">${n}</text></svg>`;
+}
 function renderTeamPlayerCards(teamName){
   const team=getDisplayTeams().find(t=>t.name===teamName);
-  const grid=document.getElementById('plOppGrid');
+  const grid=document.getElementById('plOppGrid'), hero=document.getElementById('tmHero'), cnt=document.getElementById('tmCount');
+  if(cnt) cnt.style.display='none';
   if(!team){
-    document.getElementById('plOppTitle').innerHTML='';
-    document.getElementById('plOppStaff').innerHTML='';
-    const teamPhotoElEmpty=document.getElementById('plOppPhoto');
-    if(teamPhotoElEmpty) teamPhotoElEmpty.innerHTML='';
-    if(grid) grid.innerHTML='<div style="font-size:12px;color:#aaa;text-align:center;padding:1rem 0;">チームデータがまだ登録されていません</div>';
+    if(hero) hero.innerHTML='';
+    if(grid) grid.innerHTML='<div class="empty-note" style="grid-column:1/-1;">チームはまだ登録されていません</div>';
     return;
   }
-  // タイトル
-  document.getElementById('plOppTitle').innerHTML=`${team.name} <span class="pl-eyebrow">${team.isHost?'MAIN TEAM':'OPPONENT TEAM'}</span>`;
-  // チーム集合写真（登録済みなら表示、未登録ならプレースホルダーのまま）
-  const teamPhotoEl=document.getElementById('plOppPhoto');
-  if(teamPhotoEl){
-    if(team.teamPhotoUrl){
-      teamPhotoEl.innerHTML=`<img src="${esc(team.teamPhotoUrl)}" alt="${esc(team.name)} 集合写真" style="width:100%;display:block;border-radius:8px;" loading="lazy" decoding="async">`;
-    } else {
-      teamPhotoEl.innerHTML='';
-    }
-  }
-  // スタッフ
-  const staffEl=document.getElementById('plOppStaff');
-  const staffLine=[];
-  if(team.manager) staffLine.push('監督　<b>'+team.manager+'</b>');
-  if(team.coaches) staffLine.push('コーチ　<b>'+team.coaches+'</b>');
-  staffEl.innerHTML=staffLine.map(s=>`<span>${s}</span>`).join('');
+  hero.className='tm-hero'+(team.teamPhotoUrl?' has-photo':'');
+  hero.innerHTML=(team.teamPhotoUrl?`<img src="${esc(team.teamPhotoUrl)}" alt="${esc(team.name)} 集合写真" decoding="async">`:'')
+    +`<div class="tm-cap">${team.isHost?'<span class="tm-tag">主催チーム</span>':''}<h3 class="tm-name">${esc(team.name)}</h3>${(team.manager||team.coaches)?`<div class="tm-staff">${team.manager?`<div><span>監督</span><b>${esc(team.manager)}</b></div>`:''}${team.coaches?`<div><span>コーチ</span><b>${esc(team.coaches)}</b></div>`:''}</div>`:''}</div>`;
   // 選手カードグリッド
   if(!grid) return;
   grid.innerHTML='';
   const roster=team.roster||[];
   if(roster.length===0){
-    grid.innerHTML='<div style="font-size:12px;color:#aaa;text-align:center;padding:1rem 0;">選手名簿は準備中です</div>';
+    grid.innerHTML='<div class="empty-note" style="grid-column:1/-1;">選手名簿は準備中です。<br>登録までもうしばらくお待ちください。</div>';
     return;
   }
+  cnt.innerHTML='選手 <b>'+roster.length+'</b>名'; cnt.style.display='';
   roster.forEach((p,i)=>{
     const isRed=i%3===1;
     const card=document.createElement('div');
@@ -8104,14 +8131,15 @@ function renderTeamPlayerCards(teamName){
     const posLine=[p.pos,p.batThrow].filter(Boolean).map(esc).join('・');
     card.innerHTML=`
       <div class="top">
-        <div class="number">${esc(p.num)||'?'}</div>
+        ${p.photoUrl&&p.num?`<div class="number">${esc(p.num)}</div>`:''}
+        ${p.captain?'<span class="captain-badge">主将</span>':''}
         ${p.grade?`<div class="top-grade">${esc(p.grade)}</div>`:''}
-        <img class="photo" src="${p.photoUrl?esc(p.photoUrl):PLACEHOLDER_IMG}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+        ${p.photoUrl?`<img class="photo" src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:jerseySvg(p.num)}
       </div>
       <div class="body">
-        <div class="name">${esc(p.name)}${p.captain?`<span class="captain-badge">主将</span>`:''}</div>
+        <div class="name">${esc(p.name)}</div>
         ${posLine?`<div class="pos-line">${posLine}</div>`:''}
-        ${p.dream?`<div class="dream-label">将来の夢</div><div class="dream">${esc(p.dream)}</div>`:''}
+        ${p.dream?`<div class="dream-box"><div class="dream-label">将来の夢</div><div class="dream">${esc(p.dream)}</div></div>`:''}
         ${msgsHtml}
       </div>`;
     grid.appendChild(card);
@@ -8163,18 +8191,29 @@ function formatInfoValue(val){
     return `<div style="${style}">${esc(line)}</div>`;
   }).join('');
 }
+const INFO_ICONS=[['日','📅'],['会場','📍'],['チーム','👥'],['方式','🏆'],['主催','🏠'],['後援','🤝'],['協賛','🎁'],['表彰','🥇'],['問い合わせ','✉️'],['受付','🕗'],['時間','🕗'],['参加費','💴'],['保険','🛡️'],['駐車','🅿️'],['ルール','📖'],['審判','🧢']];
+function infoIcon(k){ const h=INFO_ICONS.find(x=>String(k).includes(x[0])); return h?h[1]:'⚾'; }
+function infoValueHtml(v){ const t=String(v==null?'':v).trim(); return /^(調整中|準備中|未定|（未設定）|)$/.test(t)?'<span class="if-wait">'+esc(t.replace(/[（）]/g,'')||'調整中')+'</span>':formatInfoValue(v); }
+// 大会要綱：開催日と会場を大きく、短い項目はタイル、残りは一覧で表示する
 function renderTournamentInfo(items){
-  const tbody=document.getElementById('tournamentInfoTable');
-  if(!tbody) return;
-  tbody.innerHTML='';
-  items.forEach(item=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td class="info-key" style="padding:9px 4px;border-bottom:1px solid #f0f2f8;vertical-align:top;">${esc(item.key)}</td><td class="info-val" style="padding:9px 4px;border-bottom:1px solid #f0f2f8;line-height:1.7;">${formatInfoValue(item.val)}</td>`;
-    tbody.appendChild(tr);
+  const el=document.getElementById('tournamentInfoBody');
+  if(!el) return;
+  const rest=[], tiles=[]; let wide='';
+  items.forEach(it=>{
+    const k=String(it.key||''), v=String(it.val==null?'':it.val), head='<div class="if-k"><span aria-hidden="true">'+infoIcon(k)+'</span>'+esc(k)+'</div>';
+    if(k==='大会名') return; // 大会名はトップとページ上部で分かるため、一覧の最後にまとめる
+    if(k==='開催日'){
+      const m=v.normalize('NFKC').match(/^\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(\([^)]*\))?\s*$/);
+      const body=m?'<div class="if-big"><small>'+m[1]+'</small><b>'+(+m[2])+'.'+(+m[3])+'</b><i>'+'日月火水木金土'[new Date(+m[1],+m[2]-1,+m[3]).getDay()]+'</i></div>':'<div class="if-v">'+infoValueHtml(v)+'</div>';
+      wide+='<div class="if-tile wide">'+head+body+'</div>'; return;
+    }
+    if(k==='会場'){ wide+='<div class="if-tile wide">'+head+'<div class="if-v">'+infoValueHtml(v)+'</div></div>'; return; }
+    if(/^(参加チーム数|試合方式|参加費|受付)$/.test(k)&&v.length<=24){ tiles.push('<div class="if-tile">'+head+'<div class="if-v">'+infoValueHtml(v)+'</div></div>'); return; }
+    rest.push([k,v]);
   });
-  // 最後の行のborder-bottomを消す
-  const last=tbody.querySelector('tr:last-child td');
-  if(last){ [].forEach.call(tbody.querySelectorAll('tr:last-child td'),td=>td.style.borderBottom='none'); }
+  if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
+  const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
+  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?'⚾':infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'');
 }
 
 /* ---------- 対戦チームアコーディオン ---------- */
