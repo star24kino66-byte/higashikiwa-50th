@@ -1171,11 +1171,11 @@ img{
   <div class="logo-wrap">
     <img id="siteLogoImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3C/svg%3E" alt="東岐波クラブ 50th Anniversary ロゴ" class="logo-img">
   </div>
-  <div class="hero-sub" id="heroSubtitle">みんなの力で、最高の記念大会を作ろう！</div>
+  <div class="hero-sub" id="heroSubtitle">&nbsp;</div>
   <div class="htags">
     <span class="htag" id="heroTournamentTag">創立50周年記念大会</span>
-    <span class="htag p" id="heroEventDate">2025年5月3日〜5日</span>
-    <span class="htag" id="heroEventVenue">山口県宇部市</span>
+    <span class="htag p" id="heroEventDate" style="visibility:hidden;">&nbsp;</span>
+    <span class="htag" id="heroEventVenue" style="visibility:hidden;">&nbsp;</span>
   </div>
 </div>
 
@@ -1187,27 +1187,27 @@ img{
   <div class="dash-grid">
     <div class="dash-card" id="dashTeams">
       <div class="dash-icon">⚾</div>
-      <div class="dash-value" id="dashTeamsVal">0</div>
+      <div class="dash-value" id="dashTeamsVal">---</div>
       <div class="dash-label">参加チーム</div>
     </div>
     <div class="dash-card" id="dashSponsors">
       <div class="dash-icon">🏢</div>
-      <div class="dash-value" id="dashSponsorsVal">0</div>
+      <div class="dash-value" id="dashSponsorsVal">---</div>
       <div class="dash-label">協賛企業・団体</div>
     </div>
     <div class="dash-card" id="dashMessages">
       <div class="dash-icon">💬</div>
-      <div class="dash-value" id="dashMessagesVal">0</div>
+      <div class="dash-value" id="dashMessagesVal">---</div>
       <div class="dash-label">応援メッセージ</div>
     </div>
     <div class="dash-card" id="dashPhotos">
       <div class="dash-icon">📸</div>
-      <div class="dash-value" id="dashPhotosVal">0</div>
+      <div class="dash-value" id="dashPhotosVal">---</div>
       <div class="dash-label">投稿フォト数</div>
     </div>
     <div class="dash-card" id="dashPhotoLikes">
       <div class="dash-icon">👍</div>
-      <div class="dash-value" id="dashPhotoLikesVal">0</div>
+      <div class="dash-value" id="dashPhotoLikesVal">---</div>
       <div class="dash-label">フォトいいね数</div>
     </div>
     <div class="dash-card" id="dashAccess">
@@ -1384,19 +1384,14 @@ img{
   <div class="sc">
     <div class="sl">寄付金メーター</div>
     <div class="dh">
-      <span class="da" id="dAmt">¥0</span>
-      <span style="font-size:12px;color:#888;" id="dGoalPage">目標 ¥1,000,000</span>
+      <span class="da" id="dAmt">---</span>
+      <span style="font-size:12px;color:#888;" id="dGoalPage">&nbsp;</span>
     </div>
     <div style="display:flex;justify-content:flex-end;margin-bottom:5px;">
-      <span style="font-size:12px;color:#888;" id="dpl">0% 達成</span>
+      <span style="font-size:12px;color:#888;" id="dpl">&nbsp;</span>
     </div>
     <div class="mbar"><div class="mfill" id="mf"></div></div>
-    <div class="ms">
-      <span class="m done">30% 達成 ✓</span>
-      <span class="m done">50% 達成 ✓</span>
-      <span class="m next">70% まであと少し</span>
-      <span class="m">100% 達成で目標クリア</span>
-    </div>
+    <div class="ms" id="dMilestones"></div>
 
     <div class="donor-section">
       <div class="donor-thanks">💐 <b>ご寄付いただいた皆様、ありがとうございます。</b><br>皆様の温かいお気持ちに、心より感謝申し上げます。</div>
@@ -2073,7 +2068,7 @@ img{
           <input type="text" id="siteNameTitleInput" placeholder="大会名（例：創立50周年記念大会）" maxlength="40" style="flex:1;">
         </div>
         <div class="fr">
-          <input type="text" id="siteNameDateInput" placeholder="開催日（例：2025年5月3日〜5日）" maxlength="30" style="flex:1;">
+          <input type="text" id="siteNameDateInput" placeholder="開催日（例：2027年10月10日（日））" maxlength="30" style="flex:1;">
         </div>
         <div class="fr">
           <input type="text" id="siteNameVenueInput" placeholder="開催地（例：山口県宇部市）" maxlength="30" style="flex:1;">
@@ -2842,8 +2837,8 @@ async function saveMvpAwardsEnabled(checked){
    ========================================================= */
 let SITE_TEAM_NAME='東岐波クラブ';
 let SITE_TOURNAMENT_TITLE='創立50周年記念大会';
-let SITE_EVENT_DATE='2025年5月3日〜5日';
-let SITE_EVENT_VENUE='山口県宇部市';
+let SITE_EVENT_DATE='';
+let SITE_EVENT_VENUE='';
 let SITE_HERO_SUBTITLE='みんなの力で、最高の記念大会を作ろう！';
 
 /* ---------- テーマ切り替え ---------- */
@@ -3144,9 +3139,9 @@ function applySiteName(){
   const heroTag=document.getElementById('heroTournamentTag');
   if(heroTag) heroTag.textContent=SITE_TOURNAMENT_TITLE;
   const heroDate=document.getElementById('heroEventDate');
-  if(heroDate) heroDate.textContent=SITE_EVENT_DATE;
+  if(heroDate){ heroDate.textContent=SITE_EVENT_DATE||'\u00a0'; heroDate.style.visibility=SITE_EVENT_DATE?'':'hidden'; }
   const heroVenue=document.getElementById('heroEventVenue');
-  if(heroVenue) heroVenue.textContent=SITE_EVENT_VENUE;
+  if(heroVenue){ heroVenue.textContent=SITE_EVENT_VENUE||'\u00a0'; heroVenue.style.visibility=SITE_EVENT_VENUE?'':'hidden'; }
   const heroSub=document.getElementById('heroSubtitle');
   if(heroSub) heroSub.textContent=SITE_HERO_SUBTITLE;
   const topMsg=document.getElementById('spTopMsg');
@@ -3382,6 +3377,15 @@ function getDisplayTeams(){
 // 注意：チーム名の変更（リネーム）はここを通さず renameTeamPrompt 内で個別に
 // UPDATE ... WHERE name=oldName する（upsertはnameが変わると別行を新規作成してしまうため）。
 async function saveTeamsRoster(teams){
+  // 入力リンクの鍵はログイン中しか読み込まれない。手元に鍵が無いチームを保存しても
+  // DB側の鍵を消してしまわないよう、保存の直前にDBの鍵を引き継ぐ。
+  if(teams.some(t=>!t.editToken)){
+    const {data:cur,error:curErr}=await sb.from('teams').select('name,edit_token');
+    if(curErr){ console.error('入力リンクの確認エラー:',curErr); throw curErr; }
+    const tokenByName={};
+    (cur||[]).forEach(r=>{ if(r.edit_token) tokenByName[r.name]=r.edit_token; });
+    teams=teams.map(t=>t.editToken?t:{...t,editToken:tokenByName[t.name]||undefined});
+  }
   const rows=teams.map((t,i)=>({
     name:t.name,
     manager:t.manager||'',
@@ -3405,9 +3409,16 @@ async function saveTeamsRoster(teams){
   }
   TEAMS_ROSTER=teams;
 }
+// 管理者としてログイン中か（一般の人には見せない列を読み込むかどうかの判定に使う）
+async function isLoggedIn(){
+  try{ const {data}=await sb.auth.getSession(); return !!(data&&data.session); }catch(e){ return false; }
+}
+// 一般公開する列。入力リンクの鍵（edit_token）は含めない
+const TEAM_PUBLIC_COLS='id,name,manager,coaches,is_host,roster,team_photo_url,sort_order,updated_at';
 // teamsテーブルから選手名簿を読み込み、TEAMS_ROSTERに反映する
 async function loadTeamsFromSupabase(){
-  const {data,error}=await sb.from('teams').select('*').order('sort_order',{ascending:true});
+  const loggedIn=await isLoggedIn();
+  const {data,error}=await sb.from('teams').select(loggedIn?'*':TEAM_PUBLIC_COLS).order('sort_order',{ascending:true});
   if(error){ console.error('teams読み込みエラー:',error); return; }
   TEAMS_ROSTER=(data||[]).map(row=>({
     id:row.id,
@@ -3427,7 +3438,7 @@ async function loadTeamsFromSupabase(){
         if(!p.id){ p.id=genPlayerId(); idsChanged=true; }
       });
     });
-    if(idsChanged){ saveTeamsRoster(TEAMS_ROSTER).catch(e=>console.error('選手ID自動発番の保存に失敗:',e)); }
+    if(idsChanged&&loggedIn){ saveTeamsRoster(TEAMS_ROSTER).catch(e=>console.error('選手ID自動発番の保存に失敗:',e)); }
   }
 }
 
@@ -3454,10 +3465,6 @@ async function deletePendingSubmission(token){
   const {error}=await sb.from('roster_submissions').delete().eq('token',token);
   if(error){ console.error('roster_submissions削除エラー:',error); throw error; }
   PENDING_ROSTER=PENDING_ROSTER.filter(p=>p.token!==token);
-}
-function findTeamByToken(token){
-  if(!token) return null;
-  return TEAMS_ROSTER.find(t=>t.editToken===token)||null;
 }
 function findPendingByToken(token){
   return PENDING_ROSTER.find(p=>p.token===token)||null;
@@ -3834,12 +3841,21 @@ function markGameViewed(id){
 let DONATION_GOAL=1000000;
 let DONORS_EXTRA=[]; // Supabaseから読み込む
 
+let DONATION_PUBLIC_TOTAL=null; // 一般表示用の合計額（ログイン中は明細から計算するためnull）
 async function loadDonorsFromSupabase(){
-  // 寄付者一覧
-  const {data:donors,error:err1}=await sb.from('donors').select('*').order('created_at',{ascending:true});
+  // 寄付者一覧。1件ごとの金額はログイン中だけ読み込み、一般の人には合計額と特別協賛の印だけを渡す
+  const loggedIn=await isLoggedIn();
+  let special=new Set();
+  if(loggedIn){ DONATION_PUBLIC_TOTAL=null; }
+  else{
+    const {data:pub,error:pubErr}=await sb.rpc('get_donation_public');
+    if(pubErr){ console.error('寄付合計の読み込みエラー:',pubErr); }
+    else{ DONATION_PUBLIC_TOTAL=(pub&&pub.total)||0; special=new Set((pub&&pub.special_ids)||[]); }
+  }
+  const {data:donors,error:err1}=await sb.from('donors').select(loggedIn?'*':'id,name,note,type,created_at').order('created_at',{ascending:true});
   if(err1){ console.error('donors読み込みエラー:',err1); }
   else { DONORS_EXTRA=(donors||[]).map(r=>({
-    id:r.id, name:r.name, amount:r.amount||0,
+    id:r.id, name:r.name, amount:r.amount||0, isSpecial:special.has(r.id),
     note:r.note||'', type:r.type||'donor',
     createdAt:r.created_at
   })); }
@@ -3852,19 +3868,36 @@ async function loadDonorsFromSupabase(){
   }
 }
 function donationTotal(){
+  if(DONATION_PUBLIC_TOTAL!==null) return DONATION_PUBLIC_TOTAL;
   return DONORS_EXTRA.reduce((sum,d)=>sum+(d.amount||0),0);
+}
+function isSpecialDonor(d){
+  return DONATION_PUBLIC_TOTAL!==null ? !!d.isSpecial : (d.amount||0)>=SP_THRESHOLD;
+}
+// 達成の目印（30・50・70・100%）を実際の金額に合わせて表示する
+function renderMilestones(total,goal){
+  const el=document.getElementById('dMilestones');
+  if(!el) return;
+  let nextShown=false;
+  el.innerHTML=[30,50,70,100].map(p=>{
+    const need=Math.ceil(goal*p/100);
+    if(total>=need) return `<span class="m done">${p===100?'100% 目標達成 🎉':p+'% 達成 ✓'}</span>`;
+    if(!nextShown){ nextShown=true; return `<span class="m next">${p}% まであと ¥${(need-total).toLocaleString('ja-JP')}</span>`; }
+    return `<span class="m">${p}%</span>`;
+  }).join('');
 }
 function animateMeter(){
   const total=donationTotal();
   const goal=DONATION_GOAL||1;
   const pct=Math.min(total/goal*100,100);
   document.getElementById('mf').style.width=pct+'%';
+  renderMilestones(total,goal);
   let s=null;
   function r(ts){
     if(!s)s=ts;
     const p=Math.min((ts-s)/2000,1),e=1-Math.pow(1-p,4),c=Math.round(total*e);
     document.getElementById('dAmt').textContent='¥'+c.toLocaleString('ja-JP');
-    document.getElementById('dpl').textContent=Math.round(c/goal*100)+'% 達成';
+    document.getElementById('dpl').textContent=Math.floor(c/goal*100)+'% 達成';
     if(p<1)requestAnimationFrame(r);
   }
   requestAnimationFrame(r);
@@ -3947,24 +3980,8 @@ rebuildCatMaps();
 
 // PHOTOS
 let currentModalType=null;
-const PH={
-  hard:[
-    {e:'⚾',n:'全力疾走！',l:12},{e:'🤾',n:'逆転打の瞬間',l:8},{e:'🎯',n:'投球特訓',l:15},
-    {e:'💪',n:'渾身の投球',l:23},{e:'🏃',n:'全力ベースラン',l:19},{e:'⚡',n:'素早い守備',l:11},
-    {e:'🎽',n:'打撃練習中',l:7},{e:'🧤',n:'完璧な捕球',l:15},{e:'🏆',n:'勝利の瞬間',l:20},
-    {e:'💦',n:'汗まみれの特訓',l:9},{e:'🦅',n:'高いバウンド',l:14},{e:'🔥',n:'3連打の連続',l:22},
-    {e:'⚾',n:'盗塁成功！',l:18},{e:'🎯',n:'渾身の送球',l:13},{e:'💥',n:'チェンジアップ',l:6},
-    {e:'🏅',n:'全力プレー',l:17},{e:'🥇',n:'粘りの守備',l:10},
-  ],
-  cute:[
-    {e:'😊',n:'ベンチの笑顔',l:21},{e:'🧢',n:'大きめ帽子',l:18},{e:'🌟',n:'試合前笑顔',l:9},
-    {e:'😄',n:'ガッツポーズ',l:25},{e:'🌸',n:'チームの絆',l:14},{e:'🤗',n:'みんなでハイタッチ',l:7},
-    {e:'😁',n:'緊張の試合前',l:16},{e:'👧',n:'かわいいユニフォーム',l:20},{e:'🌈',n:'雨上がりのグラウンド',l:11},
-    {e:'🦋',n:'花道を駆け抜ける',l:5},{e:'🎠',n:'みんなで集合写真',l:23},{e:'🌻',n:'笑顔の交流戦',l:19},
-    {e:'😍',n:'表彰式の笑顔',l:13},{e:'🍙',n:'試合後のおにぎり',l:8},{e:'🌸',n:'春の開幕戦',l:17},
-    {e:'😊',n:'感謝の一礼',l:22},{e:'🎵',n:'仲間と歌う',l:12},
-  ]
-};
+// 公開中の写真（カテゴリ別）。loadPhotosFromSupabase で読み込む
+const PH={ hard:[], cute:[] };
 let liked={},ct=CATS[0][0];
 function rp(){
   renderBest9Grid();
@@ -4138,7 +4155,7 @@ let _spIdx=0;
 
 function getSpecialSponsors(){
   // DONORS_EXTRAの協賛企業（type==='sponsor'）から閾値以上を抽出
-  return DONORS_EXTRA.filter(d=>d.type==='sponsor' && (d.amount||0)>=SP_THRESHOLD && d.name);
+  return DONORS_EXTRA.filter(d=>d.type==='sponsor' && isSpecialDonor(d) && d.name);
 }
 
 function startSpBanner(){
@@ -5348,6 +5365,13 @@ async function submitCheer(){
 }
 
 /* ---------- 管理者画面 ---------- */
+// 一般の人には見せない情報（入力リンクの鍵・寄付金額・名簿の提出分）を、ログイン状態に合わせて読み直す
+async function reloadPrivateData(){
+  try{
+    await Promise.all([loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadDonorsFromSupabase()]);
+    renderAllTeamViews(); renderDonationAdmin(); rebuildDonorRows(); rebuildSponsorRow(); animateMeter(); updateDashboard();
+  }catch(e){ console.error('管理データの読み直しエラー:',e); }
+}
 async function openAdminLogin(){
   // 管理タブに切り替え
   const adminBtn=document.querySelector('.page-nav-btn:last-child');
@@ -5360,6 +5384,7 @@ async function openAdminLogin(){
     if(data && data.session){
       document.getElementById('adminLoginView').style.display='none';
       document.getElementById('adminMainView').style.display='block';
+      await reloadPrivateData();
       renderAdminAll();
       return;
     }
@@ -5385,6 +5410,7 @@ async function adminLogin(){
     }
     document.getElementById('adminLoginView').style.display='none';
     document.getElementById('adminMainView').style.display='block';
+    await reloadPrivateData();
     renderAdminAll();
   }catch(e){
     errEl.textContent='ログインに失敗しました：'+e.message;
@@ -5397,6 +5423,7 @@ async function adminLogout(){
   document.getElementById('adminMainView').style.display='none';
   document.getElementById('adminLoginView').style.display='block';
   closeAdminPanel();
+  await reloadPrivateData();
 }
 function switchAdminTab(el,sectionId){
   document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('on'));
@@ -6075,7 +6102,7 @@ function renderDonationAdmin(){
   }
   list.innerHTML='';
   DONORS_EXTRA.slice().reverse().forEach(d=>{
-    const isSp=(d.type==='sponsor'||d.type==='団体')&&(d.amount||0)>=SP_THRESHOLD;
+    const isSp=(d.type==='sponsor'||d.type==='団体')&&isSpecialDonor(d);
     const row=document.createElement('div');
     row.className='donor-table-row'+(isSp?' donor-sp-row':'');
     row.innerHTML=`
@@ -6117,7 +6144,7 @@ function updateDashboard(){
   animateCount(document.getElementById('dashTeamsVal'), teamCount);
 
   // 協賛企業・団体数（type==='sponsor' または type==='団体'）
-  const sponsorCount=DONORS_EXTRA.filter(d=>(d.type==='sponsor'||d.type==='団体')&&(d.amount||0)>=SP_THRESHOLD).length;
+  const sponsorCount=DONORS_EXTRA.filter(d=>(d.type==='sponsor'||d.type==='団体')&&isSpecialDonor(d)).length;
   animateCount(document.getElementById('dashSponsorsVal'), sponsorCount);
 
   // 応援メッセージ数（承認済み）
@@ -6147,8 +6174,7 @@ async function recordAccess(){
 }
 recordAccess();
 
-// 初期描画とデータ変更時に呼び出せるよう公開
-updateDashboard();
+// 集計の初回表示は、データを読み込み終えてから行う（読み込み前の仮の数字を見せないため）
 
 /* ============================================================
    活動アルバム
@@ -7288,6 +7314,10 @@ async function deleteTeamCompletely(teamName){
 
 async function ensureTeamToken(team){
   if(team.editToken) return team.editToken;
+  // 手元に鍵が無くてもDBに発行済みの場合がある。作り直すと配布済みリンクが無効になるため先に確認する
+  const {data:cur,error:curErr}=await sb.from('teams').select('edit_token').eq('name',team.name).single();
+  if(curErr) throw curErr;
+  if(cur&&cur.edit_token){ team.editToken=cur.edit_token; return cur.edit_token; }
   const token=genRosterToken();
   const teams=TEAMS_ROSTER.map(t=>t.name===team.name?{...t,editToken:token}:t);
   await saveTeamsRoster(teams);
@@ -7295,7 +7325,9 @@ async function ensureTeamToken(team){
 }
 
 async function copyTeamLink(team, btnEl){
-  const token=await ensureTeamToken(team);
+  let token;
+  try{ token=await ensureTeamToken(team); }
+  catch(e){ alert('❌ リンクを取得できませんでした：'+(e.message||e)); return; }
   const url=buildRosterLinkUrl(token);
   const orig=btnEl?btnEl.textContent:'';
   try{
@@ -7538,6 +7570,7 @@ function csvEscapeCell(v){
 
 /* ---- チーム専用入力ページ（?roster=トークン） ---- */
 let _tiCurrentToken=null;
+let _tiTeam=null; // 入力リンクの鍵で照合できたチーム（サーバー側の関数 get_team_by_token で取得）
 let _tiRowSeq=0;
 let _tiRemovedPhotoUrls=[]; // フォーム上で「選手を削除」した行が持っていた写真URL（送信成功後にまとめて孤児削除）
 
@@ -7548,14 +7581,30 @@ function checkTeamTokenAccess(){
   showTeamInputPage(token);
 }
 
-function showTeamInputPage(token){
+async function showTeamInputPage(token){
   _tiCurrentToken=token;
+  _tiTeam=null;
   const nav=document.querySelector('.page-nav');
   if(nav) nav.style.display='none';
   document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('on'));
   const page=document.getElementById('page-team-input');
   if(page) page.classList.add('on');
-  const team=findTeamByToken(token);
+  // 鍵の一覧は公開していないため、照合はサーバー側で行い、該当チームの内容だけを受け取る
+  let row=null;
+  try{
+    const {data,error}=await withTimeout(sb.rpc('get_team_by_token',{p_token:token}), 10000);
+    if(error) throw error;
+    row=data||null;
+  }catch(e){
+    console.error('入力リンクの照合エラー:',e);
+    alert('通信エラーで名簿を読み込めませんでした。電波の良い場所でページを再読み込みしてください。');
+    return;
+  }
+  const team=row?{
+    name:row.name, manager:row.manager||'', coaches:row.coaches||'',
+    roster:row.roster||[], teamPhotoUrl:row.team_photo_url||undefined, editToken:token
+  }:null;
+  _tiTeam=team;
   if(!team){
     document.getElementById('tiNotFound').style.display='block';
     document.getElementById('tiFormWrap').style.display='none';
@@ -7716,7 +7765,7 @@ async function submitTeamRoster(){
   const errEl=document.getElementById('tiError');
   const okEl=document.getElementById('tiSuccess');
   errEl.textContent=''; okEl.textContent='';
-  const team=findTeamByToken(_tiCurrentToken);
+  const team=_tiTeam;
   if(!team){ showInlineMsg('tiError','エラーが発生しました。ページを再読み込みしてください。'); return; }
   const rowsEl=document.getElementById('tiRosterRows');
   const roster=[];
@@ -7750,7 +7799,7 @@ async function submitTeamRoster(){
     let teamPhotoUrl=_tiExistingTeamPhotoUrl||undefined;
     if(_pendingTiTeamPhotoBlob){
       showInlineMsg('tiSuccess','集合写真をアップロード中…');
-      const path='roster/'+_tiCurrentToken+'_team_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+extFromBlob(_pendingTiTeamPhotoBlob);
+      const path='roster/team_'+Date.now()+'_'+Math.random().toString(36).slice(2,10)+'.'+extFromBlob(_pendingTiTeamPhotoBlob);
       try{
         const {error:upErr}=await withTimeout(storageUpload(path, _pendingTiTeamPhotoBlob), 15000);
         if(!upErr){
@@ -7764,7 +7813,7 @@ async function submitTeamRoster(){
       showInlineMsg('tiSuccess','写真をアップロード中…（'+photoJobs.length+'枚）');
       for(let i=0;i<photoJobs.length;i++){
         const job=photoJobs[i];
-        const path='roster/'+_tiCurrentToken+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+extFromBlob(job.blob);
+        const path='roster/'+Date.now()+'_'+Math.random().toString(36).slice(2,10)+'.'+extFromBlob(job.blob);
         try{
           const {error:upErr}=await withTimeout(storageUpload(path, job.blob), 15000);
           if(!upErr){
@@ -7784,7 +7833,7 @@ async function submitTeamRoster(){
     PENDING_ROSTER=PENDING_ROSTER.filter(p=>p.token!==_tiCurrentToken).concat([entry]);
     // 提出が確定してから、差し替え・削除で不要になった旧ファイルを孤児化させずに削除する。
     // ただし「現在公開中（承認済み）の写真」はここではまだ消さない
-    // （このチェック時点でteamはfindTeamByTokenで取得した公開中データそのもの。
+    // （このチェック時点でteamはページを開いたときに取得した公開中データそのもの。
     //   承認前に消すとサイトの表示が壊れるため、承認/却下のタイミングまで温存する）。
     const liveUrls=new Set((team.roster||[]).map(p=>p.photoUrl).filter(Boolean));
     if(team.teamPhotoUrl) liveUrls.add(team.teamPhotoUrl);
