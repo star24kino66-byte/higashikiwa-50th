@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=5"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=6"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1403,6 +1403,8 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 @media(prefers-reduced-motion:reduce){.lv-b span,.gb td.now{animation:none !important;}}
 .ru{margin-top:2.2rem;} .ru h3{margin:20px 0 2px;padding:7px 14px;border-radius:8px;background:linear-gradient(110deg,#0b1730,#1a3260 65%,#4a1550);color:#fff;font-size:17px;font-weight:700;} .ru dl{margin:0;} .ru dl>div{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);} .ru dt{flex:0 0 6.4em;font-size:14.5px;font-weight:700;color:#58637c;line-height:1.7;} .ru dd{flex:1;min-width:0;margin:0;font-size:16px;font-weight:500;line-height:1.65;color:#16264a;overflow-wrap:anywhere;}
 [data-theme="minecraft"] .ru{padding:14px;background:#eef1e6;border:3px solid #2b2b2b;}
+.tl{list-style:none;margin:0;padding:0;} .tl li{position:relative;display:flex;gap:30px;padding:0 0 20px;} .tl time{flex:0 0 92px;text-align:right;font-family:var(--f-num);font-size:19.5px;font-weight:700;line-height:1.3;color:#16264a;white-space:nowrap;} .tl li::before{content:'';position:absolute;left:101px;top:8px;width:12px;height:12px;border-radius:50%;background:#d61f77;z-index:1;} .tl li:not(:last-child)::after{content:'';position:absolute;left:106px;top:12px;bottom:-8px;width:2px;background:#d9a63a;} .tl div{flex:1;min-width:0;} .tl b{display:block;font-size:17px;font-weight:700;line-height:1.55;color:#16264a;} .tl span{display:block;font-size:14.5px;line-height:1.6;color:#4a5670;}
+.tt2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;} .tt2 h3{margin-top:0;} .ru .tt2 dl>div{display:block;padding:9px 2px;} .ru .tt2 dt{font-size:14px;line-height:1.4;} .ru .tt2 dd{font-family:var(--f-num);font-size:20px;font-weight:700;line-height:1.35;} .ru .ev dt{flex-basis:7.6em;color:#16264a;font-size:15px;}
 </style>
 </head>
 <body>
@@ -4016,6 +4018,9 @@ function downloadInfoTemplate(){
     ['大会名','東岐波クラブ創立50周年記念大会'],
     ['開催日','2027年10月10日（日）'],
     ['会場','東部グラウンド'],
+    ['当日：7:45〜8:15','受付'],
+    ['試合時刻A級：準決勝 1','9:30〜11:00'],
+    ['催し：遠投','チームの代表選手で競います'],
     ['A級ルール：試合時間','90分'],
     ['A級ルール：同点のとき','タイブレーク'],
     ['C級ルール：試合時間','60分'],
@@ -8310,13 +8315,23 @@ function infoRulesHtml(rules){
   const g=[...new Set(rules.map(x=>x[0]))];
   return '<section class="ru"><div class="sl">試合のルール</div>'+g.map(n=>'<h3>'+esc(n)+'</h3><dl>'+rules.filter(x=>x[0]===n).map(x=>'<div><dt>'+esc(x[1])+'</dt><dd>'+infoValueHtml(x[2])+'</dd></div>').join('')+'</dl>').join('')+'</section>';
 }
+// 当日の流れ・試合の時刻・催し：項目名が「当日：8:30」「試合時刻A級：準決勝」「催し：遠投」の形なら、それぞれの欄にまとめる
+function infoDayHtml(day,times,events){
+  let h='';
+  if(day.length) h+='<section class="ru"><div class="sl">当日の流れ</div><ol class="tl">'+day.map(x=>{ const [t,...sub]=String(x[1]).split(/\r\n|\n/).map(v=>v.trim()).filter(Boolean); return '<li><time>'+esc(x[0])+'</time><div><b>'+esc(t||'')+'</b>'+sub.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></li>'; }).join('')+'</ol></section>';
+  if(times.length) h+='<section class="ru"><div class="sl">試合の時刻</div><div class="tt2">'+[...new Set(times.map(x=>x[0]))].map(n=>'<div><h3>'+esc(n)+'</h3><dl>'+times.filter(x=>x[0]===n).map(x=>'<div><dt>'+esc(x[1])+'</dt><dd>'+esc(x[2])+'</dd></div>').join('')+'</dl></div>').join('')+'</div></section>';
+  if(events.length) h+='<section class="ru"><div class="sl">催し</div><dl>'+events.map(x=>'<div class="ev"><dt>'+esc(x[0])+'</dt><dd>'+infoValueHtml(x[1])+'</dd></div>').join('')+'</dl></section>';
+  return h;
+}
 // 大会要綱：開催日と会場を大きく、短い項目はタイル、残りは一覧で表示する
 function renderTournamentInfo(items){
   const el=document.getElementById('tournamentInfoBody');
   if(!el) return;
-  const rest=[], tiles=[], rules=[]; let wide='';
+  const rest=[], tiles=[], rules=[], day=[], times=[], events=[]; let wide='';
   items.forEach(it=>{
     const k=String(it.key||''), v=String(it.val==null?'':it.val), head='<div class="if-k"><span aria-hidden="true">'+infoIcon(k)+'</span>'+esc(k)+'</div>';
+    const nk=k.normalize('NFKC').replace(/~/g,'〜'), sp=nk.match(/^(当日|催し|試合時刻(.*?))\s*:\s*(.+)$/);
+    if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
     const ru=k.normalize('NFKC').match(/^(.*?)ルール\s*[:\/]\s*(.+)$/); if(ru){ rules.push([ru[1].trim()||'共通',ru[2].trim(),v]); return; }
     if(k==='大会名') return; // 大会名はトップとページ上部で分かるため、一覧の最後にまとめる
     if(k==='開催日'){
@@ -8330,7 +8345,7 @@ function renderTournamentInfo(items){
   });
   if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
   const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
-  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+infoRulesHtml(rules);
+  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+infoDayHtml(day,times,events)+infoRulesHtml(rules);
 }
 
 /* ---------- 対戦チームアコーディオン ---------- */
