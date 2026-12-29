@@ -242,7 +242,7 @@ function friendlyErrorMessage(e, fallback){
 <style>
 /* ===== テーマ変数（Classic=既定値。7/5版デザインに準拠） ===== */
 :root{
-  --sp-top-height:62px;
+  --sp-top-height:87px;
   --theme-nav-active-bg:#1a3260;
   --theme-nav-active-text:#fff;
   --theme-hero-bg:linear-gradient(155deg,#060e1e 0%,#1a3260 45%,#2a0d3a 100%);
@@ -1194,6 +1194,31 @@ img{
 .admin-panel>.ph{margin:0 auto 1rem;max-width:700px;} #siteShareCard,#publicThemeCard{max-width:700px !important;margin:0 auto 1rem !important;padding:1.25rem;border-radius:14px;} #siteShareCard .admin-form-title,#publicThemeCard .admin-form-title{font-size:18px;font-weight:800;} #siteShareCard p,#publicThemeCard p{font-size:14px !important;line-height:1.65;}
 #themePickMenu{display:grid;grid-template-columns:1fr 1fr;gap:10px;} .theme-pick-btn{margin:0;padding:0 0 10px;border-radius:12px;overflow:hidden;background:#fff;border:2px solid #dde2ee;font-size:14px;text-align:center;} .theme-pick-btn.on{background:#fff;color:#c4166c;border-color:#e0247f;box-shadow:0 0 0 2px rgba(224,36,127,.2);} .theme-pick-btn i{display:block;height:54px;margin-bottom:9px;}
 .theme-pick-reset{font-size:14px;min-height:44px;color:#5c667e;margin-top:10px;} .admin-login{max-width:700px;margin:0 auto 1rem;padding:1rem 1.25rem;}
+
+/* =========================================================
+   協賛バナー（ロゴ・担当者写真に対応）
+   ========================================================= */
+.sp-top{gap:12px;padding:9px 14px;min-height:78px;cursor:pointer;text-align:left;color:#14223f;background:linear-gradient(100deg,#fffdf2 0%,#ffeeb0 55%,#ffd24a 100%);border:none;border-bottom:3px solid #d99a12;box-shadow:0 4px 16px rgba(0,0,0,.32);overflow:hidden;font-family:inherit;width:100%;}
+.sp-top::after{content:'';position:absolute;top:-20px;bottom:-20px;left:-90px;width:58px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:spShine 5s ease-in-out infinite;pointer-events:none;}
+@keyframes spShine{0%,55%{left:-90px;}85%,100%{left:110%;}}
+.sp-in{display:flex;align-items:center;gap:12px;width:100%;max-width:860px;margin:0 auto;min-width:0;}
+.sp-in .sp-fixed-body{gap:1px;} .sp-top .sp-fixed-badge{align-self:flex-start;margin:0 0 1px;padding:2px 9px;border-radius:4px;background:#d61f77;color:#fff;font-size:11.5px;letter-spacing:.06em;}
+.sp-top .sp-fixed-name{font-size:19px;font-weight:900;color:#14223f;line-height:1.25;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;} .sp-top .sp-fixed-msg{font-size:12.5px;font-weight:600;color:#4a3a10;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.sp-logo{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:84px;height:58px;padding:4px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px rgba(20,34,63,.14),0 2px 6px rgba(20,34,63,.18);overflow:hidden;} .sp-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.sp-logo.mono{width:58px;background:#14223f;color:#ffd95a;font-size:28px;font-weight:900;}
+.sp-face{flex:0 0 auto;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px #d61f77,0 2px 7px rgba(20,34,63,.3);background:#fff;}
+@media(prefers-reduced-motion:reduce){.sp-top::after{animation:none;display:none;}}
+/* トップページの大きな協賛枠 */
+#spStage{order:3;} .st-card{position:relative;overflow:hidden;width:100%;margin-bottom:1.2rem;padding:0;border:3px solid #f0c94f;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(120,80,0,.2);}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 15px;background:linear-gradient(90deg,#14223f,#24427c);color:#ffd95a;font-size:15px;font-weight:900;letter-spacing:.1em;} .st-dots{display:flex;gap:5px;} .st-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);} .st-dots i.on{background:#ffd95a;}
+.st-body{display:grid;padding:16px;} .st-slide{grid-area:1/1;align-self:center;min-width:0;visibility:hidden;} .st-slide.on{visibility:visible;} .st-slide.sw-in{animation:stIn .5s ease;} @keyframes stIn{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:none;}}
+.st-logo{display:flex;align-items:center;justify-content:center;height:112px;margin-bottom:12px;border-radius:12px;background:#fff;} .st-logo img{max-width:92%;max-height:100%;object-fit:contain;}
+.st-main{display:flex;gap:14px;align-items:center;} .st-main .sp-face{width:92px;height:92px;} .st-main .sp-logo.mono{width:78px;height:78px;font-size:38px;border-radius:14px;}
+.st-name{font-size:21px;font-weight:900;line-height:1.35;color:#14223f;overflow-wrap:anywhere;} .st-contact{margin-top:2px;font-size:13.5px;font-weight:700;color:#6a5a2a;} .st-msg{margin-top:6px;font-size:14.5px;line-height:1.65;color:#36425c;}
+.st-link{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:13px;border-radius:11px;background:#d61f77;color:#fff;font-size:15px;font-weight:800;text-decoration:none;}
+.sponsor-card .sp-logo{width:92px;height:66px;} .sponsor-card .sp-logo.mono{width:58px;height:58px;} .sponsor-card>div:last-child{min-width:0;}
+.im-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;} .im-prev{flex:0 0 64px;height:64px;display:flex;align-items:center;justify-content:center;border:1px dashed #c3cbe0;border-radius:9px;background:#fff;color:#7a849b;font-size:12px;overflow:hidden;} .im-prev img{max-width:100%;max-height:100%;object-fit:contain;}
+.im-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px 10px;border:1px solid #c3cbe0;border-radius:9px;background:#f0f3fa;color:#1a3260;font-size:14px;font-weight:700;cursor:pointer;} .im-del{min-height:46px;padding:0 13px;border:1px solid #f0b3cc;border-radius:9px;background:#fff;color:#c4166c;font-size:13px;font-weight:700;cursor:pointer;}
 </style>
 </head>
 <body>
@@ -1215,23 +1240,8 @@ img{
   </div>
 </div>
 
-<!-- 特別協賛 固定バナー（全タブ共通・常時表示） -->
-<div class="sp-fixed hidden" id="spFixedBanner">
-  <span class="sp-fixed-badge">特別協賛</span>
-  <div class="sp-fixed-body">
-    <span class="sp-fixed-name" id="spFixedName"></span>
-    <span class="sp-fixed-msg" id="spFixedMsg"></span>
-  </div>
-</div>
-
 <!-- 特別協賛 上部バナー（全タブ共通・body直下で常時表示） -->
-<div class="sp-top hidden" id="spTopBanner">
-  <span class="sp-fixed-badge">特別協賛</span>
-  <div class="sp-fixed-body">
-    <span class="sp-fixed-name" id="spTopName">協賛企業様を募集中</span>
-    <span class="sp-fixed-msg" id="spTopMsg">50周年記念大会へのご支援をお待ちしております</span>
-  </div>
-</div>
+<button type="button" class="sp-top hidden" id="spTopBanner" onclick="onSpBannerTap()"></button>
 
 <!-- PAGE NAV（常時表示） -->
 <nav class="page-nav" style="max-width:700px;margin:var(--sp-top-height) auto .4rem;">
@@ -1270,6 +1280,9 @@ img{
   </div>
   <div class="hero-count" id="evCount" style="display:none;"></div>
 </div>
+
+<!-- 特別協賛（大きな枠） -->
+<div id="spStage" style="display:none;"></div>
 
 <!-- 大会要綱・寄付協賛への入口 -->
 <div class="ev-btns" id="eventCard">
@@ -1836,7 +1849,7 @@ img{
       <div class="admin-form-card">
         <div class="admin-form-title" id="donorFormTitle">➕ 寄付者・協賛企業の追加</div>
         <div class="admin-form-row">
-          <select id="donorTypeInput" style="flex:none;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;">
+          <select id="donorTypeInput" onchange="toggleSponsorFields()" style="flex:none;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;">
             <option value="donor">個人</option>
             <option value="sponsor">団体（企業・団体含む）</option>
           </select>
@@ -1847,6 +1860,13 @@ img{
         </div>
         <div class="admin-form-row">
           <input type="text" id="donorNoteInput" placeholder="ひとことメッセージ（任意）" style="flex:1;">
+        </div>
+        <div id="donorSponsorFields" style="display:none;">
+          <div class="admin-form-row"><input type="text" id="donorContactInput" placeholder="担当者名（任意）例：店長 山田 太郎" maxlength="40" style="flex:1;"></div>
+          <div class="admin-form-row"><input type="url" id="donorLinkInput" placeholder="ホームページ（任意）https://…" style="flex:1;"></div>
+          <div class="im-row"><span class="im-prev" id="donorLogoPrev">ロゴ</span><label class="im-btn">企業ロゴを選ぶ<input type="file" accept="image/*" hidden onchange="pickSponsorImage('logo',this)"></label><button type="button" class="im-del" onclick="clearSponsorImage('logo')">外す</button></div>
+          <div class="im-row"><span class="im-prev" id="donorPhotoPrev">写真</span><label class="im-btn">担当者の写真を選ぶ<input type="file" accept="image/*" hidden onchange="pickSponsorImage('photo',this)"></label><button type="button" class="im-del" onclick="clearSponsorImage('photo')">外す</button></div>
+          <p style="font-size:13px;color:#5c667e;line-height:1.6;margin:0 0 8px;">写真は、ご本人にサイト掲載の了解をいただいてから登録してください。</p>
         </div>
         <button class="ubtn" id="donorSubmitBtn" onclick="addDonor()">登録する</button>
         <button class="btn-reject" id="donorCancelBtn" onclick="cancelEditDonor()" style="display:none;width:100%;margin-top:8px;padding:10px;font-size:14px;">修正をやめる</button>
@@ -3273,8 +3293,6 @@ function applySiteName(){
   if(GAMES.length===0) renderLatestScoreboard(); // 「準備中」の案内に開催日を反映する
   const heroSub=document.getElementById('heroSubtitle');
   if(heroSub) heroSub.textContent=SITE_HERO_SUBTITLE;
-  const topMsg=document.getElementById('spTopMsg');
-  if(topMsg) topMsg.textContent=`${SITE_TOURNAMENT_TITLE}へのご支援をお待ちしております`;
   const mtName=document.getElementById('mainTeamName');
   if(mtName) mtName.textContent=SITE_TEAM_NAME;
   const mtTag=document.getElementById('mainTeamTag');
@@ -3981,11 +3999,12 @@ async function loadDonorsFromSupabase(){
     if(pubErr){ console.error('寄付合計の読み込みエラー:',pubErr); }
     else{ DONATION_PUBLIC_TOTAL=(pub&&pub.total)||0; special=new Set((pub&&pub.special_ids)||[]); }
   }
-  const {data:donors,error:err1}=await sb.from('donors').select(loggedIn?'*':'id,name,note,type,created_at').order('created_at',{ascending:true});
+  const {data:donors,error:err1}=await sb.from('donors').select(loggedIn?'*':'id,name,note,type,created_at,logo_url,photo_url,contact,link_url').order('created_at',{ascending:true});
   if(err1){ console.error('donors読み込みエラー:',err1); }
   else { DONORS_EXTRA=(donors||[]).map(r=>({
     id:r.id, name:r.name, amount:r.amount||0, isSpecial:special.has(r.id),
     note:r.note||'', type:r.type||'donor',
+    logo:r.logo_url||'', photo:r.photo_url||'', contact:r.contact||'', link:r.link_url||'',
     createdAt:r.created_at
   })); }
   // 目標金額
@@ -4284,7 +4303,8 @@ function rebuildSponsorRow(){
     const col=colors[i%colors.length];
     const d=document.createElement('div');
     d.className='sponsor-card';
-    d.innerHTML=`<div>${isSpecialDonor(s)?'<span class="sponsor-sp">特別協賛</span>':''}<span class="sponsor-name">${esc(s.name)}</span><span class="sponsor-msg">${esc(s.note)||'ご協賛ありがとうございます。'}</span></div>`;
+    d.style.cursor='pointer'; d.onclick=()=>openSponsorModal(s.id);
+    d.innerHTML=`${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<div>${isSpecialDonor(s)?'<span class="sponsor-sp">特別協賛</span>':''}<span class="sponsor-name">${esc(s.name)}</span><span class="sponsor-msg">${esc(s.note)||'ご協賛ありがとうございます。'}</span></div>`;
     sponsorTrack.appendChild(d);
   });
 }
@@ -4300,22 +4320,39 @@ function getSpecialSponsors(){
   return DONORS_EXTRA.filter(d=>d.type==='sponsor' && isSpecialDonor(d) && d.name);
 }
 
+let _spCurrentId=null;
+// ロゴがあればロゴ、無ければ頭文字のタイル
+function spLogoHtml(d){
+  return d.logo?`<span class="sp-logo"><img src="${esc(resolveMediaUrl(d.logo))}" alt="" decoding="async"></span>`
+    :(d.photo?'':`<span class="sp-logo mono" aria-hidden="true">${esc(String(d.name||'').trim().charAt(0).toUpperCase())}</span>`);
+}
+function spFaceHtml(d){ return d.photo?`<img class="sp-face" src="${esc(resolveMediaUrl(d.photo))}" alt="${esc(d.contact||d.name)}" decoding="async">`:''; }
+function spLink(d){ return /^https?:\/\//i.test(d.link||'')?d.link:''; }
+function spDetailHtml(d){
+  return `${d.logo?`<div class="st-logo"><img src="${esc(resolveMediaUrl(d.logo))}" alt="${esc(d.name)} ロゴ" decoding="async"></div>`:''}
+    <div class="st-main">${d.photo?spFaceHtml(d):(d.logo?'':spLogoHtml(d))}<div><div class="st-name">${esc(d.name)}</div>${d.contact?`<div class="st-contact">${esc(d.contact)}</div>`:''}<div class="st-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</div></div></div>
+    ${spLink(d)?`<a class="st-link" href="${esc(spLink(d))}" target="_blank" rel="noopener noreferrer">ホームページを見る</a>`:''}`;
+}
+function openSponsorModal(id){
+  const d=DONORS_EXTRA.find(x=>x.id===id); if(!d) return;
+  currentModalType=null;
+  document.getElementById('modalTitle').textContent=isSpecialDonor(d)?'特別協賛':'ご協賛企業・団体様';
+  document.getElementById('modalList').innerHTML=spDetailHtml(d);
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function onSpBannerTap(){ if(_spCurrentId) openSponsorModal(_spCurrentId); else { switchPageByName('donation'); } }
 function startSpBanner(){
   if(!FEATURES.donation) return;
-  const sponsors=getSpecialSponsors();
-  const banner=document.getElementById('spFixedBanner');
-  const topBanner=document.getElementById('spTopBanner');
-  if(!banner) return;
-  // 上部バナーはデータ取得後に表示
-  if(topBanner) topBanner.classList.remove('hidden');
+  const sponsors=getSpecialSponsors(), topBanner=document.getElementById('spTopBanner'), stage=document.getElementById('spStage');
+  if(!topBanner) return;
+  if(_spTimer) clearTimeout(_spTimer);
+  topBanner.classList.remove('hidden');
   if(sponsors.length===0){
-    document.getElementById('spTopName').textContent='協賛企業様を募集中';
-    document.getElementById('spTopMsg').textContent=`${SITE_TOURNAMENT_TITLE}へのご支援をお待ちしております`;
+    _spCurrentId=null; stage.style.display='none'; stage.innerHTML='';
+    topBanner.innerHTML=`<span class="sp-in"><span class="sp-logo mono" aria-hidden="true">⚾</span><span class="sp-fixed-body"><span class="sp-fixed-name">協賛企業様を募集中</span><span class="sp-fixed-msg">${esc(SITE_TOURNAMENT_TITLE)}へのご支援をお待ちしております</span></span></span>`;
     _syncSpTopHeight();
     return;
   }
-  if(_spBannerDismissed) return;
-  // 協賛の帯は上部のみ（下部はスマホのメニューに使う）。全社を順番に表示する
   _spIdx=0;
   showSpSlide(sponsors);
 }
@@ -4335,43 +4372,22 @@ function _syncSpTopHeight(){
 }
 window.addEventListener('resize', ()=>{ _syncSpTopHeight(); });
 
+// 上の帯とトップの大きな枠に、同じ企業を8秒ずつ順番に出す。
+// 大きな枠は全社ぶんを同じ場所に重ねておき、切り替わっても高さ（下の並び）が動かないようにする
 function showSpSlide(sponsors){
-  if(_spBannerDismissed) return;
-  const banner=document.getElementById('spFixedBanner');
-  const topBanner=document.getElementById('spTopBanner');
-  // 下部：_spIdx番目
-  const sBot=sponsors[_spIdx % sponsors.length];
-  document.getElementById('spFixedName').textContent=sBot.name;
-  document.getElementById('spFixedMsg').textContent=sBot.note||`${sBot.name}より子どもたちへ応援のメッセージ`;
-  banner.classList.remove('fade-out');
-  banner.classList.add('fade-in');
-  // 上部：_spIdx番目を順番に表示
-  const sTop=sponsors[_spIdx % sponsors.length];
-  document.getElementById('spTopName').textContent=sTop.name;
-  document.getElementById('spTopMsg').textContent=sTop.note||`${sTop.name}より子どもたちへ応援のメッセージ`;
-  if(topBanner){topBanner.classList.remove('fade-out');topBanner.classList.add('fade-in');}
+  const top=document.getElementById('spTopBanner'), stage=document.getElementById('spStage'), k=_spIdx%sponsors.length, d=sponsors[k];
+  _spCurrentId=d.id;
+  top.innerHTML=`<span class="sp-in">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-fixed-badge">特別協賛</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>`;
+  top.classList.remove('fade-out'); top.classList.add('fade-in');
+  stage.style.display='';
+  stage.innerHTML=`<div class="st-card"><div class="st-head"><span>特別協賛</span>${sponsors.length>1?'<span class="st-dots" aria-hidden="true">'+sponsors.map((_,i)=>'<i'+(i===k?' class="on"':'')+'></i>').join('')+'</span>':''}</div><div class="st-body">${sponsors.map((x,i)=>`<div class="st-slide${i===k?' on'+(sponsors.length>1?' sw-in':''):''}">${spDetailHtml(x)}</div>`).join('')}</div></div>`;
   _syncSpTopHeight();
-  // 8秒後にフェードアウト→次へ
   if(_spTimer) clearTimeout(_spTimer);
   if(sponsors.length===1) return; // 1社だけなら切り替え不要
   _spTimer=setTimeout(()=>{
-    banner.classList.remove('fade-in');
-    banner.classList.add('fade-out');
-    if(topBanner){topBanner.classList.remove('fade-in');topBanner.classList.add('fade-out');}
-    setTimeout(()=>{
-      _spIdx++;
-      showSpSlide(sponsors);
-    },700);
+    top.classList.remove('fade-in'); top.classList.add('fade-out');
+    setTimeout(()=>{ _spIdx++; showSpSlide(sponsors); },600);
   },8000);
-}
-
-function dismissSpBanner(){
-  _spBannerDismissed=true;
-  if(_spTimer) clearTimeout(_spTimer);
-  const banner=document.getElementById('spFixedBanner');
-  if(banner) banner.classList.add('hidden');
-  // 上部バナーは常時表示のため非表示にしない
-  document.querySelectorAll('.sp-fixed-spacer').forEach(s=>s.remove());
 }
 
 function openVisitorEdit(){
@@ -4504,7 +4520,8 @@ function openModal(type){
       const row=document.createElement('div');
       row.className='modal-row';
       const sDate=s.createdAt?new Date(s.createdAt).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-      row.innerHTML=`<div><span class="sponsor-name">${esc(s.name||s.n||'')}</span><span class="sponsor-msg">${esc(s.note||s.m||'')}</span>${sDate?`<span class="dc-date">${sDate}</span>`:''}</div>`;
+      row.style.cssText='display:flex;gap:12px;align-items:center;cursor:pointer;'; row.onclick=()=>openSponsorModal(s.id);
+      row.innerHTML=`${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<div><span class="sponsor-name">${esc(s.name||s.n||'')}</span><span class="sponsor-msg">${esc(s.note||s.m||'')}</span>${sDate?`<span class="dc-date">${sDate}</span>`:''}</div>`;
       list.appendChild(row);
     });
   } else if(type==='photo'){
@@ -6194,6 +6211,34 @@ async function updateGoal(){
   } catch(e){ alert('保存に失敗しました。もう一度お試しください。'); console.error(e); }
 }
 let _editDonorId=null; // 修正中の寄付者（nullなら新規登録）
+// 協賛企業のロゴ・担当者写真。blob=新しく選んだ画像、cur=登録済みの保存先
+let _spImg={logo:{blob:null,cur:''},photo:{blob:null,cur:''}};
+const SP_IMG_LABEL={logo:'ロゴ',photo:'写真'};
+function toggleSponsorFields(){ document.getElementById('donorSponsorFields').style.display=document.getElementById('donorTypeInput').value==='sponsor'?'':'none'; }
+function drawSponsorImage(k){
+  const el=document.getElementById(k==='logo'?'donorLogoPrev':'donorPhotoPrev'), m=_spImg[k], src=m.blob?URL.createObjectURL(m.blob):(m.cur?resolveMediaUrl(m.cur):'');
+  el.innerHTML=src?'<img alt="" src="'+esc(src)+'">':SP_IMG_LABEL[k];
+}
+function clearSponsorImage(k){ _spImg[k]={blob:null,cur:''}; drawSponsorImage(k); }
+// ロゴは切り取らず、背景の透明も残したまま縮小する
+function resizeLogo(file){
+  return new Promise((ok,ng)=>{
+    const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{ const w0=img.naturalWidth||600,h0=img.naturalHeight||400,z=Math.min(1,700/Math.max(w0,h0)),c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w0*z)); c.height=Math.max(1,Math.round(h0*z)); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?ok(b):ng(new Error('画像を変換できませんでした')),'image/png'); };
+    img.onerror=()=>{ URL.revokeObjectURL(u); ng(new Error('この画像は読み込めません')); }; img.src=u;
+  });
+}
+async function pickSponsorImage(k,input){
+  const file=input.files&&input.files[0]; input.value=''; if(!file) return;
+  try{ _spImg[k].blob=k==='logo'?await resizeLogo(file):await openCropModal(file,1); drawSponsorImage(k); }
+  catch(e){ if(e&&e.message&&k==='logo') alert('❌ '+e.message); }
+}
+async function uploadSponsorImage(k){
+  const m=_spImg[k]; if(!m.blob) return m.cur||null;
+  const ext={'image/png':'png','image/webp':'webp'}[m.blob.type]||'jpg', path='logo/sp_'+k+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  const {error}=await storageUpload(path,m.blob); if(error) throw new Error(SP_IMG_LABEL[k]+'のアップロードに失敗しました：'+error.message);
+  return path;
+}
 function editDonor(id){
   const d=DONORS_EXTRA.find(x=>x.id===id); if(!d) return;
   _editDonorId=id;
@@ -6201,6 +6246,8 @@ function editDonor(id){
   document.getElementById('donorNameInput').value=d.name||'';
   document.getElementById('donorAmtInput').value=d.amount||'';
   document.getElementById('donorNoteInput').value=d.note||'';
+  document.getElementById('donorContactInput').value=d.contact||''; document.getElementById('donorLinkInput').value=d.link||'';
+  _spImg={logo:{blob:null,cur:d.logo||''},photo:{blob:null,cur:d.photo||''}}; drawSponsorImage('logo'); drawSponsorImage('photo'); toggleSponsorFields();
   document.getElementById('donorFormTitle').textContent='✏️ 「'+d.name+'」の修正';
   document.getElementById('donorSubmitBtn').textContent='修正を保存する';
   document.getElementById('donorCancelBtn').style.display='block';
@@ -6208,7 +6255,8 @@ function editDonor(id){
 }
 function cancelEditDonor(){
   _editDonorId=null;
-  ['donorNameInput','donorAmtInput','donorNoteInput'].forEach(i=>{ document.getElementById(i).value=''; });
+  ['donorNameInput','donorAmtInput','donorNoteInput','donorContactInput','donorLinkInput'].forEach(i=>{ document.getElementById(i).value=''; });
+  clearSponsorImage('logo'); clearSponsorImage('photo'); toggleSponsorFields();
   document.getElementById('donorFormTitle').textContent='➕ 寄付者・協賛企業の追加';
   document.getElementById('donorSubmitBtn').textContent='登録する';
   document.getElementById('donorCancelBtn').style.display='none';
@@ -6233,23 +6281,29 @@ async function addDonor(){
   if(!name){ alert('名前・企業名を入力してください'); return; }
   if(!amount || amount<=0){ alert('正しい金額を入力してください'); return; }
 
+  const contact=type==='sponsor'?document.getElementById('donorContactInput').value.trim():'';
+  const link=type==='sponsor'?document.getElementById('donorLinkInput').value.trim():'';
+  if(link&&!/^https?:\/\//i.test(link)){ alert('ホームページは https:// から始まる形で入力してください'); return; }
+  const btn=document.getElementById('donorSubmitBtn'); btn.disabled=true;
   try{
+    const old=_editDonorId?DONORS_EXTRA.find(d=>d.id===_editDonorId):null;
+    const logo_url=type==='sponsor'?await uploadSponsorImage('logo'):null, photo_url=type==='sponsor'?await uploadSponsorImage('photo'):null;
+    const row={ name, amount, note, type, contact:contact||null, link_url:link||null, logo_url, photo_url };
     if(_editDonorId){
-      const {data,error}=await sb.from('donors').update({ name, amount, note, type }).eq('id',_editDonorId).select('id');
+      const {data,error}=await sb.from('donors').update(row).eq('id',_editDonorId).select('id');
       if(error||!data||data.length===0){ alert('修正を保存できませんでした。ログインし直してもう一度お試しください。'+(error?'\n'+error.message:'')); return; }
-      cancelEditDonor();
+      if(old){ if(old.logo&&old.logo!==logo_url) deleteStorageFileByUrl(old.logo); if(old.photo&&old.photo!==photo_url) deleteStorageFileByUrl(old.photo); }
     }else{
       const newId='d_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
-      const {error}=await sb.from('donors').insert({ id:newId, name, amount, note, type });
+      const {error}=await sb.from('donors').insert({ id:newId, ...row });
       if(error){ alert('登録に失敗しました：'+error.message); return; }
     }
+    cancelEditDonor();
     await loadDonorsFromSupabase();
-    document.getElementById('donorNameInput').value='';
-    document.getElementById('donorAmtInput').value='';
-    document.getElementById('donorNoteInput').value='';
     animateMeter(); rebuildDonorRows(); rebuildSponsorRow(); renderDonationAdmin();
     _spBannerDismissed=false; _spIdx=0; startSpBanner();
-  } catch(e){ alert('登録に失敗しました。もう一度お試しください。'); console.error(e); }
+  } catch(e){ alert('登録に失敗しました。もう一度お試しください。'+(e&&e.message?'\n'+e.message:'')); console.error(e); }
+  finally{ btn.disabled=false; }
 }
 
 async function deleteDonor(id){
@@ -6257,9 +6311,11 @@ async function deleteDonor(id){
   try{
     const {error}=await sb.from('donors').delete().eq('id',id);
     if(error){ alert('削除に失敗しました：'+error.message); return; }
+    const gone=DONORS_EXTRA.find(d=>d.id===id);
     DONORS_EXTRA=DONORS_EXTRA.filter(d=>d.id!==id);
+    if(gone){ if(gone.logo) deleteStorageFileByUrl(gone.logo); if(gone.photo) deleteStorageFileByUrl(gone.photo); }
     if(_editDonorId===id) cancelEditDonor();
-    animateMeter(); rebuildDonorRows(); rebuildSponsorRow(); renderDonationAdmin();
+    animateMeter(); rebuildDonorRows(); rebuildSponsorRow(); renderDonationAdmin(); startSpBanner();
   } catch(e){ alert('削除に失敗しました。もう一度お試しください。'); console.error(e); }
 }
 function renderDonationAdmin(){
