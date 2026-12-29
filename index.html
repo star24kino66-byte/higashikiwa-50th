@@ -9,7 +9,7 @@
      管理画面で大会名・ロゴを変更した場合は、ここも合わせて更新して再デプロイが必要。 -->
 <meta property="og:title" content="創立５０周年記念大会">
 <meta property="og:description" content="地域とともに歩んだ５０年。その感謝を、この一球に。">
-<meta property="og:image" content="https://pub-17f3a29307714893bbca16a3d26a1d6f.r2.dev/logo/logo_1784179523888.jpg">
+<meta property="og:image" content="https://star24kino66-byte.github.io/higashikiwa-50th/img/ogp.jpg">
 <meta property="og:type" content="website">
 <!-- Supabase SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2"></script>
@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltYWFlbW1sZHFxamllYWxhcXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDQxOTcsImV4cCI6MjA5NzgyMDE5N30.x0nk9yN-SG-eVDg8qbIl4yAvw2x0YMOpZ6J7B4zXJ08';
@@ -1096,8 +1096,7 @@ img{
 #page-top.has-games #scoreSection{order:2;}
 .logo-wrap{max-width:300px;}
 .hero{padding:1.2rem 1rem 1.1rem;}
-.hero-sub{font-size:14.5px;color:rgba(255,255,255,.88);}
-.htag{font-size:13px;padding:4px 13px;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.92);margin-bottom:0;}
 .sl{font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:none;}
 .more-btn{font-size:14px;padding:11px;}
 .ubtn{font-size:15px;padding:12px 16px;}
@@ -1119,14 +1118,29 @@ img{
 .is-static{animation:none !important;}
 .empty-note{font-size:14px;color:#666;text-align:center;line-height:1.7;padding:1rem .5rem;background:#f6f7fb;border-radius:10px;margin-bottom:.8rem;}
 .admin-form-row input,.admin-form-row select{font-size:16px !important;}
-/* 大会のご案内 */
-.ev-count{text-align:center;font-size:15px;color:#1a3260;font-weight:700;margin-bottom:.8rem;}
-.ev-count b{font-size:34px;font-weight:800;color:#d63384;margin:0 4px;line-height:1.1;}
-.ev-row{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid #f0f2f8;font-size:15px;line-height:1.5;color:#222;}
-.ev-row span:first-child{flex:0 0 3.4em;color:#666;}
-.ev-row span:last-child{font-weight:700;}
-.ev-btns{display:flex;gap:8px;margin-top:.9rem;}
-.ev-btns button{flex:1;min-height:46px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--theme-morebtn-border);background:var(--theme-morebtn-bg);color:var(--theme-morebtn-text);}
+/* トップの大会名・日時・会場 */
+.hero .logo-wrap,[data-theme] .hero .logo-wrap{background:none;box-shadow:none;border-radius:0;padding:0;max-width:430px;margin-bottom:.5rem;}
+.hero .logo-img{max-width:100%;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));}
+.hero-title{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;margin:.9rem 0 .7rem;font-size:19px;font-weight:800;letter-spacing:.08em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45);}
+.hero-title::before,.hero-title::after{content:'';flex:1;max-width:64px;height:2px;background:linear-gradient(90deg,transparent,#f0c94f);}
+.hero-title::after{transform:scaleX(-1);}
+.hero-when{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:13px;max-width:430px;margin:0 auto;padding:12px 6px;color:#fff;background:linear-gradient(90deg,rgba(7,15,34,0),rgba(7,15,34,.72) 14%,rgba(7,15,34,.72) 86%,rgba(7,15,34,0));}
+.hero-when::before,.hero-when::after{content:'';position:absolute;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,#f0c94f 20%,#fff3b8 50%,#f0c94f 80%,transparent);}
+.hero-when::before{top:0;} .hero-when::after{bottom:0;}
+.hw-date{display:flex;align-items:flex-end;gap:8px;font-family:'Oswald','Arial Narrow',sans-serif;line-height:1;white-space:nowrap;}
+.hw-year{display:block;font-size:15px;font-weight:500;letter-spacing:.14em;color:#ffd95a;margin-bottom:5px;text-align:left;}
+.hw-md{display:block;font-size:50px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(180deg,#fffbe0 0%,#ffd95a 45%,#e0961a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hw-dow{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:4px;border-radius:50%;background:#e0247f;color:#fff;font-family:inherit;font-size:17px;font-weight:700;}
+.hw-plain{font-family:'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;font-size:18px;font-weight:800;line-height:1.4;white-space:normal;}
+.hw-place{border-left:1.5px solid rgba(240,201,79,.55);padding-left:13px;text-align:left;min-width:0;}
+.hw-label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:#ffd95a;margin-bottom:5px;}
+.hw-venue{display:block;font-size:17.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+.hero-count{position:relative;z-index:1;margin-top:.8rem;font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);}
+.hero-count b{display:inline-block;margin:0 7px;vertical-align:-5px;font-family:'Oswald','Arial Narrow',sans-serif;}
+.hero-count b i{display:inline-block;min-width:26px;margin:0 1.5px;padding:3px 4px;border-radius:5px;font-style:normal;font-size:25px;line-height:1.15;text-align:center;color:#ffd95a;text-shadow:none;background:linear-gradient(180deg,#16233f 0 49%,#0a1329 51% 100%);box-shadow:0 0 0 1px rgba(255,217,90,.45),0 2px 5px rgba(0,0,0,.4);}
+@media(max-width:374px){.hero-when{gap:10px;padding:11px 4px;}.hw-md{font-size:42px;}.hw-place{padding-left:10px;}.hw-venue{font-size:16px;}}
+.ev-btns{display:flex;gap:8px;margin-bottom:1.2rem;}
+.ev-btns button{flex:1;min-height:50px;border-radius:12px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--theme-morebtn-border);background:var(--theme-morebtn-bg);color:var(--theme-morebtn-text);}
 /* 投稿フォームの開閉 */
 .post-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;font-size:16px;font-weight:700;color:#1a3260;}
 .post-acc>summary::-webkit-details-marker{display:none;}
@@ -1226,26 +1240,21 @@ img{
   <span class="confetti" style="left:90%;top:0;width:7px;height:7px;background:#fff;border-radius:50%;animation-duration:2.8s;animation-delay:1s;"></span>
   <span class="confetti" style="left:50%;top:0;width:6px;height:9px;background:#e8c96b;animation-duration:3.5s;animation-delay:.3s;"></span>
   <div class="logo-wrap">
-    <img id="siteLogoImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 125'%3E%3C/svg%3E" alt="東岐波クラブ 50th Anniversary ロゴ" class="logo-img">
+    <img id="siteLogoImg" src="img/logo-50th.webp" alt="東岐波クラブ 50th Anniversary ロゴ" class="logo-img">
   </div>
   <div class="hero-sub" id="heroSubtitle">&nbsp;</div>
-  <div class="htags">
-    <span class="htag" id="heroTournamentTag">創立50周年記念大会</span>
-    <span class="htag p" id="heroEventDate" style="visibility:hidden;">&nbsp;</span>
-    <span class="htag" id="heroEventVenue" style="visibility:hidden;">&nbsp;</span>
+  <div class="hero-title"><span id="heroTournamentTag">創立50周年記念大会</span></div>
+  <div class="hero-when" id="heroWhen" style="visibility:hidden;">
+    <div class="hw-date" id="heroEventDate"></div>
+    <div class="hw-place"><span class="hw-label">会場</span><span class="hw-venue" id="heroEventVenue"></span></div>
   </div>
+  <div class="hero-count" id="evCount" style="display:none;"></div>
 </div>
 
-<!-- 大会のご案内 -->
-<div class="sc" id="eventCard" style="display:none;">
-  <div class="sl">大会のご案内</div>
-  <div class="ev-count" id="evCount" style="display:none;"></div>
-  <div class="ev-row"><span>開催日</span><span id="evDate"></span></div>
-  <div class="ev-row"><span>会場</span><span id="evVenue"></span></div>
-  <div class="ev-btns">
-    <button type="button" onclick="switchPageByName('info');window.scrollTo(0,0);">📋 大会要綱を見る</button>
-    <button type="button" id="evDonationBtn" onclick="switchPageByName('donation');window.scrollTo(0,0);">💰 寄付・協賛を見る</button>
-  </div>
+<!-- 大会要綱・寄付協賛への入口 -->
+<div class="ev-btns" id="eventCard">
+  <button type="button" onclick="switchPageByName('info');window.scrollTo(0,0);">📋 大会要綱を見る</button>
+  <button type="button" id="evDonationBtn" onclick="switchPageByName('donation');window.scrollTo(0,0);">💰 寄付・協賛を見る</button>
 </div>
 
 <!-- 遊んでみるボタン -->
@@ -3210,14 +3219,26 @@ async function saveSiteName(teamName,tournamentTitle,eventDate,eventVenue,heroSu
   applySiteName();
 }
 // サイト名を画面上の各所へ反映する
+// トップの日時・会場。「2027年10月10日（日）」のような形なら大きな数字で見せ、読み取れない形なら文字のまま出す
+function renderHeroWhen(){
+  const box=document.getElementById('heroWhen'); if(!box) return;
+  box.style.visibility=(SITE_EVENT_DATE||SITE_EVENT_VENUE)?'':'hidden';
+  const d=parseEventDate(), el=document.getElementById('heroEventDate');
+  const single=/^\s*\d{4}年\s*\d{1,2}月\s*\d{1,2}日\s*(\([^)]*\))?\s*$/.test(String(SITE_EVENT_DATE||'').normalize('NFKC'));
+  if(d&&single){
+    el.className='hw-date';
+    el.innerHTML='<span><span class="hw-year">'+d.getFullYear()+'</span><span class="hw-md">'+(d.getMonth()+1)+'.'+d.getDate()+'</span></span><span class="hw-dow">'+'日月火水木金土'[d.getDay()]+'</span>';
+    el.setAttribute('aria-label',SITE_EVENT_DATE);
+  }else{
+    el.className='hw-plain'; el.textContent=SITE_EVENT_DATE||'日程調整中';
+  }
+  document.getElementById('heroEventVenue').textContent=SITE_EVENT_VENUE||'調整中';
+}
 function applySiteName(){
   document.title=`${SITE_TEAM_NAME} ${SITE_TOURNAMENT_TITLE}`;
   const heroTag=document.getElementById('heroTournamentTag');
-  if(heroTag) heroTag.textContent=SITE_TOURNAMENT_TITLE;
-  const heroDate=document.getElementById('heroEventDate');
-  if(heroDate){ heroDate.textContent=SITE_EVENT_DATE||'\u00a0'; heroDate.style.visibility=SITE_EVENT_DATE?'':'hidden'; }
-  const heroVenue=document.getElementById('heroEventVenue');
-  if(heroVenue){ heroVenue.textContent=SITE_EVENT_VENUE||'\u00a0'; heroVenue.style.visibility=SITE_EVENT_VENUE?'':'hidden'; }
+  if(heroTag) heroTag.textContent=SITE_TOURNAMENT_TITLE.normalize('NFKC');
+  renderHeroWhen();
   const heroSub=document.getElementById('heroSubtitle');
   if(heroSub) heroSub.textContent=SITE_HERO_SUBTITLE;
   const topMsg=document.getElementById('spTopMsg');
@@ -6273,16 +6294,13 @@ function updateTopLayout(){
   if(score) score.style.display=(hasGames||(AWARDS_ENABLED&&AWARDS.length>0))?'':'none';
   const card=document.getElementById('eventCard');
   if(!card) return;
-  card.style.display=(SITE_EVENT_DATE||SITE_EVENT_VENUE)?'':'none';
-  document.getElementById('evDate').textContent=SITE_EVENT_DATE||'調整中';
-  document.getElementById('evVenue').textContent=SITE_EVENT_VENUE||'調整中';
   document.getElementById('evDonationBtn').style.display=FEATURES.donation?'':'none';
   const cnt=document.getElementById('evCount'), d=parseEventDate();
   let html='';
   if(d){
     const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     const days=Math.round((d-today)/86400000);
-    if(days>0) html='開催まであと<b>'+days+'</b>日';
+    if(days>0) html='開催まで<b>'+String(days).split('').map(n=>'<i>'+n+'</i>').join('')+'</b>日';
     else if(days===0) html='本日開催！';
   }
   cnt.innerHTML=html; cnt.style.display=html?'':'none';
