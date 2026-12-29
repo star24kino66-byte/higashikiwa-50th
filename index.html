@@ -1372,6 +1372,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .sr-t{margin-left:8px;color:#a3195b;font-weight:700;}
 /* パソコンも、スマホと同じ下に浮いたメニューにする */
 @media(min-width:701px){.page-nav{max-width:600px;bottom:18px;padding:6px;} .page-nav-btn{min-height:60px;font-size:12.5px;} .page-nav-btn .ic{width:27px;height:27px;} .page-nav-btn:not(.on):hover{background:rgba(255,255,255,.14);} .demo-bar{bottom:104px;} #page-top>.wrap{padding-top:.8rem !important;}}
+/* 管理画面の窓：上の協賛の帯に隠れない位置に出し、閉じるボタンをいつも見せる */
+.admin-form-card[hidden]{display:none;} .admin-section.on{top:calc(var(--sp-top-height) + 8px);transform:translateX(-50%);max-height:calc(100vh - var(--sp-top-height) - 26px);max-height:calc(100dvh - var(--sp-top-height) - 26px);padding-top:0;}
+.admin-modal-x-btn{top:0;width:auto;height:auto;min-height:46px;margin:0 -1.2rem .8rem;padding:0 18px;width:calc(100% + 2.4rem);border-radius:16px 16px 0 0;background:#1a3260;color:#fff;font-size:15.5px;font-weight:700;text-align:right;z-index:20;}
+.admin-header-actions .admin-close{width:100%;}
 </style>
 </head>
 <body>
@@ -1930,7 +1934,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     <input type="password" id="adminPw" placeholder="管理者パスワード" onkeydown="if(event.key==='Enter')adminLogin()">
     <button class="ubtn" onclick="adminLogin()">ログイン</button>
     <div id="adminPwError" style="color:#d63384;font-size:12px;text-align:center;margin-top:.5rem;display:none;">パスワードが違います</div>
-    <div style="text-align:center;margin-top:.8rem;"><button onclick="closeAdminPanel()" style="background:none;border:none;color:#999;font-size:12px;cursor:pointer;">← トップへ戻る</button></div>
     </details>
   </div>
   <div id="adminMainView" style="display:none;">
@@ -1942,7 +1945,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       </div>
       <div class="admin-header-actions">
         <button class="admin-close" onclick="adminLogout()">🔓 ログアウト</button>
-        <button class="admin-close" onclick="closeAdminPanel()">← トップへ戻る</button>
       </div>
     </div>
     <div class="admin-tabs">
@@ -1953,7 +1955,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div class="admin-tab-group"><span class="admin-tab-group-label">👥 選手・大会情報</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'csvAdmin')">👥 選手登録</button><button class="admin-tab" onclick="switchAdminTab(this,'infoAdmin')">⚙️ 大会設定</button><button class="admin-tab" onclick="switchAdminTab(this,'teamLinkAdmin')">🔗 チーム入力リンク</button><button class="admin-tab" onclick="switchAdminTab(this,'rosterPendingAdmin')">📋 名簿承認待ち <span class="pending-count" id="rosterPendingCount">0</span></button></div></div>
       <div class="admin-tab-group" id="donationAdminTabGroup"><span class="admin-tab-group-label">💰 寄付金・協賛</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'donationAdmin')">💰 寄付金管理</button><button class="admin-tab" onclick="switchAdminTab(this,'albumAdmin')">🖼 活動アルバム</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚙️ サイト設定</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'periodAdmin')" style="grid-column:span 2;">⏰ 期間設定</button></div></div>
-      <div class="admin-tab-group"><span class="admin-tab-group-label">🐛 サポート</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'errorLogAdmin')" style="grid-column:span 2;">🐛 エラーログ</button></div></div>
     </div>
     <div class="admin-modal-backdrop" id="adminModalBackdrop" onclick="closeAdminModal()"></div>
     <div class="admin-section" id="pendingPhotos"><div id="pendingPhotoList"></div></div>
@@ -1983,7 +1984,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
         <button class="ubtn" onclick="addAlbumPhoto()">追加する</button>
         <div id="albumAddStatus" style="font-size:12px;color:#666;margin-top:.4rem;"></div>
       </div>
-      <div class="admin-form-card" style="margin-top:.8rem;">
+      <div class="admin-form-card" hidden style="margin-top:.8rem;">
         <div class="admin-form-title">⏱ スライド切り替え間隔</div>
         <div class="fr" style="align-items:center;gap:8px;">
           <input type="number" id="albumIntervalInput" min="1" max="30" value="3" style="width:80px;text-align:center;">
@@ -2325,7 +2326,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div class="admin-form-card">
         <div class="admin-form-title">④ 写真の一括バックアップ（ZIP保存）</div>
         <p style="font-size:12px;color:#666;line-height:1.6;margin-bottom:.6rem;">
-          登録済みの選手写真・チーム集合写真をすべてZIPファイルとしてこの端末に保存します。「データリセット」等で消してしまう前の保管用にお使いください。ファイル名は「背番号_選手名」形式（チームごとにフォルダ分け）になっており、このZIP内のファイルはそのまま「③ 写真の一括登録」に使えます。
+          登録済みの選手写真・チーム集合写真をすべてZIPファイルとしてこの端末に保存します。写真を消す前や、大会後の保管用にお使いください。ファイル名は「背番号_選手名」形式（チームごとにフォルダ分け）になっており、このZIP内のファイルはそのまま「③ 写真の一括登録」に使えます。
         </p>
         <button class="ubtn" id="rosterPhotoZipBtn" onclick="downloadRosterPhotosZip()">📦 全選手写真をZIPで保存する</button>
         <div id="rosterPhotoZipStatus" style="font-size:12px;color:#666;margin-top:.6rem;white-space:pre-line;"></div>
@@ -2433,7 +2434,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
         <div id="siteThemeStatus" style="font-size:12px;color:#666;margin-top:.4rem;"></div>
       </div>
 
-      <div class="admin-form-card">
+      <div class="admin-form-card" hidden>
         <div class="admin-form-title">🖼 ロゴ画像のアップロード</div>
         <p style="font-size:12px;color:#666;margin-bottom:.6rem;">ヒーローエリア上部に表示されるロゴ画像です。アップロードすると全端末に即座に反映されます（15MB以下）。</p>
         <div id="siteLogoEmptyNotice" style="display:none;font-size:12px;color:#a15c00;background:#fff6e0;border:1px solid #f0d68a;border-radius:8px;padding:8px 10px;margin-bottom:.6rem;">⚠️ ロゴが未設定です。下記からアップロードしてください。</div>
@@ -2484,20 +2485,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
         <div id="infoImagesStatus" style="font-size:12px;color:#666;margin-bottom:.8rem;"></div>
         <div id="infoImagesAdminList"></div>
       </div>
-    </div>
-
-    <!-- リセットエリア -->
-    <div style="margin-top:1.5rem;border-top:2px solid #e8eaf0;padding-top:1rem;">
-      <div style="font-size:12px;font-weight:700;color:#c8273c;margin-bottom:.8rem;">⚠️ データリセット（個別）</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="reset-btn" onclick="confirmReset('games')">🗑 試合結果</button>
-        <button class="reset-btn" onclick="confirmReset('players')">🗑 選手データ</button>
-        <button class="reset-btn" onclick="confirmReset('info')">🗑 大会設定</button>
-        <button class="reset-btn" onclick="confirmReset('cheers')">🗑 応援メッセージ</button>
-        <button class="reset-btn" onclick="confirmReset('photos')">🗑 写真</button>
-        <button class="reset-btn" id="donationResetBtn" onclick="confirmReset('donation')">🗑 寄付金</button>
-      </div>
-      <div style="font-size:11px;color:#888;line-height:1.6;margin-top:.6rem;">※「写真」以外は、R2ストレージ上の画像ファイル自体はリセット後も残ります（紐付け情報だけが消えます）。詳しい削除範囲は各ボタン押下時の確認画面に表示されます。</div>
     </div>
 
     <!-- パスワード変更エリア -->
@@ -2557,49 +2544,16 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 </div>
 </div>
 
-<!-- リセット確認モーダル -->
-<div id="resetModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;align-items:center;justify-content:center;">
-  <div style="background:#fff;border-radius:16px;padding:1.5rem;max-width:320px;width:90%;margin:auto;margin-top:20vh;">
-    <div style="font-size:15px;font-weight:700;color:#c8273c;margin-bottom:.3rem;">🔐 リセット確認</div>
-    <div id="resetModalLabel" style="font-size:13px;color:#444;margin-bottom:1rem;"></div>
-    <div id="resetStep1">
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">確認パスワード（1段階目）</div>
-      <input type="password" id="resetPw1" placeholder="パスワードを入力" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')checkResetPw1()">
-      <button class="ubtn" onclick="checkResetPw1()">次へ</button>
-      <div id="resetPw1Error" style="color:#c8273c;font-size:12px;margin-top:.4rem;display:none;">パスワードが違います</div>
-    </div>
-    <div id="resetStep2" style="display:none;">
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">確認パスワード（2段階目）</div>
-      <input type="password" id="resetPw2" placeholder="パスワードを入力" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')checkResetPw2()">
-      <button class="ubtn" style="background:#c8273c;" onclick="checkResetPw2()">リセットを実行する</button>
-      <div id="resetPw2Error" style="color:#c8273c;font-size:12px;margin-top:.4rem;display:none;">パスワードが違います</div>
-    </div>
-    <button onclick="closeResetModal()" style="margin-top:.8rem;width:100%;background:none;border:none;color:#999;font-size:13px;cursor:pointer;">キャンセル</button>
-  </div>
-</div>
-
 <!-- パスワード変更モーダル -->
 <div id="changePwModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;align-items:center;justify-content:center;">
   <div style="background:#fff;border-radius:16px;padding:1.5rem;max-width:320px;width:90%;margin:auto;margin-top:20vh;">
     <div style="font-size:15px;font-weight:700;color:#1a3260;margin-bottom:.3rem;">🔑 パスワード変更</div>
-    <div id="changePwStep1">
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">確認パスワード（1段階目）</div>
-      <input type="password" id="changePw1" placeholder="パスワードを入力" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')checkChangePw1()">
-      <button class="ubtn" onclick="checkChangePw1()">次へ</button>
-      <div id="changePw1Error" style="color:#c8273c;font-size:12px;margin-top:.4rem;display:none;">パスワードが違います</div>
-    </div>
-    <div id="changePwStep2" style="display:none;">
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">確認パスワード（2段階目）</div>
-      <input type="password" id="changePw2" placeholder="パスワードを入力" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')checkChangePw2()">
-      <button class="ubtn" onclick="checkChangePw2()">次へ</button>
-      <div id="changePw2Error" style="color:#c8273c;font-size:12px;margin-top:.4rem;display:none;">パスワードが違います</div>
-    </div>
-    <div id="changePwStep3" style="display:none;">
-      <div style="font-size:12px;color:#888;margin-bottom:4px;">新しい管理者パスワード</div>
-      <input type="password" id="changePwNew" placeholder="新しいパスワードを入力" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')execChangePw()">
-      <input type="password" id="changePwNew2" placeholder="もう一度入力（確認）" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;" onkeydown="if(event.key==='Enter')execChangePw()">
+    <div id="changePwStep3">
+      <input type="password" id="changePwCur" placeholder="今のパスワード" autocomplete="current-password" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;">
+      <input type="password" id="changePwNew" placeholder="新しいパスワード（10文字以上）" autocomplete="new-password" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;">
+      <input type="password" id="changePwNew2" placeholder="新しいパスワードをもう一度" autocomplete="new-password" style="width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box;margin-bottom:.6rem;">
       <button class="ubtn" style="background:#1a3260;" onclick="execChangePw()">パスワードを変更する</button>
-      <div id="changePwNewError" style="color:#c8273c;font-size:12px;margin-top:.4rem;display:none;"></div>
+      <div id="changePwNewError" style="color:#c8273c;font-size:13.5px;line-height:1.6;margin-top:.5rem;display:none;"></div>
     </div>
     <button onclick="closeChangePwModal()" style="margin-top:.8rem;width:100%;background:none;border:none;color:#999;font-size:13px;cursor:pointer;">キャンセル</button>
   </div>
@@ -5887,7 +5841,7 @@ function switchAdminTab(el,sectionId){
   if(!sec.querySelector('.admin-modal-x-btn')){
     const xBtn=document.createElement('button');
     xBtn.className='admin-modal-x-btn';
-    xBtn.textContent='✕';
+    xBtn.textContent='✕ 閉じる';
     xBtn.setAttribute('aria-label','閉じる');
     xBtn.onclick=closeAdminModal;
     sec.prepend(xBtn);
@@ -6228,19 +6182,21 @@ function changeBestNinePage(delta){
   _bestNinePage+=delta;
   renderBestNineAdmin(true);
 }
+// 選んだ写真が今も公開中のときだけ、その写真のIDを返す（削除・取り下げた写真は未選定に戻す）
+function bestShotOf(cat){ const id=bestShots[cat]; return id&&(approvedPhotosExtra||[]).some(p=>p._id===id)?id:null; }
 function renderBestNineAdmin(keepPage){
   const list=document.getElementById('bestNineList');
   if(!list) return;
   if(!keepPage) _bestNinePage=0;
   if(!_bestNineCatFilter) _bestNineCatFilter=CATS[0][0];
-  const selectedCount=Object.keys(bestShots).filter(k=>bestShots[k]).length;
+  const selectedCount=CATS.filter(c=>bestShotOf(c[0])).length;
   const [catKey,catName,catIco]=CATS.find(c=>c[0]===_bestNineCatFilter)||CATS[0];
-  const bestId=bestShots[catKey];
-  let html=`<div style="margin-bottom:1rem;padding:.8rem;background:#f0f9f0;border-radius:8px;border:1px solid #b2ddb2;"><b style="color:#276527;">🏆 ベスト9選定状況：${selectedCount} / 9 賞 選定済み</b><span style="font-size:12px;color:#555;display:block;margin-top:2px;">承認済み写真から各賞1枚を選んでください。選定した写真は公開サイトで強調表示されます。</span></div>`;
+  const bestId=bestShotOf(catKey);
+  let html=`<div style="margin-bottom:1rem;padding:.8rem;background:#f0f9f0;border-radius:8px;border:1px solid #b2ddb2;"><b style="color:#276527;">🏆 ベスト9選定状況：${selectedCount} / ${CATS.length} 賞 選定済み</b><span style="font-size:12px;color:#555;display:block;margin-top:2px;">承認済み写真から各賞1枚を選んでください。選定した写真は公開サイトで強調表示されます。</span></div>`;
   html+=`<select id="bestNineCatSelect" style="width:100%;font-size:13px;padding:8px 10px;border:1px solid #d8dce8;border-radius:10px;background:#f8f9fb;color:#1a3260;font-weight:600;cursor:pointer;margin-bottom:.7rem;" onchange="_bestNineCatFilter=this.value;renderBestNineAdmin();">
     ${CATS.map(([k,l,ic])=>{
       const cnt=(approvedPhotosExtra||[]).filter(p=>p.cat===k).length;
-      const sel=bestShots[k]?'✅':'⬜';
+      const sel=bestShotOf(k)?'✅':'⬜';
       return `<option value="${k}" ${k===catKey?'selected':''}>${sel} ${ic} ${l}（${cnt}件）</option>`;
     }).join('')}
   </select>`;
@@ -7154,220 +7110,23 @@ function renderAlbumAdmin(){
   });
 })();
 
-/* ---------- リセット 2段階認証 ---------- */
-const RESET_PW1_HASH='4b9a7f50c0bb198c6f5414c5a8459f5d216d34ab521ea94c060ea35cac66f900';
-const RESET_PW2_HASH='8c9a013ab70c0434313e3e881c310b9ff24aff1075255ceede3f2c239c231623';
-let _resetTarget=null;
-const RESET_LABELS={
-  games:'試合結果',players:'選手データ（自チーム・対戦チーム）',
-  info:'大会設定',cheers:'応援メッセージ（承認済み・未承認）',
-  photos:'写真（承認済み・未承認）',donation:'寄付金データ'
-};
-// 各リセット項目で実際に何が消えるかの詳細説明。
-// 特に「R2の実ファイルまで消えるか」はボタンごとに挙動が異なるため、誤解を防ぐため明記する。
-const RESET_DETAILS={
-  games:'・試合結果データ（gamesテーブル）をすべて削除します。',
-  players:'・選手名簿データ（teamsテーブル：選手名・学年・背番号・ポジション・将来の夢・写真URLなど）をすべて削除します。'
-    +'<br>・表彰（MVP・敢闘賞など）の選出結果もあわせて白紙に戻します（賞の名前・範囲の設定は残ります）。'
-    +'<br>⚠️写真ファイル自体はR2ストレージに残りますが、紐付け情報が消えるため実質探し出せなくなります。事前にバックアップを推奨します。',
-  info:'・大会設定を初期値に戻し、大会情報ページの掲載画像リストをクリアします。'
-    +'<br>⚠️画像ファイル自体はR2ストレージに残りますが、紐付けが切れます。',
-  cheers:'・応援メッセージ（承認済み・未承認とも）をすべて削除します（復元不可）。',
-  photos:'・写真データベースの記録と、R2ストレージ上の写真ファイル本体の両方を完全に削除します（復元不可）。',
-  donation:'・寄付者データをすべて削除し、寄付目標金額を初期値（100万円）に戻します。'
-};
-
-function confirmReset(target){
-  _resetTarget=target;
-  document.getElementById('resetModalLabel').innerHTML=`<div>「${RESET_LABELS[target]}」を削除します。</div><div style="margin-top:.5rem;font-size:12px;color:#666;line-height:1.6;">${RESET_DETAILS[target]}</div>`;
-  document.getElementById('resetPw1').value='';
-  document.getElementById('resetPw2').value='';
-  document.getElementById('resetPw1Error').style.display='none';
-  document.getElementById('resetPw2Error').style.display='none';
-  document.getElementById('resetStep1').style.display='block';
-  document.getElementById('resetStep2').style.display='none';
-  const m=document.getElementById('resetModal');
-  m.style.display='flex';
-  setTimeout(()=>document.getElementById('resetPw1').focus(),100);
-}
-function closeResetModal(){
-  document.getElementById('resetModal').style.display='none';
-  _resetTarget=null;
-}
-async function checkResetPw1(){
-  const val=document.getElementById('resetPw1').value;
-  const h=await hashPw(val);
-  if(h===RESET_PW1_HASH){
-    document.getElementById('resetStep1').style.display='none';
-    document.getElementById('resetStep2').style.display='block';
-    setTimeout(()=>document.getElementById('resetPw2').focus(),100);
-  }else{
-    document.getElementById('resetPw1Error').style.display='block';
-  }
-}
-async function checkResetPw2(){
-  const val=document.getElementById('resetPw2').value;
-  const h=await hashPw(val);
-  if(h===RESET_PW2_HASH){
-    closeResetModal();
-    execReset(_resetTarget);
-  }else{
-    document.getElementById('resetPw2Error').style.display='block';
-  }
-}
-// 【2026/8/3追加】削除件数が「消したかった件数」と一致しているかを確認するヘルパー。
-// RLSでセッションが無効化されている等の理由で実際は0件しか消えていないのに、
-// エラーが返らず「成功したように見える」サイレント失敗を検知するために使う。
-function _resetSilentFailMsg(target){
-  return `⚠️「${RESET_LABELS[target]}」を削除できませんでした（対象0件）。\nログインセッションが切れている可能性があります。一度ログアウト→再ログインしてから、もう一度お試しください。`;
-}
-async function execReset(target){
-  try{
-    switch(target){
-      case 'games':{
-        const before=GAMES.length;
-        const {data,error}=await sb.from('games').delete().neq('id','__dummy__').select('id');
-        if(error) throw error;
-        if(before>0 && (!data||data.length===0)){ alert(_resetSilentFailMsg(target)); return; }
-        await loadGamesFromSupabase();
-        renderGameAdmin();
-        break;
-      }
-      case 'players':{
-        const before=TEAMS_ROSTER.length;
-        const {data,error}=await sb.from('teams').delete().neq('id','00000000-0000-0000-0000-000000000000').select('id');
-        if(error) throw error;
-        if(before>0 && (!data||data.length===0)){ alert(_resetSilentFailMsg(target)); return; }
-        TEAMS_ROSTER=[];
-        // 表彰の選出結果はチーム・選手に紐づくため、選手データを消したら選出も白紙に戻す。
-        // （賞の名前・アイコン・範囲の定義自体は残す＝次の大会でもそのまま使い回せるようにする）
-        // 賞用に個別アップロードした写真は、ここで実体も削除して孤児ファイルを残さない。
-        {
-          const oldAwardPhotos=[];
-          AWARDS.forEach(a=>Object.values(a.winners||{}).forEach(w=>{ if(w&&w.photo_url) oldAwardPhotos.push(w.photo_url); }));
-          const {error:awardsErr}=await sb.from('awards').update({winners:{}}).neq('id','__dummy__');
-          if(awardsErr){ console.error('awards初期化エラー:',awardsErr); }
-          oldAwardPhotos.forEach(u=>deleteStorageFileByUrl(u).catch(()=>{}));
-          await loadAwardsFromSupabase();
-        }
-        renderAllTeamViews();
-        break;
-      }
-      case 'info':
-        {
-          const def=getDefaultTournamentInfo();
-          await saveTournamentInfo(def);
-          renderTournamentInfo(def);
-          await saveInfoImages([]);
-          renderInfoImages();
-        }
-        break;
-      case 'cheers':{
-        // 却下・削除方式に統一（photos側と同じ考え方：DELETEで確実にリセット）
-        const before=CHEERS.length;
-        const {data,error}=await sb.from('messages').delete().neq('id','00000000-0000-0000-0000-000000000000').select('id');
-        if(error) throw error;
-        if(before>0 && (!data||data.length===0)){ alert(_resetSilentFailMsg(target)); return; }
-        await loadCheersFromSupabase();
-        CHEERS.length=0;
-        rebuildCheerRows(true);
-        renderAdminCounts();
-        if(_plCurrentTeam) renderTeamPlayerCards(_plCurrentTeam);
-        break;
-      }
-      case 'photos':{
-        const {data:allPhotoIds}=await sb.from('photos').select('id');
-        const before=(allPhotoIds||[]).length;
-        const {data,error}=await sb.from('photos').delete().neq('id','__dummy__').select('id');
-        if(error) throw error;
-        if(before>0 && (!data||data.length===0)){ alert(_resetSilentFailMsg(target)); return; }
-        if(allPhotoIds&&allPhotoIds.length) deletePhotoStorageFiles(allPhotoIds.map(r=>r.id));
-        await loadPhotosFromSupabase();
-        mergeApproved();
-        rp(ct);
-        renderAdminCounts();
-        break;
-      }
-      case 'donation':{
-        const before=DONORS_EXTRA.length;
-        const {data,error}=await sb.from('donors').delete().neq('id','__dummy__').select('id');
-        if(error) throw error;
-        if(before>0 && (!data||data.length===0)){ alert(_resetSilentFailMsg(target)); return; }
-        const {error:goalErr}=await sb.from('donation_settings').upsert({key:'goal',value:'1000000'});
-        if(goalErr){ console.error('donation_settings初期化エラー:',goalErr); }
-        await loadDonorsFromSupabase();
-        animateMeter();rebuildDonorRows();rebuildSponsorRow();renderDonationAdmin();
-        break;
-      }
-    }
-    renderAdminAll();
-    alert(`「${RESET_LABELS[target]}」をリセットしました。`);
-  } catch(e){
-    console.error('execReset例外:',e);
-    alert('リセット処理でエラーが発生しました。もう一度お試しください。');
-  }
-}
-
-/* ---------- パスワード変更 ---------- */
 function openChangePwModal(){
-  document.getElementById('changePw1').value='';
-  document.getElementById('changePw2').value='';
-  document.getElementById('changePwNew').value='';
-  document.getElementById('changePwNew2').value='';
-  document.getElementById('changePw1Error').style.display='none';
-  document.getElementById('changePw2Error').style.display='none';
+  ['changePwCur','changePwNew','changePwNew2'].forEach(i=>{ document.getElementById(i).value=''; });
   document.getElementById('changePwNewError').style.display='none';
-  document.getElementById('changePwStep1').style.display='block';
-  document.getElementById('changePwStep2').style.display='none';
-  document.getElementById('changePwStep3').style.display='none';
-  const m=document.getElementById('changePwModal');
-  m.style.display='flex';
-  setTimeout(()=>document.getElementById('changePw1').focus(),100);
+  document.getElementById('changePwModal').style.display='flex';
 }
-function closeChangePwModal(){
-  document.getElementById('changePwModal').style.display='none';
-}
-async function checkChangePw1(){
-  const val=document.getElementById('changePw1').value;
-  const h=await hashPw(val);
-  if(h===RESET_PW1_HASH){
-    document.getElementById('changePwStep1').style.display='none';
-    document.getElementById('changePwStep2').style.display='block';
-    setTimeout(()=>document.getElementById('changePw2').focus(),100);
-  }else{
-    document.getElementById('changePw1Error').style.display='block';
-  }
-}
-async function checkChangePw2(){
-  const val=document.getElementById('changePw2').value;
-  const h=await hashPw(val);
-  if(h===RESET_PW2_HASH){
-    document.getElementById('changePwStep2').style.display='none';
-    document.getElementById('changePwStep3').style.display='block';
-    setTimeout(()=>document.getElementById('changePwNew').focus(),100);
-  }else{
-    document.getElementById('changePw2Error').style.display='block';
-  }
-}
+function closeChangePwModal(){ document.getElementById('changePwModal').style.display='none'; }
 async function execChangePw(){
-  const newPw=document.getElementById('changePwNew').value;
-  const newPw2=document.getElementById('changePwNew2').value;
-  const errEl=document.getElementById('changePwNewError');
-  if(!newPw||newPw.length<4){
-    errEl.textContent='4文字以上で入力してください';
-    errEl.style.display='block'; return;
-  }
-  if(newPw!==newPw2){
-    errEl.textContent='パスワードが一致しません';
-    errEl.style.display='block'; return;
-  }
-  const {error}=await sb.auth.updateUser({password:newPw});
-  if(error){
-    errEl.textContent='保存に失敗しました：'+error.message;
-    errEl.style.display='block'; return;
-  }
+  const g=i=>document.getElementById(i).value, cur=g('changePwCur'), pw=g('changePwNew'), e=document.getElementById('changePwNewError'), ng=t=>{ e.textContent=t; e.style.display='block'; };
+  if(!cur) return ng('今のパスワードを入力してください');
+  if(pw.length<10) return ng('新しいパスワードは10文字以上にしてください');
+  if(pw!==g('changePwNew2')) return ng('新しいパスワードが2回とも同じになっていません');
+  const chk=await sb.auth.signInWithPassword({email:ADMIN_EMAIL,password:cur});
+  if(chk.error) return ng(chk.error.status===400||/invalid login/i.test(chk.error.message||'')?'今のパスワードが違います':'通信エラーです。電波を確認して、もう一度お試しください');
+  const {error}=await sb.auth.updateUser({password:pw});
+  if(error) return ng(/different/i.test(error.message||'')?'今と同じパスワードは使えません':'変更できませんでした：'+error.message);
   closeChangePwModal();
-  alert('✅ パスワードを変更しました！（次回ログインから新しいパスワードが必要です）');
+  alert('✅ パスワードを変更しました。次のログインから新しいパスワードを使ってください。ほかの運営の方にも伝えてください。');
 }
 function switchPage(btn,pageId){
   document.querySelectorAll('.page-nav-btn').forEach(b=>b.classList.remove('on'));
@@ -9841,7 +9600,7 @@ function downloadSpeedExcel(){
 
 function applyFeatureFlags(){
   if(!FEATURES.donation){
-    ['evDonationBtn','page-donation','dashSponsors','donationAdminTabGroup','donationResetBtn'].forEach(id=>{
+    ['evDonationBtn','page-donation','dashSponsors','donationAdminTabGroup'].forEach(id=>{
       const el=document.getElementById(id);
       if(el) el.style.display='none';
     });
