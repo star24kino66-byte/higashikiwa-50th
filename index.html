@@ -1130,7 +1130,7 @@ img{
 .post-acc[open]>summary::after{content:'− 閉じる';background:#6b7a99;}
 .post-acc[open]>summary{margin-bottom:.7rem;}
 .page-nav-btn{font-size:13px;}
-@media(max-width:700px){
+@media all{
   body{padding-top:var(--sp-top-height);padding-bottom:calc(74px + env(safe-area-inset-bottom));}
   .page-nav{position:fixed;left:0;right:0;bottom:0;z-index:900;max-width:none;margin:0 !important;border-radius:0;border-width:1px 0 0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -2px 10px rgba(16,27,48,.12);}
   .page-nav-btn{font-size:11.5px;line-height:1.35;padding:6px 1px;min-height:52px;border-radius:10px;color:#555;}
@@ -1265,7 +1265,7 @@ body{font-weight:500;line-height:1.6;letter-spacing:.01em;-webkit-font-smoothing
 .cheer-to{gap:7px;} .cheer-name{font-size:14px;} .cheer-msg{font-size:15.5px;line-height:1.6;color:#22304f;} .cheer-from{font-size:12.5px;} .cheer-card{padding:11px 13px;}
 .pl-player-card .name{font-size:19px;letter-spacing:.04em;} .st-name{font-weight:700;letter-spacing:.02em;} .sp-top .sp-fixed-name{font-weight:700;letter-spacing:.03em;} .sp-top .sp-fixed-msg{font-weight:500;font-size:13px;}
 .best9-desc-item .ic{color:#c48a12;margin-right:.3em;} .notice-box{font-size:13.5px;}
-@media(max-width:700px){.page-nav-btn{font-size:12px;letter-spacing:0;} .page-nav-btn .ni{height:27px;font-size:18.5px;} .page-nav-btn .ic{margin:0;width:25px;height:25px;}}
+@media all{.page-nav-btn{font-size:12px;letter-spacing:0;} .page-nav-btn .ni{height:27px;font-size:18.5px;} .page-nav-btn .ic{margin:0;width:25px;height:25px;}}
 @media(max-width:350px){.ev-btns button{font-size:14px;padding:0 4px;} .hero .hw-venue{font-size:15px;} .play-game-btn{font-size:15.5px;} .hero-title{font-size:18px;gap:8px;}}
 [data-theme="minecraft"] .sl{font-size:16px;font-family:var(--f-show);}
 /* 協賛：上の帯は回る、白い枠は全社が並ぶ */
@@ -1356,7 +1356,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 [data-theme="minecraft"] #page-speed .wrap>#speedPageBody{padding:16px;background:#eef1e6;border:3px solid #2b2b2b;} @media(prefers-reduced-motion:reduce){.sr-live{animation:none;}}
 
 /* スマホの下のメニュー：画面から浮いた丸いバー。後ろの内容がうっすら透ける */
-@media(max-width:700px){
+@media all{
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
   .page-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom)*.6);width:auto;max-width:520px;margin:0 auto !important;padding:5px;gap:0;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(12,24,54,.55);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 8px 26px rgba(6,14,36,.38),0 2px 6px rgba(6,14,36,.25);}
   .page-nav-btn{min-width:0;min-height:54px;padding:5px 0 4px;border-radius:99px;color:rgba(255,255,255,.86);font-size:11px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent;} .page-nav-btn:active{background:rgba(255,255,255,.1);}
@@ -1368,8 +1368,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 @media(max-width:380px){.demo-bar>span{display:none;} .ph-t{font-size:26px;}}
 .sp-by{position:relative;display:table;margin:5px 0 3px;padding:3px 11px;border-radius:5px;background:#ffd95a;color:#3b2400;font-size:14.5px;font-weight:700;letter-spacing:.04em;} .sp-bylogo{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;} .sp-bylogo span{font-size:14px;font-weight:700;color:#58637c;} .sp-bylogo img{max-width:210px;max-height:58px;object-fit:contain;}
 #eventCard{order:2;margin-bottom:1.6rem;} #page-top.has-games #scoreSection{order:2;margin-top:0;}
-@media(max-width:700px){.page-nav-btn{color:#fff;text-shadow:0 1px 3px rgba(4,10,28,.75);} .page-nav-btn .ic{filter:drop-shadow(0 1px 2px rgba(4,10,28,.6));} .page-nav-btn.on{background:rgba(10,20,48,.62);}}
+@media all{.page-nav-btn{color:#fff;text-shadow:0 1px 3px rgba(4,10,28,.75);} .page-nav-btn .ic{filter:drop-shadow(0 1px 2px rgba(4,10,28,.6));} .page-nav-btn.on{background:rgba(10,20,48,.62);}}
 .sr-t{margin-left:8px;color:#a3195b;font-weight:700;}
+/* パソコンも、スマホと同じ下に浮いたメニューにする */
+@media(min-width:701px){.page-nav{max-width:600px;bottom:18px;padding:6px;} .page-nav-btn{min-height:60px;font-size:12.5px;} .page-nav-btn .ic{width:27px;height:27px;} .page-nav-btn:not(.on):hover{background:rgba(255,255,255,.14);} .demo-bar{bottom:104px;} #page-top>.wrap{padding-top:.8rem !important;}}
 </style>
 </head>
 <body>
