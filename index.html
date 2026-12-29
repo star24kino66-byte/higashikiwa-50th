@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=9"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=10"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1418,6 +1418,8 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 [data-theme="minecraft"] .ru{padding:14px;background:#eef1e6;border:3px solid #2b2b2b;}
 .tl{list-style:none;margin:0;padding:0;} .tl li{position:relative;display:flex;gap:30px;padding:0 0 20px;} .tl time{flex:0 0 92px;text-align:right;font-family:var(--f-num);font-size:19.5px;font-weight:700;line-height:1.3;color:#16264a;white-space:nowrap;} .tl li::before{content:'';position:absolute;left:101px;top:8px;width:12px;height:12px;border-radius:50%;background:#d61f77;z-index:1;} .tl li:not(:last-child)::after{content:'';position:absolute;left:106px;top:12px;bottom:-8px;width:2px;background:#d9a63a;} .tl div{flex:1;min-width:0;} .tl b{display:block;font-size:17px;font-weight:700;line-height:1.55;color:#16264a;} .tl span{display:block;font-size:14.5px;line-height:1.6;color:#4a5670;}
 .tt2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;} .tt2 h3{margin-top:0;} .ru .tt2 dl>div{display:block;padding:9px 2px;} .ru .tt2 dt{font-size:14px;line-height:1.4;} .ru .tt2 dd{font-family:var(--f-num);font-size:20px;font-weight:700;line-height:1.35;} .ru .ev dt{flex-basis:7.6em;color:#16264a;font-size:15px;}
+#supporterMsgs{margin:2.2rem 0;} .sm{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;border:none;border-bottom:1px solid var(--line);background:none;text-align:left;font-family:var(--f-body);color:#16264a;} button.sm{cursor:pointer;} .sm-l{flex:0 0 88px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;box-shadow:0 1px 5px rgba(20,35,75,.16);overflow:hidden;font-family:var(--f-show);font-size:24px;font-weight:800;color:#1a3260;} .sm-l img{width:100%;height:100%;object-fit:contain;padding:4px;} .sm-l.p{box-shadow:none;background:#fdeaf3;color:#d61f77;}
+.sm-b{flex:1;min-width:0;} .sm-m{display:block;font-size:16.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere;} .sm-n{display:block;margin-top:3px;font-size:14px;color:#58637c;overflow-wrap:anywhere;} .sm-n em{display:inline-block;margin-left:8px;padding:0 7px;border-radius:4px;background:#d61f77;color:#fff;font-size:11.5px;font-style:normal;font-weight:700;} #supporterMsgs .more-btn{margin-top:14px;}
 </style>
 </head>
 <body>
@@ -1555,6 +1557,9 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
   <div class="cheer-row-wrap" style="display:none;"><div class="cheer-track scroll-left s3" id="cheerRowC"></div></div>
   <div class="empty-note" id="cheerEmpty" style="display:none;">まだメッセージはありません。<br>最初の応援を送りませんか？</div>
   <button class="more-btn" id="cheerMoreBtn" style="display:none;" onclick="openModal('cheer')">すべての応援メッセージを見る</button>
+
+  <!-- 協賛企業・寄付者からのメッセージ -->
+  <div id="supporterMsgs" style="display:none;"></div>
 
   <!-- 応援メッセージ投稿フォーム（バナー直下） -->
   <div class="cheer-submit-section">
@@ -1711,6 +1716,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     <div class="sl">ご協賛企業・団体様</div>
     <p class="dn-lead">いつも子どもたちを支えてくださり、ありがとうございます。</p>
     <div id="sponsorRow"></div>
+  <button type="button" class="more-btn" id="toSupporterMsgs" style="display:none;margin-top:14px;" onclick="goSupporterMsgs()">みなさまからのメッセージを見る</button>
   </div>
 
   <div class="sc" id="donorSection">
@@ -2080,7 +2086,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
           <input type="number" id="donorAmtInput" placeholder="金額（円）" min="0" step="1000">
         </div>
         <div class="admin-form-row">
-          <input type="text" id="donorNoteInput" placeholder="ひとことメッセージ（任意）" style="flex:1;">
+          <input type="text" id="donorNoteInput" placeholder="メッセージ（任意。「応援」ページに出ます）" style="flex:1;">
         </div>
         <div id="donorSponsorFields" style="display:none;">
           <div class="admin-form-row"><label style="flex:1;font-size:13px;">協賛の区分<select id="donorTierInput" style="width:100%;"><option value="">金額で自動に決める</option><option value="special">特別協賛にする</option><option value="sponsor">協賛にする</option><option value="support">協力にする</option></select></label></div>
@@ -4508,11 +4514,25 @@ function currentDonorDisplayList(){
   return DONORS_EXTRA.filter(d=>d.type==='donor'||!d.type).map(d=>({
     icon:'💐',
     n:d.name,
-    note:d.note||'ご寄付ありがとうございます。',
+    note:'ご寄付ありがとうございます。', // 本人のメッセージは「応援」ページに出す
     date:d.createdAt?new Date(d.createdAt).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''
   }));
 }
+// 協賛企業・寄付者のメッセージは「応援」ページにまとめて出す（特別協賛→協賛→協力→個人の順。文の無い人は出さない）
+let _smAll=false;
+function renderSupporterMsgs(){
+  const el=document.getElementById('supporterMsgs'); if(!el) return;
+  const has=d=>d.name&&String(d.note||'').trim(), co=FEATURES.donation?DONORS_EXTRA.filter(d=>d.type==='sponsor'&&has(d)):[], pe=FEATURES.donation?DONORS_EXTRA.filter(d=>(d.type==='donor'||!d.type)&&has(d)):[];
+  const list=['special','sponsor','support'].flatMap(t=>co.filter(d=>tierOf(d)===t)).concat(pe), N=6;
+  el.style.display=list.length?'':'none'; const go=document.getElementById('toSupporterMsgs'); if(go) go.style.display=list.length?'':'none';
+  if(!list.length){ el.innerHTML=''; return; }
+  const row=d=>{ const c=d.type==='sponsor', t=c?tierOf(d):'', body=`${c?`<span class="sm-l">${d.logo?`<img src="${esc(resolveMediaUrl(d.logo))}" alt="" decoding="async" loading="lazy">`:esc(String(d.name).trim().charAt(0).toUpperCase())}</span>`:`<span class="sm-l p">${icon('heart')}</span>`}<span class="sm-b"><span class="sm-m">${esc(d.note)}</span><span class="sm-n">${esc(d.name)}${t==='special'?'<em>特別協賛</em>':''}</span></span>`;
+    return c?`<button type="button" class="sm" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${body}</button>`:`<div class="sm">${body}</div>`; };
+  el.innerHTML=`<div class="sl">${co.length&&pe.length?'協賛・寄付のみなさまから':co.length?'協賛企業から':'寄付者から'}</div>${(_smAll?list:list.slice(0,N)).map(row).join('')}${list.length>N&&!_smAll?`<button type="button" class="more-btn" onclick="_smAll=true;renderSupporterMsgs();">すべて見る（全${list.length}件）</button>`:''}`;
+}
+function goSupporterMsgs(){ switchPageByName('cheer'); requestAnimationFrame(()=>{ const e=document.getElementById('supporterMsgs'), t=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp-top-height'))||0; window.scrollTo(0,e.getBoundingClientRect().top+scrollY-t-14); }); }
 function rebuildDonorRows(){
+  renderSupporterMsgs();
   const list=currentDonorDisplayList();
   const rowA=[],rowB=[];
   list.forEach((d,i)=>(i%2===0?rowA:rowB).push(d));
@@ -4524,12 +4544,13 @@ function rebuildDonorRows(){
 // SPONSORS（企業協賛・1行）
 // 寄付・協賛ページ：全社を区分ごとに載せる（特別協賛＝大きく／協賛＝ロゴ一覧／協力＝社名）
 function rebuildSponsorRow(){
+  renderSupporterMsgs();
   const box=document.getElementById('sponsorRow'); if(!box) return;
   const all=DONORS_EXTRA.filter(d=>d.type==='sponsor'&&d.name), by=t=>all.filter(d=>tierOf(d)===t);
   document.getElementById('sponsorSection').style.display=all.length?'':'none';
   const sp=by('special'), co=by('sponsor'), su=by('support'), many=[sp,co,su].filter(x=>x.length).length>1;
   const head=(t,l)=>many?`<h3 class="tier-h">${TIER_LABEL[t]}<small>${l.length}社</small></h3>`:'';
-  box.innerHTML=(sp.length?head('special',sp)+sp.map(s=>`<button type="button" class="sponsor-card" data-sp="${esc(s.id)}" onclick="openSponsorModal(this.dataset.sp)">${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<span class="sc-txt"><span class="sponsor-name">${esc(s.name)}</span><span class="sponsor-msg">${esc(s.note)||'ご協賛ありがとうございます。'}</span></span></button>`).join(''):'')
+  box.innerHTML=(sp.length?head('special',sp)+sp.map(s=>`<button type="button" class="sponsor-card" data-sp="${esc(s.id)}" onclick="openSponsorModal(this.dataset.sp)">${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<span class="sc-txt"><span class="sponsor-name">${esc(s.name)}</span></span></button>`).join(''):'')
     +(co.length?head('sponsor',co)+`<div class="co-grid">${co.map(coTile).join('')}</div>`:'')
     +(su.length?head('support',su)+`<div class="su-list">${su.map(s=>`<span>${esc(s.name)}</span>`).join('')}</div>`:'');
 }
@@ -4831,7 +4852,7 @@ function openModal(type){
       row.className='modal-row';
       const sDate=s.createdAt?new Date(s.createdAt).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
       row.style.cssText='display:flex;gap:12px;align-items:center;cursor:pointer;'; row.onclick=()=>openSponsorModal(s.id);
-      row.innerHTML=`${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<div><span class="sponsor-name">${esc(s.name||s.n||'')}</span><span class="sponsor-msg">${esc(s.note||s.m||'')}</span>${sDate?`<span class="dc-date">${sDate}</span>`:''}</div>`;
+      row.innerHTML=`${spLogoHtml(s)}${s.logo?'':spFaceHtml(s)}<div><span class="sponsor-name">${esc(s.name||s.n||'')}</span>${sDate?`<span class="dc-date">${sDate}</span>`:''}</div>`;
       list.appendChild(row);
     });
   } else if(type==='photo'){

@@ -16,7 +16,7 @@
     ['みほんベーカリー','','焼きたてパンのように、ふっくら大きく育て！','l8','']];
   const CO=['美容室','工務店','整骨院','電機','酒店','設備','生花店','写真館','印刷','塗装','時計店','書店','鮮魚','青果','精肉店','茶舗','石油','運送','造園','米店','保険事務所','税理士事務所','クリーニング','自転車商会','眼科医院','幼稚園','釣具店','豆腐店','製菓','ガス'];
   const co=CO.slice(0,M).map((n,i)=>({id:'demo_c'+i,name:'みほん'+n,contact:'',note:['がんばれ、東岐波クラブ！','みんなの全力プレーを応援しています。','50周年おめでとうございます！'][i%3],logo_url:i<20?U('c'+(i+1)):null,photo_url:null,link_url:null,type:'sponsor',amount:10000,created_at:day(i%20)})).sort((a,b)=>(parseInt(a.id.slice(6),10)*7%30)-(parseInt(b.id.slice(6),10)*7%30));
-  const su=['みほん商店','みほん農園','みほん畳店','みほん理容'].map((n,i)=>({id:'demo_u'+i,name:n,contact:'',note:'',logo_url:null,photo_url:null,link_url:null,type:'sponsor',amount:5000,created_at:day(i)}));
+  const su=['みほん商店','みほん農園','みほん畳店','みほん理容'].map((n,i)=>({id:'demo_u'+i,name:n,contact:'',note:['地元の子どもたちの元気な声が、いちばんの楽しみです。','よく食べて、よく走ろう！','50周年おめでとうございます。','勝っても負けても、いい笑顔で！'][i],logo_url:null,photo_url:null,link_url:null,type:'sponsor',amount:5000,created_at:day(i)}));
   const donors=S.slice(0,N).map((s,i)=>({id:'demo_s'+i,name:s[0],contact:s[1],note:s[2],logo_url:U(s[3]),photo_url:s[4]?U(s[4]):null,link_url:null,type:'sponsor',amount:50000,created_at:day(i)})).concat(co,su)
     .concat(['見本 一郎','見本 三奈','OB一同'].map((n,i)=>({id:'demo_d'+i,name:n,note:['がんばれ東岐波クラブ！','50周年おめでとう！','後輩たちへ。野球を楽しめ！'][i],type:'donor',amount:3000,created_at:day(10+i)})));
   const T='東岐波クラブC', A='東岐波クラブA', ALL='（チーム全体）';
