@@ -1369,6 +1369,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .sp-by{position:relative;display:table;margin:5px 0 3px;padding:3px 11px;border-radius:5px;background:#ffd95a;color:#3b2400;font-size:14.5px;font-weight:700;letter-spacing:.04em;} .sp-bylogo{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;} .sp-bylogo span{font-size:14px;font-weight:700;color:#58637c;} .sp-bylogo img{max-width:210px;max-height:58px;object-fit:contain;}
 #eventCard{order:2;margin-bottom:1.6rem;} #page-top.has-games #scoreSection{order:2;margin-top:0;}
 @media(max-width:700px){.page-nav-btn{color:#fff;text-shadow:0 1px 3px rgba(4,10,28,.75);} .page-nav-btn .ic{filter:drop-shadow(0 1px 2px rgba(4,10,28,.6));} .page-nav-btn.on{background:rgba(10,20,48,.62);}}
+.sr-t{margin-left:8px;color:#a3195b;font-weight:700;}
 </style>
 </head>
 <body>
@@ -9644,7 +9645,7 @@ function renderGameAdmin(){
 
 /* ==================== スピードコンテスト（球速・スイング速度） ====================
    ・1行＝1回の測定（球速とスイングを一緒に記録）。同じ人が何度挑戦しても、種目ごとに一番良い記録で順位を付ける
-   ・同じ速さは同じ順位
+   ・同じ速さのときは、その記録を先に出した方が上（同じ順位は作らない）
    ・公開状態（settings の speed_status）：before=準備中／live=速報中／final=最終結果 */
 let SPEED=[], SPEED_STATUS='before', _spKind='pitch', _spGrade='all', _spFind='';
 const SP_KIND={pitch:'球速',swing:'スイング'};
@@ -9664,19 +9665,19 @@ async function loadSpeedFromSupabase(){
 }
 // 種目・学年ごとの順位表（grade を省くと全員）
 function speedRank(kind,grade){
-  const best=new Map();
+  const best=new Map(), t=r=>new Date(r.created_at).getTime();
   SPEED.forEach(r=>{
     const v=r[kind]==null?null:Number(r[kind]); if(v===null||(grade!==undefined&&Number(r.grade)!==Number(grade))) return;
-    const k=r.person_key+'|'+r.grade, b=best.get(k); if(!b||v>b.v) best.set(k,{v,r,k});
+    const k=r.person_key+'|'+r.grade, b=best.get(k); if(!b||v>b.v||(v===b.v&&t(r)<t(b.r))) best.set(k,{v,r,k});
   });
-  const list=[...best.values()].sort((a,b)=>b.v-a.v||new Date(a.r.created_at)-new Date(b.r.created_at));
-  let rank=0; list.forEach((x,i)=>{ if(i===0||x.v!==list[i-1].v) rank=i+1; x.rank=rank; });
+  const list=[...best.values()].sort((a,b)=>b.v-a.v||t(a.r)-t(b.r)||(a.r.id<b.r.id?-1:1));
+  list.forEach((x,i)=>{ x.rank=i+1; x.tie=(i>0&&list[i-1].v===x.v)||(i<list.length-1&&list[i+1].v===x.v); });
   return list;
 }
 const spOpen=()=>SPEED_STATUS!=='before'&&SPEED.length>0;
 function spRow(x,max){
   const fresh=SPEED_STATUS==='live'&&Date.now()-new Date(x.r.created_at)<180000;
-  return `<li class="sr${x.rank<=3?' r'+x.rank:''}"><span class="sr-rank">${x.rank}</span><span class="sr-who"><b>${esc(x.r.name)}${fresh?'<em>NEW</em>':''}</b><small>${esc(x.r.team||'')}</small><i style="width:${Math.max(6,Math.round(x.v/max*100))}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`;
+  return `<li class="sr${x.rank<=3?' r'+x.rank:''}"><span class="sr-rank">${x.rank}</span><span class="sr-who"><b>${esc(x.r.name)}${fresh?'<em>NEW</em>':''}</b><small>${esc(x.r.team||'')}${x.tie?`<span class="sr-t">${new Date(x.r.created_at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})} に記録</span>`:''}</small><i style="width:${Math.max(6,Math.round(x.v/max*100))}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`;
 }
 function spTabs(){ return `<div class="sr-kind" role="group" aria-label="種目">${Object.entries(SP_KIND).map(([k,l])=>`<button type="button" class="${k===_spKind?'on':''}" aria-pressed="${k===_spKind}" onclick="setSpeedKind('${k}')">${l}</button>`).join('')}</div>`; }
 function setSpeedKind(k){ _spKind=k; renderSpeedAll(); }
@@ -9705,7 +9706,7 @@ function renderSpeedPage(){
   el.innerHTML=`<div class="sr-state ${SPEED_STATUS}">${SPEED_STATUS==='final'?'最終結果':'速報中　記録が出るたびに自動で変わります'}</div>${spLatestHtml()}${spTabs()}
     <div class="sr-grades" role="group" aria-label="学年"><button type="button" class="${_spGrade==='all'?'on':''}" onclick="setSpeedGrade('all')">全学年</button>${grades.map(g=>`<button type="button" class="${_spGrade===g?'on':''}" onclick="setSpeedGrade(${g})">${spGradeLabel(g)}</button>`).join('')}</div>
     <input type="search" id="spFindInput" class="sr-search" placeholder="名前で探す" aria-label="名前で探す" value="${esc(_spFind)}" oninput="if(!event.isComposing){_spFind=this.value.trim();renderSpeedPage();}" oncompositionend="_spFind=this.value.trim();renderSpeedPage();">
-    ${body}<p class="sr-note">何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さは同じ順位です。</p>`;
+    ${body}<p class="sr-note">何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さのときは、先に記録を出した人が上になります。</p>`;
   if(f){ const i=document.getElementById('spFindInput'); i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} }
 }
 /* ---- コンテストの協賛企業（settings の speed_sponsor：{name,label,logo}） ---- */
