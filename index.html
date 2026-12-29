@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=10"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=11"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1420,6 +1420,11 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .tt2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;} .tt2 h3{margin-top:0;} .ru .tt2 dl>div{display:block;padding:9px 2px;} .ru .tt2 dt{font-size:14px;line-height:1.4;} .ru .tt2 dd{font-family:var(--f-num);font-size:20px;font-weight:700;line-height:1.35;} .ru .ev dt{flex-basis:7.6em;color:#16264a;font-size:15px;}
 #supporterMsgs{margin:2.2rem 0;} .sm{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;border:none;border-bottom:1px solid var(--line);background:none;text-align:left;font-family:var(--f-body);color:#16264a;} button.sm{cursor:pointer;} .sm-l{flex:0 0 88px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;box-shadow:0 1px 5px rgba(20,35,75,.16);overflow:hidden;font-family:var(--f-show);font-size:24px;font-weight:800;color:#1a3260;} .sm-l img{width:100%;height:100%;object-fit:contain;padding:4px;} .sm-l.p{box-shadow:none;background:#fdeaf3;color:#d61f77;}
 .sm-b{flex:1;min-width:0;} .sm-m{display:block;font-size:16.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere;} .sm-n{display:block;margin-top:3px;font-size:14px;color:#58637c;overflow-wrap:anywhere;} .sm-n em{display:inline-block;margin-left:8px;padding:0 7px;border-radius:4px;background:#d61f77;color:#fff;font-size:11.5px;font-style:normal;font-weight:700;} #supporterMsgs .more-btn{margin-top:14px;}
+.bg-rank{font-size:32px;} .bg-score{font-size:46px;} .bg-stat{margin-top:.5rem;}
+.bg-reg{margin-top:.9rem;padding:12px;border-radius:12px;background:rgba(255,255,255,.09);text-align:left;} .bg-reg>b{display:block;margin-bottom:8px;color:#ffd95a;font-size:15.5px;text-align:center;} .bg-reg>b.big{font-size:34px;margin:0;} .bg-reg>b.big small{display:inline;margin-left:8px;font-size:15px;color:#fff;} .bg-reg input[type=text]{width:100%;min-height:46px;padding:8px 12px;border:none;border-radius:9px;background:#fff;color:#16264a;font-size:17px;font-weight:700;user-select:text;-webkit-user-select:text;} .bg-reg input[type=text]:disabled{opacity:.35;} .bg-reg label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14.5px;} .bg-reg label input{width:22px;height:22px;} .bg-reg small{display:block;font-size:12.5px;line-height:1.6;color:#c9d3ea;} .bg-go{width:100%;min-height:48px;margin-top:9px;border:none;border-radius:10px;background:#ffd95a;color:#3b2400;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;} .bg-go:disabled{opacity:.55;} .bg-reg p{margin:7px 0 0;font-size:13.5px;line-height:1.5;color:#ffd0e4;text-align:center;} .bg-reg p:empty{display:none;}
+.bg-list{list-style:none;margin:.8rem 0 .5rem;padding:0;text-align:left;} .bg-list li{display:flex;align-items:center;gap:11px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14);} .bg-list i{flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--f-num);font-style:normal;font-weight:700;font-size:16px;} .bg-list .t1 i{background:#ffd95a;color:#3b2400;} .bg-list .t2 i{background:#cfd8e6;color:#22304f;} .bg-list .t3 i{background:#d99559;color:#2d1500;} .bg-list span{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;} .bg-list span small{display:block;font-size:11.5px;font-weight:500;color:#c9d3ea;} .bg-list b{font-family:var(--f-num);font-size:21px;color:#ffd95a;} .bg-list .me{border-radius:9px;background:rgba(224,36,127,.42);} .bg-list .gap{justify-content:center;border:none;}
+.game-top{order:7;display:flex;align-items:center;gap:10px;width:100%;margin:-1.5rem 0 2.4rem;padding:10px 6px;border:none;background:none;color:#16264a;font-family:var(--f-body);font-size:15.5px;text-align:left;cursor:pointer;} .game-top span{flex:0 0 auto;padding:2px 9px;border-radius:5px;background:linear-gradient(160deg,#ffe98f,#e5a51a);color:#4a2c00;font-size:13px;font-weight:700;} .game-top b{flex:1;min-width:0;overflow-wrap:anywhere;} .game-top strong{font-family:var(--f-num);font-size:21px;} .game-top strong small{margin-left:3px;font-family:var(--f-body);font-size:12.5px;} [data-theme="minecraft"] .game-top{background:#eef1e6;border:3px solid #2b2b2b;margin-top:-1rem;}
+.gr{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #dfe4ee;} .gr i{flex:0 0 28px;font-family:var(--f-num);font-style:normal;font-size:17px;text-align:center;} .gr span{flex:1;min-width:0;} .gr b{display:block;font-size:15.5px;overflow-wrap:anywhere;} .gr small{font-size:12.5px;color:#58637c;} .gr button{min-height:40px;padding:0 10px;border:1px solid #b9c3d8;border-radius:8px;background:#fff;color:#1a3260;font-size:13.5px;cursor:pointer;} .gr .del{border-color:#e6a9b6;color:#b3203f;}
 </style>
 </head>
 <body>
@@ -1500,6 +1505,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 
 <!-- 遊んでみるボタン -->
 <button class="play-game-btn" onclick="openGameModal()"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>ホームランチャレンジで遊ぶ</button>
+<button type="button" id="gameTop" class="game-top" style="display:none;" onclick="openGameModal();BG.rank();"></button>
 
 <!-- DASHBOARD -->
 <div class="sc" id="dashboardSection" style="display:none;">
@@ -2000,6 +2006,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div class="admin-tab-group"><span class="admin-tab-group-label">💬 応援メッセージ</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'pendingCheers')">未承認メッセージ <span class="pending-count" id="cheerCount">0</span></button><button class="admin-tab" onclick="switchAdminTab(this,'approvedCheers')">承認済メッセージ</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚾ 試合管理</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'gameAdmin')">⚾ 試合結果入力</button><button class="admin-tab" onclick="switchAdminTab(this,'tournamentAdmin')">🏆 トーナメント・リーグ戦設定</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚡ スピードコンテスト</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'speedAdmin');renderSpeedAdmin();">⚡ 記録の入力・公開</button></div></div>
+      <div class="admin-tab-group"><span class="admin-tab-group-label">⚾ ホームランチャレンジ</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'gameRankAdmin');renderGameRankAdmin();">🏅 順位の管理</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">👥 選手・大会情報</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'csvAdmin')">👥 選手登録</button><button class="admin-tab" onclick="switchAdminTab(this,'infoAdmin')">⚙️ 大会設定</button><button class="admin-tab" onclick="switchAdminTab(this,'teamLinkAdmin')">🔗 チーム入力リンク</button><button class="admin-tab" onclick="switchAdminTab(this,'rosterPendingAdmin')">📋 名簿承認待ち <span class="pending-count" id="rosterPendingCount">0</span></button></div></div>
       <div class="admin-tab-group" id="donationAdminTabGroup"><span class="admin-tab-group-label">💰 寄付金・協賛</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'donationAdmin')">💰 寄付金管理</button><button class="admin-tab" onclick="switchAdminTab(this,'albumAdmin')">🖼 活動アルバム</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚙️ サイト設定</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'periodAdmin')" style="grid-column:span 2;">⏰ 期間設定</button></div></div>
@@ -2139,6 +2146,13 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       </div>
       <div class="admin-form-title" style="margin:.5rem 0 .6rem;">📋 ブロック一覧</div>
       <div id="blockAdminList"></div>
+    </div>
+
+    <!-- ホームランチャレンジの順位 -->
+    <div class="admin-section" id="gameRankAdmin">
+      <div class="admin-form-title">🏅 ホームランチャレンジの順位</div>
+      <p style="font-size:14px;line-height:1.7;color:#42506d;margin:0 0 10px;">登録はすぐに公開されます。ふさわしくない名前は「匿名にする」、おかしな記録は「削除」を押してください。</p>
+      <div id="gameRankList"></div>
     </div>
 
     <!-- 試合結果入力 -->
@@ -3311,7 +3325,9 @@ const BG=(()=>{
     ch:{n:'チェンジアップ',ms:1650,km:75,curve:0,pow:1.25}, sl:{n:'スライダー',ms:1050,km:112,curve:-54,pow:1.9},
     fa:{n:'剛速球',ms:760,km:150,curve:0,pow:2.1}, gh:{n:'消える魔球',ms:1150,km:120,curve:0,pow:1.8,ghost:1}
   };
-  const ORDER=[['st'],['st'],['st','cv'],['cv','ch'],['st'],['sl','ch'],['fa'],['gh'],['fa','gh','ch'],['st','fa']];
+  const ORDER=[['st'],['st'],['cv','ch'],['cv','ch','sl'],['st','sl'],['sl','ch'],['fa'],['gh'],['fa','gh','ch'],['fa','sl']];
+  // 難しさ：1・2球目は練習のつもりでやさしく、3球目からタイミングの幅を狭く・球を少し速く・速さのばらつきを大きくする
+  const HARD=n=>n<3?{w:1,sp:1,v:.05}:{w:.82,sp:.94,v:.09};
   const RANKS=[[2600,'伝説の50周年スラッガー','👑'],[1700,'プロ注目のスラッガー','🌟'],[1000,'不動の4番バッター','🔥'],[500,'頼れるレギュラー','⚾'],[150,'期待のベンチ入り','💪'],[0,'まずは素振りから','🌱']];
   let cv,cx,raf=0,last=0,clock=0,scale=1,S=null,ac=null,crowd=[],stars=[],parts=[],muted=false,noise=null,low=false;
   try{ muted=localStorage.getItem(SKEY)==='1'; low=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -3337,7 +3353,7 @@ const BG=(()=>{
   function start(){ reset(); S.mode='play'; S.wait=700; document.getElementById('bgPanel').style.display='none'; audio(); next(); }
   function next(){
     if(S.n>=PITCHES){ finish(); return; }
-    S.n++; const k=pick(ORDER[S.n-1]), t=TYPES[k], gold=S.n===5||S.n===PITCHES, f=rnd(.94,1.06);
+    S.n++; const k=pick(ORDER[S.n-1]), t=TYPES[k], gold=S.n===5||S.n===PITCHES, h=HARD(S.n), f=h.sp*rnd(1-h.v,1+h.v);
     S.board.to=S.n<3?180:pick([82,180,278]);
     S.ball={k,t,gold,dur:t.ms*f,km:Math.round(t.km/f),x:rnd(-9,9),dir:Math.random()<.5?1:-1,t0:clock+(S.n===1?1700:1250),wind:clock,done:false};
     S.fly=null; S.msg=null; S.swing=-1; S.slow=1;
@@ -3349,14 +3365,14 @@ const BG=(()=>{
     const now=at===undefined?clock+Math.min(60,performance.now()-last):at, b=S.ball;
     if(now<b.t0+b.dur*.3) return; // 投げる前の連打は無視
     S.swing=clock; sfx.swing();
-    const e=now-(b.t0+b.dur), a=Math.abs(e);
+    const e=now-(b.t0+b.dur), a=Math.abs(e)/HARD(S.n).w; // a＝難しさを加えたずれの大きさ
     if(a>175){ b.swung=true; b.done=true; settle('miss',0,e); return; }
     b.done=true; const pos=ballAt(1); let kind,dist;
     if(a<=26){ kind='hr'; dist=rnd(126,150); } else if(a<=62){ kind='hr'; dist=rnd(101,125); }
     else if(a<=78){ kind=Math.random()<.5?'hr':'hit'; dist=kind==='hr'?rnd(100,106):rnd(80,97); }
     else if(a<=122){ kind='hit'; dist=rnd(45,88); } else { kind='foul'; dist=rnd(20,50); }
     if(b.gold&&kind==='hr') dist+=8;
-    const deg=kind==='foul'?(e<0?-1:1)*rnd(52,62):cl(e/78*34+rnd(-3,3),-40,40);
+    const deg=kind==='foul'?(e<0?-1:1)*rnd(52,62):cl(e/HARD(S.n).w/78*34+rnd(-3,3),-40,40);
     settle(kind,Math.round(dist),e,deg,pos,a<=26);
   }
   function settle(kind,dist,e,deg,pos,just){
@@ -3384,12 +3400,42 @@ const BG=(()=>{
     const r=RANKS.find(x=>S.score>=x[0]); S.rank=r[1];
     panel(`<div class="bg-rank">${r[2]}</div><div class="bg-ttl">${r[1]}</div><div class="bg-score">${S.score.toLocaleString()}<small>点</small></div>${neu&&S.score>0?'<div class="bg-new">自己ベスト更新！</div>':`<div class="bg-best">自己ベスト ${Math.max(best,S.score).toLocaleString()}点</div>`}
       <div class="bg-stat"><span>ホームラン<b>${S.hr}本</b></span><span>最長飛距離<b>${S.max?S.max+'m':'—'}</b></span></div>
-      <button class="bg-main" onclick="BG.start()">もう一度あそぶ</button><button class="bg-subbtn" id="bgShareBtn" onclick="BG.share()">結果をじまんする</button>`);
+      ${S.score>0?regHtml():''}
+      <button class="bg-main" onclick="BG.start()">もう一度あそぶ</button><button class="bg-subbtn" id="bgShareBtn" onclick="BG.share()">結果をじまんする</button><button class="bg-subbtn" onclick="BG.rank('end')">ランキングを見る</button>`);
   }
+  /* --- 順位の登録と表示 --- */
+  const NKEY='hk_game_name_'+siteKey(), PKEY='hk_game_player_'+siteKey(); let mine=null, endHtml='';
+  const nameOf=x=>x.name?esc(x.name):'匿名';
+  function regHtml(){
+    let n=''; try{ n=localStorage.getItem(NKEY)||''; }catch(e){}
+    return `<div class="bg-reg" id="bgReg"><b>ランキングに登録</b><input type="text" id="bgName" maxlength="10" placeholder="名前（10文字まで）" aria-label="名前" autocomplete="off" value="${esc(n)}"><label><input type="checkbox" id="bgAnon" onchange="document.getElementById('bgName').disabled=this.checked"> 名前を出さず「匿名」で登録</label><small>名前はサイトを見る人みんなに見えます。ニックネームでもかまいません。</small><button type="button" class="bg-go" id="bgGo" onclick="BG.register()">この点数で登録する</button><p id="bgRegMsg" role="status"></p></div>`;
+  }
+  async function register(){
+    const anon=document.getElementById('bgAnon').checked, name=anon?'':document.getElementById('bgName').value.trim(), msg=document.getElementById('bgRegMsg'), go=document.getElementById('bgGo');
+    if(!anon&&!name){ msg.textContent='名前を入れるか、「匿名」を選んでください'; return; }
+    let key=''; try{ key=localStorage.getItem(PKEY)||''; if(!key){ key=genDeleteToken(); localStorage.setItem(PKEY,key); } if(name) localStorage.setItem(NKEY,name); }catch(e){ key=key||genDeleteToken(); }
+    go.disabled=true; msg.textContent='登録しています…';
+    let error=null,data=null;
+    try{ ({data,error}=await withTimeout(sb.rpc('submit_game_score',{p_key:key,p_name:name,p_score:S.score,p_hr:S.hr,p_max:S.max}),10000)); }catch(e){ error=e; }
+    if(!document.getElementById('bgReg')) return; // 待つあいだに次のゲームを始めた
+    if(error){ const m=String(error.message||''); go.disabled=false;
+      msg.textContent=/ng name/.test(m)?'その名前は使えません。別の名前にしてください':/long name/.test(m)?'名前は10文字までにしてください':/too many names/.test(m)?'この端末で登録できる名前は10個までです':'登録できませんでした。電波を確認して、もう一度押してください'; return; }
+    mine=data.id; document.getElementById('bgReg').innerHTML=`<b class="big">${data.rank}位<small>${data.total}人中</small></b>${data.best>S.score?`<small>同じ名前の一番良い記録（${data.best.toLocaleString()}点）で順位を付けています</small>`:''}`;
+    loadGameTop();
+  }
+  async function rank(back){
+    if(back==='end') endHtml=document.getElementById('bgPanel').innerHTML;
+    panel('<div class="bg-ttl">ランキング</div><p class="bg-best">読み込んでいます…</p>');
+    const list=await loadGameTop(); if(!document.getElementById('gameOverlay').classList.contains('open')||S.mode==='play') return;
+    const at=list?list.findIndex(x=>x.id===mine):-1, row=(x,i)=>`<li class="${i<3?'t'+(i+1):''}${x.id===mine?' me':''}"><i>${i+1}</i><span>${nameOf(x)}<small>ホームラン${x.hr}本・最長${x.max_m}m</small></span><b>${x.score.toLocaleString()}</b></li>`;
+    panel(`<div class="bg-ttl">ランキング</div>${!list?'<p class="bg-best">読み込めませんでした。電波を確認してください</p>':!list.length?'<p class="bg-best">まだ登録がありません。最初の1位をねらおう！</p>':`<ol class="bg-list">${list.slice(0,20).map(row).join('')}${at>=20?'<li class="gap">…</li>'+row(list[at],at):''}</ol><p class="bg-best">同じ点数のときは、先に出した人が上です</p>`}<button class="bg-main" onclick="BG.${back==='end'?'result':'title'}()">もどる</button>`);
+    const p=document.getElementById('bgPanel'); p.scrollTop=0;
+  }
+  function result(){ if(S.mode==='end'&&endHtml){ panel(endHtml); } else title(); }
   function panel(h){ const p=document.getElementById('bgPanel'); p.innerHTML=h; p.style.display='block'; }
   function title(){
     let best=0; try{ best=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
-    panel(`<div class="bg-ttl">50周年<br>ホームランチャレンジ</div><ul class="bg-how"><li>ボールが<b>丸に重なった瞬間</b>に画面をタップ</li><li>早く振ると<b>左</b>、遅いと<b>右</b>へ飛ぶ</li><li><b>「50」の看板</b>に当てるとボーナス</li><li>連続ホームランで<b>最大3倍</b>、金の球は<b>2倍</b></li></ul>${best?`<div class="bg-best">自己ベスト ${best.toLocaleString()}点</div>`:''}<button class="bg-main" onclick="BG.start()">プレイボール！（10球）</button>`);
+    panel(`<div class="bg-ttl">50周年<br>ホームランチャレンジ</div><ul class="bg-how"><li>ボールが<b>丸に重なった瞬間</b>に画面をタップ</li><li>早く振ると<b>左</b>、遅いと<b>右</b>へ飛ぶ</li><li><b>「50」の看板</b>に当てるとボーナス</li><li>連続ホームランで<b>最大3倍</b>、金の球は<b>2倍</b></li></ul>${best?`<div class="bg-best">自己ベスト ${best.toLocaleString()}点</div>`:''}<button class="bg-main" onclick="BG.start()">プレイボール！（10球）</button><button class="bg-subbtn" onclick="BG.rank()">ランキングを見る</button>`);
   }
   async function share(){
     const text=`50周年ホームランチャレンジで${S.score.toLocaleString()}点！（ホームラン${S.hr}本・最長${S.max}m）称号は「${S.rank}」。`, url=location.origin+location.pathname, b=document.getElementById('bgShareBtn');
@@ -3480,9 +3526,36 @@ const BG=(()=>{
   function close(){ document.getElementById('gameOverlay').classList.remove('open'); document.body.style.overflow=''; cancelAnimationFrame(raf); reset(); if(ac&&ac.state==='running') ac.suspend(); }
   function mark(){ const b=document.getElementById('bgMute'); b.textContent=muted?'🔇':'🔊'; b.setAttribute('aria-label',muted?'音を出す':'音を消す'); }
   function mute(){ muted=!muted; try{ localStorage.setItem(SKEY,muted?'1':'0'); }catch(e){} if(muted&&ac) ac.suspend(); mark(); }
-  return {open,close,start,share,mute,swing,state:()=>S,now:()=>clock};
+  return {open,close,start,share,mute,rank,register,result,title,swing,state:()=>S,now:()=>clock};
 })();
 function openGameModal(){ BG.open(); }
+// 順位（上位100件）。トップの「いまの1位」と、ゲームの順位表の両方で使う
+let GAME_TOP=[];
+async function loadGameTop(){
+  try{
+    const {data,error}=await sb.from('game_scores').select('id,name,score,hr,max_m,created_at').order('score',{ascending:false}).order('created_at',{ascending:true}).limit(100);
+    if(error) throw error;
+    GAME_TOP=(data||[]).sort((a,b)=>b.score-a.score||new Date(a.created_at)-new Date(b.created_at)||(a.id<b.id?-1:1));
+  }catch(e){ console.warn('ゲームの順位:',e&&e.message||e); return null; }
+  const el=document.getElementById('gameTop'), t=GAME_TOP[0];
+  if(el){ el.style.display=t?'':'none'; el.innerHTML=t?`<span>いまの1位</span><b>${t.name?esc(t.name):'匿名'}</b><strong>${t.score.toLocaleString()}<small>点</small></strong>`:''; }
+  return GAME_TOP;
+}
+async function renderGameRankAdmin(){
+  const el=document.getElementById('gameRankList'); if(!el) return; const list=await loadGameTop();
+  el.innerHTML=!list?'<div class="admin-empty">読み込めませんでした</div>':!list.length?'<div class="admin-empty">まだ登録がありません</div>':list.map((x,i)=>`<div class="gr"><i>${i+1}</i><span><b>${x.name?esc(x.name):'匿名'}</b><small>${x.score.toLocaleString()}点　${new Date(x.created_at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span>${x.name?`<button type="button" onclick="hideGameName('${esc(x.id)}')">匿名にする</button>`:''}<button type="button" class="del" onclick="deleteGameScore('${esc(x.id)}')">削除</button></div>`).join('');
+}
+async function hideGameName(id){
+  if(!confirm('この記録の名前を消して「匿名」にします。よろしいですか？')) return;
+  // 同じ端末に匿名の記録が別にあっても重ならないよう、端末の印も付け替える
+  const {data,error}=await sb.from('game_scores').update({name:'',player_key:'hidden_'+id}).eq('id',id).select('id');
+  if(error||!data||!data.length) alert('変更できませんでした。ログインし直してもう一度お試しください。'); renderGameRankAdmin();
+}
+async function deleteGameScore(id){
+  if(!confirm('この記録を順位から削除します。元に戻せません。よろしいですか？')) return;
+  const {data,error}=await sb.from('game_scores').delete().eq('id',id).select('id');
+  if(error||!data||!data.length) alert('削除できませんでした。ログインし直してもう一度お試しください。'); renderGameRankAdmin();
+}
 function closeGameModal(){ BG.close(); }
 async function saveSiteName(teamName,tournamentTitle,eventDate,eventVenue,heroSubtitle){
   const value=JSON.stringify({teamName,tournamentTitle,eventDate,eventVenue,heroSubtitle});
@@ -6884,6 +6957,7 @@ function renderAlbumAdmin(){
     cheersReady,
     loadGamesFromSupabase(),
     loadBlocksFromSupabase(),
+    loadGameTop(),
     loadSettingsFromSupabase(),
     loadTeamsFromSupabase(),
     loadRosterSubmissionsFromSupabase(),

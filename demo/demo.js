@@ -60,7 +60,8 @@
     ['A級ルール：試合方式','4チームのトーナメント（5ブロック）'],['A級ルール：試合時間','90分'],['A級ルール：同点のとき','次の回からタイブレークで決めます。無死一・二塁から始めます'],['A級ルール：コールド','ドカベン香川杯に準じます'],['A級ルール：主審','協議会の審判が担当します'],
     ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差で決めます'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
     ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：次の回に入らない時間','調整中'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
-  const FAKE={donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
+  const gscore=[['はると',2410,7,149],['さくら',1980,6,150],['',1720,6,141],['背番号10',1490,5,147],['OBおじさん',1210,5,138],['ゆい',960,4,126],['',740,3,133],['かんとく',520,2,118],['りお',310,1,109]].map((x,i)=>({id:'demo_g'+i,name:x[0],score:x[1],hr:x[2],max_m:x[3],created_at:day(i)}));
+  const FAKE={game_scores:gscore,donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
   // どの順でつないでも最後に結果を返すだけの、読み取り専用の代用品
   function q(result){ const o=new Proxy({},{get(_,k){ if(k==='then') return (a,b)=>Promise.resolve(result).then(a,b); if(k==='catch'||k==='finally') return f=>Promise.resolve(result)[k](f); return ()=>o; }}); return o; }
   window.makeDemoClient=function(real){
@@ -78,7 +79,9 @@
           return real.from(t).select(...a);
         }};
       },
-      rpc(n){ return n==='get_donation_public'?q({data:{total:donors.reduce((s,d)=>s+d.amount,0),special_ids:donors.filter(d=>d.id.startsWith('demo_s')).map(d=>d.id),sponsor_ids:co.map(d=>d.id)},error:null}):q({data:null,error:NO}); },
+      rpc(n,a){
+        if(n==='submit_game_score'){ const id='demo_me'; const k=gscore.findIndex(x=>x.id===id); if(k<0||gscore[k].score<a.p_score){ if(k>=0) gscore.splice(k,1); gscore.push({id,name:a.p_name,score:a.p_score,hr:a.p_hr,max_m:a.p_max,created_at:new Date().toISOString()}); } const me=gscore.find(x=>x.id===id); return q({data:{id,best:me.score,rank:gscore.filter(x=>x!==me&&x.score>=me.score).length+1,total:gscore.length},error:null}); }
+        return n==='get_donation_public'?q({data:{total:donors.reduce((s,d)=>s+d.amount,0),special_ids:donors.filter(d=>d.id.startsWith('demo_s')).map(d=>d.id),sponsor_ids:co.map(d=>d.id)},error:null}):q({data:null,error:NO}); },
       channel(){return ch;}, removeChannel(){}, removeAllChannels(){},
       storage:{from:()=>({remove:async()=>({data:[],error:null})})},
       auth:{getSession:async()=>({data:{session:null}}),signInWithPassword:async()=>({error:NO}),signOut:async()=>({error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}
