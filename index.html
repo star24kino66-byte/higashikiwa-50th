@@ -1036,45 +1036,22 @@ img.clickable-photo{cursor:zoom-in;}
 .play-game-btn:active{box-shadow:0 1px 0 #a8940a;transform:translateY(2px);}
 
 /* ===== バッティングゲーム（ファミスタ風・専用デザイン） ===== */
-.game-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9998;align-items:center;justify-content:center;padding:1rem;}
+.game-overlay{display:none;position:fixed;inset:0;background:rgba(3,7,18,.94);z-index:9998;align-items:center;justify-content:center;}
 .game-overlay.open{display:flex;}
-.game-box{position:relative;width:100%;max-width:340px;background:#3a9c4a;border:4px solid #1a1a1a;border-radius:10px;padding:1.4rem 1rem 1.2rem;font-family:'Press Start 2P',monospace;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4);max-height:92vh;overflow-y:auto;}
-.game-close{position:absolute;top:8px;right:8px;background:#1a1a1a;color:#fff;border:2px solid #fff;width:26px;height:26px;font-size:12px;cursor:pointer;}
-.game-title{color:#fff;font-size:12px;line-height:1.8;text-shadow:2px 2px 0 #1a1a1a;margin-bottom:6px;}
-.game-sub{color:#ffde00;font-size:7px;line-height:1.8;margin-bottom:14px;text-shadow:1px 1px 0 #1a1a1a;}
-.game-field{position:relative;height:160px;background:linear-gradient(#8fd4f0 0%,#8fd4f0 30%,#4bb05c 30%,#4bb05c 100%);border:3px solid #1a1a1a;margin-bottom:12px;overflow:hidden;}
-.game-cloud{position:absolute;top:8px;width:22px;height:8px;background:#fff;opacity:.9;border-radius:6px;}
-.game-cloud.c1{left:12%;}
-.game-cloud.c2{left:62%;top:16px;width:16px;}
-.game-light{position:absolute;top:4px;width:8px;height:12px;background:#ffde00;box-shadow:0 0 8px rgba(255,222,0,.9);}
-.game-light.left{left:6px;}
-.game-light.right{right:6px;}
-.game-pitcher{position:absolute;left:50%;top:24px;width:9px;height:15px;background:#1a1a1a;border-radius:3px 3px 0 0;transform:translateX(-50%);}
-.game-outfield-arc{position:absolute;left:50%;bottom:0;width:220px;height:220px;border:3px solid rgba(255,255,255,.5);border-radius:50%;transform:translateX(-50%) translateY(60%);}
-.game-diamond{position:absolute;left:50%;bottom:14px;width:58px;height:58px;transform:translateX(-50%) rotate(45deg);background:#c98a4b;border:3px solid #8a5a2e;}
-.game-mound{position:absolute;left:50%;top:50%;width:13px;height:13px;background:#b87a3f;border:2px solid #8a5a2e;border-radius:50%;transform:translate(-50%,-50%) rotate(-45deg);}
-.game-plate{position:absolute;left:50%;bottom:9px;width:11px;height:8px;background:#fff;border:2px solid #1a1a1a;transform:translateX(-50%);}
-.game-ball{position:absolute;left:50%;top:14px;width:10px;height:10px;margin-left:-5px;background:#fff;border:2px solid #1a1a1a;border-radius:50%;transform:scale(1);transition:top linear,transform linear;}
-.game-ball::before,.game-ball::after{content:'';position:absolute;width:4px;height:1px;background:#c0272d;top:2px;}
-.game-ball::before{left:0;transform:rotate(25deg);}
-.game-ball::after{right:0;top:5px;transform:rotate(25deg);}
-.game-pitch-label{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:6px;color:#fff;background:rgba(26,26,26,.55);padding:3px 6px;letter-spacing:.05em;}
-.game-result{min-height:34px;color:#fff;font-size:11px;line-height:1.8;margin-bottom:10px;text-shadow:2px 2px 0 #1a1a1a;}
-.game-result.result-hr{color:#ffde00;}
-.game-result.result-hit{color:#7ec8e3;}
-.game-result.result-foul{color:#ddd;}
-.game-result.result-out{color:#ff8080;}
-.game-swing-btn{display:none;width:100%;background:#e8262e;color:#fff;border:3px solid #8a1414;border-radius:6px;padding:14px 8px;font-size:12px;font-family:'Press Start 2P',monospace;cursor:pointer;margin-bottom:8px;box-shadow:0 4px 0 #6a0e0e;}
-.game-swing-btn:active{box-shadow:0 1px 0 #6a0e0e;transform:translateY(3px);}
-.game-swing-btn.show{display:block;}
-.game-start-btn,.game-retry-btn{width:100%;background:#ffde00;color:#1a1a1a;border:3px solid #a8940a;border-radius:6px;padding:12px 8px;font-size:11px;font-family:'Press Start 2P',monospace;cursor:pointer;box-shadow:0 4px 0 #7a6a06;}
-.game-start-btn:active,.game-retry-btn:active{box-shadow:0 1px 0 #7a6a06;transform:translateY(3px);}
-.game-history{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
-.game-history span{font-size:6.5px;color:#fff;background:#1a1a1a;border:2px solid #fff;padding:5px 6px;line-height:1.6;}
-@media(max-width:360px){
-  .game-title{font-size:10px;}
-  .game-field{height:140px;}
-}
+.bg-box{position:relative;width:min(100vw,calc(100vh * .6),460px);width:min(100vw,calc(100dvh * .6),460px);aspect-ratio:3/5;overflow:hidden;user-select:none;-webkit-user-select:none;}
+.bg-box canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;}
+.bg-icon{position:absolute;top:54px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(5,11,31,.72);color:#fff;font-size:16px;cursor:pointer;z-index:3;}
+.bg-panel{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:86%;max-height:82%;overflow-y:auto;padding:1.15rem 1.1rem;border-radius:16px;border:2px solid #ffd95a;background:rgba(7,15,36,.93);color:#fff;text-align:center;z-index:2;}
+.bg-ttl{font-size:23px;font-weight:900;line-height:1.35;color:#ffd95a;}
+.bg-how{list-style:none;margin:.9rem 0;text-align:left;font-size:14.5px;line-height:1.55;}
+.bg-how li{padding:7px 0 7px 1.2em;text-indent:-1.2em;border-bottom:1px solid rgba(255,255,255,.14);}
+.bg-how li::before{content:'⚾ ';font-size:11px;} .bg-how b{color:#ff9fd0;}
+.bg-main,.bg-subbtn{display:block;width:100%;min-height:52px;margin-top:.8rem;border-radius:12px;font-family:inherit;font-weight:800;cursor:pointer;}
+.bg-main{border:none;background:linear-gradient(180deg,#ff5fb0,#d61f77);color:#fff;font-size:17px;box-shadow:0 4px 0 #8f0e4c;} .bg-main:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0e4c;}
+.bg-subbtn{min-height:46px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:15px;}
+.bg-rank{font-size:44px;line-height:1.2;} .bg-score{font-family:'Oswald','Arial Narrow',sans-serif;font-size:56px;font-weight:700;line-height:1.25;} .bg-score small{font-size:18px;margin-left:4px;font-family:sans-serif;}
+.bg-best{font-size:14px;color:#c9d3ea;} .bg-new{display:inline-block;padding:3px 14px;border-radius:99px;background:#ffd95a;color:#3b2400;font-size:14px;font-weight:800;}
+.bg-stat{display:flex;gap:8px;margin-top:.8rem;} .bg-stat span{flex:1;padding:8px 4px;border-radius:10px;background:rgba(255,255,255,.09);font-size:12.5px;} .bg-stat b{display:block;font-size:20px;color:#ffd95a;}
 
 /* ▼写真保護：右クリック/ドラッグ/長押し保存の抑止（完全防止ではなく気軽な保存のハードルを上げる目的） */
 img{
@@ -1166,32 +1143,12 @@ img{
 </div>
 
 <!-- バッティングゲーム モーダル（ファミスタ風・専用デザイン） -->
-<div class="game-overlay" id="gameOverlay">
-  <div class="game-box">
-    <button class="game-close" onclick="closeGameModal()">✕</button>
-    <div class="game-title">バッティングチャレンジ</div>
-    <div class="game-sub" id="gamePitchCount">3球勝負！ベストの結果を目指そう</div>
-
-    <div class="game-field">
-      <div class="game-cloud c1"></div>
-      <div class="game-cloud c2"></div>
-      <div class="game-light left"></div>
-      <div class="game-light right"></div>
-      <div class="game-outfield-arc"></div>
-      <div class="game-diamond"><div class="game-mound"></div></div>
-      <div class="game-plate"></div>
-      <div class="game-pitcher"></div>
-      <div class="game-ball" id="gameBall"></div>
-      <div class="game-pitch-label" id="gamePitchLabel" style="display:none;"></div>
-    </div>
-
-    <div class="game-result" id="gameResultText"></div>
-
-    <button class="game-swing-btn" id="gameSwingBtn" onclick="swingBat()">🏏 打つ！</button>
-    <button class="game-start-btn" id="gameStartBtn" onclick="startGame()">▶ スタート</button>
-    <button class="game-retry-btn" id="gameRetryBtn" onclick="startGame()" style="display:none;">🔄 もう一度</button>
-
-    <div class="game-history" id="gameHistory"></div>
+<div class="game-overlay" id="gameOverlay" role="dialog" aria-label="50周年ホームランチャレンジ">
+  <div class="bg-box">
+    <canvas id="bgCanvas"></canvas>
+    <button class="bg-icon" id="bgMute" style="right:52px;" onclick="BG.mute()">🔊</button>
+    <button class="bg-icon" style="right:8px;" onclick="closeGameModal()" aria-label="閉じる">✕</button>
+    <div class="bg-panel" id="bgPanel"></div>
   </div>
 </div>
 
@@ -1258,7 +1215,7 @@ img{
 </div>
 
 <!-- 遊んでみるボタン -->
-<button class="play-game-btn" onclick="openGameModal()">🎮 遊んでみる（バッティングゲーム）</button>
+<button class="play-game-btn" onclick="openGameModal()">⚾ ホームランチャレンジで遊ぶ</button>
 
 <!-- DASHBOARD -->
 <div class="sc" id="dashboardSection" style="display:none;">
@@ -3058,154 +3015,190 @@ buildThemePicker();
 // localStorageの上書きを即座に反映（Supabase読み込み前のチラつき防止）
 applyThemeToDOM(getLocalThemeOverride());
 
-/* ---------- バッティングゲーム（3球勝負・ベスト結果） ---------- */
-const GAME_TOTAL_PITCHES=3;
-const GAME_RESULT_RANK={'空振り':0,'ファウル':1,'ヒット':2,'ホームラン':3};
-let gamePitchNum=0;
-let gamePitchToken=0;
-let gameResults=[];
-let gamePitchStartTime=0;
-let gamePitchDuration=0;
-let gameSwung=false;
-let gameMissTimer=null;
-let gameAdvanceTimer=null;
+/* ---------- バッティングゲーム「50周年ホームランチャレンジ」（10球勝負・得点制） ---------- */
+// 画面のどこでもタップ＝スイング。早いと左、遅いと右へ飛ぶ。50の看板に当てるとボーナス。
+const BG=(()=>{
+  const W=360,H=600,PX=180,PY=492,MX=180,MY=292,FENCE=236,PITCHES=10;
+  const KEY='hk_game_best_'+siteKey(), SKEY='hk_game_mute_'+siteKey();
+  // 球種：ms=届くまでの時間、curve=曲がり幅、pow=近づき方（大きいほど手元で伸びる）
+  const TYPES={
+    st:{n:'ストレート',ms:1150,km:105,curve:0,pow:1.9}, cv:{n:'カーブ',ms:1350,km:88,curve:62,pow:1.7},
+    ch:{n:'チェンジアップ',ms:1650,km:75,curve:0,pow:1.25}, sl:{n:'スライダー',ms:1050,km:112,curve:-54,pow:1.9},
+    fa:{n:'剛速球',ms:760,km:150,curve:0,pow:2.1}, gh:{n:'消える魔球',ms:1150,km:120,curve:0,pow:1.8,ghost:1}
+  };
+  const ORDER=[['st'],['st'],['st','cv'],['cv','ch'],['st'],['sl','ch'],['fa'],['gh'],['fa','gh','ch'],['st','fa']];
+  const RANKS=[[2600,'伝説の50周年スラッガー','👑'],[1700,'プロ注目のスラッガー','🌟'],[1000,'不動の4番バッター','🔥'],[500,'頼れるレギュラー','⚾'],[150,'期待のベンチ入り','💪'],[0,'まずは素振りから','🌱']];
+  let cv,cx,raf=0,last=0,clock=0,scale=1,S=null,ac=null,crowd=[],stars=[],parts=[],muted=false,noise=null,low=false;
+  try{ muted=localStorage.getItem(SKEY)==='1'; low=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const FONT="'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif", NUM="'Oswald','Arial Narrow',sans-serif";
+  for(let i=0;i<330;i++) crowd.push({x:rnd(0,W),y:rnd(150,FENCE-22),c:pick(['#ff5fb0','#ffd95a','#fff','#7fb2ff','#d8dff0','#ff8fc6','#3d5a94']),p:rnd(0,6.3)});
+  for(let i=0;i<46;i++) stars.push([rnd(0,W),rnd(0,120),rnd(.4,1.3)]);
 
-function openGameModal(){
-  const ov=document.getElementById('gameOverlay');
-  if(ov) ov.classList.add('open');
-  resetGameUI();
-}
-function closeGameModal(){
-  const ov=document.getElementById('gameOverlay');
-  if(ov) ov.classList.remove('open');
-  clearTimeout(gameMissTimer);
-  clearTimeout(gameAdvanceTimer);
-  gamePitchToken++;
-}
-function resetGameUI(){
-  gamePitchNum=0;
-  gameResults=[];
-  const ball=document.getElementById('gameBall');
-  if(ball){ ball.style.transition='none'; ball.style.top='14px'; ball.style.marginLeft='-5px'; ball.style.transform='scale(1)'; }
-  const pitchLabel=document.getElementById('gamePitchLabel');
-  if(pitchLabel) pitchLabel.style.display='none';
-  const resultEl=document.getElementById('gameResultText');
-  if(resultEl){ resultEl.textContent=''; resultEl.className='game-result'; }
-  const histEl=document.getElementById('gameHistory');
-  if(histEl) histEl.innerHTML='';
-  const subEl=document.getElementById('gamePitchCount');
-  if(subEl) subEl.textContent='3球勝負！ベストの結果を目指そう';
-  document.getElementById('gameSwingBtn').classList.remove('show');
-  document.getElementById('gameStartBtn').style.display='block';
-  document.getElementById('gameRetryBtn').style.display='none';
-}
-function startGame(){
-  gamePitchNum=0;
-  gameResults=[];
-  document.getElementById('gameHistory').innerHTML='';
-  document.getElementById('gameStartBtn').style.display='none';
-  document.getElementById('gameRetryBtn').style.display='none';
-  pitchBall();
-}
-function pitchBall(){
-  gamePitchNum++;
-  if(gamePitchNum>GAME_TOTAL_PITCHES){ finishGame(); return; }
-  gamePitchToken++;
-  const myToken=gamePitchToken;
-  const subEl=document.getElementById('gamePitchCount');
-  if(subEl) subEl.textContent=gamePitchNum+'球目 / '+GAME_TOTAL_PITCHES+'球';
-  const resultEl=document.getElementById('gameResultText');
-  if(resultEl){ resultEl.textContent=''; resultEl.className='game-result'; }
-  gameSwung=false;
-  gamePitchDuration=1000+Math.floor(Math.random()*500); // 1.0〜1.5秒でランダムに緩急
+  /* --- 音（ファイル不要・その場で合成） --- */
+  function audio(){
+    if(muted) return null;
+    try{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac; }catch(e){ return null; }
+  }
+  function tone(f,t,d,type,v){ const a=audio(); if(!a) return; const o=a.createOscillator(),g=a.createGain(); o.type=type||'square'; o.frequency.value=f; g.gain.setValueAtTime(v||.06,a.currentTime+t); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+t+d); o.connect(g); g.connect(a.destination); o.start(a.currentTime+t); o.stop(a.currentTime+t+d); }
+  function hiss(f,d,v,q){ const a=audio(); if(!a) return; if(!noise){ noise=a.createBuffer(1,a.sampleRate*2,a.sampleRate); const b=noise.getChannelData(0); for(let i=0;i<b.length;i++) b[i]=Math.random()*2-1; }
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(); s.buffer=noise; fl.type='bandpass'; fl.frequency.value=f; fl.Q.value=q||.8; g.gain.setValueAtTime(v,a.currentTime); g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d); s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); s.stop(a.currentTime+d); }
+  const sfx={ swing(){hiss(900,.16,.12)}, hit(){tone(1500,0,.05,'square',.1);tone(700,.01,.09,'triangle',.16);hiss(2600,.07,.25)}, mitt(){hiss(420,.1,.3);tone(120,0,.09,'sine',.18)}, cheer(){hiss(1100,1.7,.2,.5)},
+    hr(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.1+i*.09,.22,'square',.06));hiss(1100,2,.28,.5)}, bonus(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,.55+i*.07,.2,'triangle',.1))}, end(){[392,523,659,784].forEach((f,i)=>tone(f,i*.13,.3,'square',.05))} };
+  const buzz=p=>{ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} };
 
-  // 球種をランダムに決定（ストレート40%・カーブ左/右・スライダー）
-  const r=Math.random();
-  let pitchName, curveAmp, curveDir;
-  if(r<0.4){ pitchName='ストレート'; curveAmp=0; curveDir=0; }
-  else if(r<0.65){ pitchName='カーブ（左）'; curveAmp=16; curveDir=-1; }
-  else if(r<0.9){ pitchName='カーブ（右）'; curveAmp=16; curveDir=1; }
-  else{ pitchName='スライダー'; curveAmp=24; curveDir=(Math.random()<0.5?-1:1); }
-  const pitchLabel=document.getElementById('gamePitchLabel');
-  if(pitchLabel){ pitchLabel.textContent=pitchName; pitchLabel.style.display='block'; }
+  /* --- 進行 --- */
+  function reset(){ S={mode:'title',n:0,score:0,hr:0,combo:0,max:0,ball:null,fly:null,msg:null,swing:-1,shake:0,flash:0,joy:0,board:{x:180},log:[],wait:0,slow:1}; parts=[]; }
+  function start(){ reset(); S.mode='play'; S.wait=700; document.getElementById('bgPanel').style.display='none'; audio(); next(); }
+  function next(){
+    if(S.n>=PITCHES){ finish(); return; }
+    S.n++; const k=pick(ORDER[S.n-1]), t=TYPES[k], gold=S.n===5||S.n===PITCHES, f=rnd(.94,1.06);
+    S.board.to=S.n<3?180:pick([82,180,278]);
+    S.ball={k,t,gold,dur:t.ms*f,km:Math.round(t.km/f),x:rnd(-9,9),dir:Math.random()<.5?1:-1,t0:clock+(S.n===1?1700:1250),wind:clock,done:false};
+    S.fly=null; S.msg=null; S.swing=-1; S.slow=1;
+  }
+  // 投球の見かけの位置（p=0:投手の手元 → 1:ホームベース）
+  function ballAt(p){ const b=S.ball,e=Math.pow(cl(p,0,1.25),b.t.pow); return {x:MX+8+(PX+b.x-MX-8)*e+b.t.curve*b.dir*Math.sin(Math.min(p,1)*Math.PI)*.75, y:MY-16+(PY-MY+16)*e, r:2.6+15*e}; }
+  function swing(at){
+    if(!S||S.mode!=='play'||!S.ball||S.ball.done) return;
+    const now=at===undefined?clock+Math.min(60,performance.now()-last):at, b=S.ball;
+    if(now<b.t0+b.dur*.3) return; // 投げる前の連打は無視
+    S.swing=clock; sfx.swing();
+    const e=now-(b.t0+b.dur), a=Math.abs(e);
+    if(a>175){ b.swung=true; b.done=true; settle('miss',0,e); return; }
+    b.done=true; const pos=ballAt(1); let kind,dist;
+    if(a<=26){ kind='hr'; dist=rnd(126,150); } else if(a<=62){ kind='hr'; dist=rnd(101,125); }
+    else if(a<=78){ kind=Math.random()<.5?'hr':'hit'; dist=kind==='hr'?rnd(100,106):rnd(80,97); }
+    else if(a<=122){ kind='hit'; dist=rnd(45,88); } else { kind='foul'; dist=rnd(20,50); }
+    if(b.gold&&kind==='hr') dist+=8;
+    const deg=kind==='foul'?(e<0?-1:1)*rnd(52,62):cl(e/78*34+rnd(-3,3),-40,40);
+    settle(kind,Math.round(dist),e,deg,pos,a<=26);
+  }
+  function settle(kind,dist,e,deg,pos,just){
+    const b=S.ball; let pts=0,sub='',boardHit=false;
+    if(kind==='hr'){
+      S.combo++; S.hr++; S.max=Math.max(S.max,dist); const mul=Math.min(3,S.combo);
+      const lx=PX+Math.tan(deg*Math.PI/180)*205; boardHit=Math.abs(lx-S.board.x)<33;
+      pts=dist*mul; if(boardHit) pts+=50; if(b.gold) pts*=2;
+      sub=dist+'m'+(mul>1?'　'+S.combo+'連続 ×'+mul:'')+(b.gold?'　金の球 ×2':'');
+      S.fly={kind,t:0,T:1250,from:pos,x:cl(lx,14,W-14),y:rnd(172,205),h:150,board:boardHit}; S.slow=just?.35:1;
+      sfx.hit(); sfx.hr(); if(boardHit) sfx.bonus(); buzz([30,40,90]); S.shake=low?0:(just?13:8); S.flash=just?1:.5; S.joy=2600;
+    }else if(kind==='hit'){
+      S.combo=0; pts=b.gold?60:30; S.max=Math.max(S.max,dist); sub=dist+'m';
+      S.fly={kind,t:0,T:900,from:pos,x:cl(PX+Math.tan(deg*Math.PI/180)*170,20,W-20),y:FENCE+18+(90-dist)*.9,h:58}; sfx.hit(); sfx.cheer(); buzz(25); S.shake=low?0:3; S.joy=900;
+    }else if(kind==='foul'){ S.combo=0; sub=e<0?'ちょっと早い！':'ちょっと遅い！'; S.fly={kind,t:0,T:900,from:pos,x:deg<0?-40:W+40,y:210,h:120}; sfx.hit(); buzz(12); }
+    else { S.combo=0; sub=b.swung?(e<0?'早すぎた！':'振りおくれ！'):'見のがし！'; if(!b.swung) sfx.mitt(); }
+    S.score+=pts; S.log.push(kind);
+    const T={hr:boardHit?'看板直撃！':just?'特大ホームラン！':'ホームラン！',hit:'ヒット！',foul:'ファウル',miss:b.swung?'空振り':'ストライク'};
+    S.msg={t:T[kind],sub,pts,kind,at:clock}; S.wait=clock+(kind==='hr'?2300:kind==='miss'?1050:1350);
+  }
+  function finish(){
+    S.mode='end'; S.ball=null; sfx.end();
+    let best=0; try{ best=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+    const neu=S.score>best; if(neu){ try{ localStorage.setItem(KEY,String(S.score)); }catch(e){} }
+    const r=RANKS.find(x=>S.score>=x[0]); S.rank=r[1];
+    panel(`<div class="bg-rank">${r[2]}</div><div class="bg-ttl">${r[1]}</div><div class="bg-score">${S.score.toLocaleString()}<small>点</small></div>${neu&&S.score>0?'<div class="bg-new">自己ベスト更新！</div>':`<div class="bg-best">自己ベスト ${Math.max(best,S.score).toLocaleString()}点</div>`}
+      <div class="bg-stat"><span>ホームラン<b>${S.hr}本</b></span><span>最長飛距離<b>${S.max?S.max+'m':'—'}</b></span></div>
+      <button class="bg-main" onclick="BG.start()">もう一度あそぶ</button><button class="bg-subbtn" id="bgShareBtn" onclick="BG.share()">結果をじまんする</button>`);
+  }
+  function panel(h){ const p=document.getElementById('bgPanel'); p.innerHTML=h; p.style.display='block'; }
+  function title(){
+    let best=0; try{ best=parseInt(localStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+    panel(`<div class="bg-ttl">50周年<br>ホームランチャレンジ</div><ul class="bg-how"><li>ボールが<b>丸に重なった瞬間</b>に画面をタップ</li><li>早く振ると<b>左</b>、遅いと<b>右</b>へ飛ぶ</li><li><b>「50」の看板</b>に当てるとボーナス</li><li>連続ホームランで<b>最大3倍</b>、金の球は<b>2倍</b></li></ul>${best?`<div class="bg-best">自己ベスト ${best.toLocaleString()}点</div>`:''}<button class="bg-main" onclick="BG.start()">プレイボール！（10球）</button>`);
+  }
+  async function share(){
+    const text=`50周年ホームランチャレンジで${S.score.toLocaleString()}点！（ホームラン${S.hr}本・最長${S.max}m）称号は「${S.rank}」。`, url=location.origin+location.pathname, b=document.getElementById('bgShareBtn');
+    try{ if(navigator.share){ await navigator.share({text,url}); return; } await navigator.clipboard.writeText(text+'\n'+url); if(b) b.textContent='コピーしました'; }
+    catch(e){ if(e&&e.name==='AbortError') return; window.prompt('この文をコピーして送ってください：',text+' '+url); }
+  }
 
-  const ball=document.getElementById('gameBall');
-  const swingBtn=document.getElementById('gameSwingBtn');
-  if(swingBtn) swingBtn.classList.add('show');
-  if(ball){
-    ball.style.transition='none';
-    ball.style.top='14px';
-    ball.style.marginLeft='-5px';
-    ball.style.transform='scale(1)';
-    // 強制リフローしてからアニメーション開始
-    void ball.offsetWidth;
-    ball.style.transition='top '+gamePitchDuration+'ms linear, transform '+gamePitchDuration+'ms linear';
-    ball.style.top='112px';
-    ball.style.transform='scale(2.2)';
+  /* --- 描画 --- */
+  function txt(s,x,y,size,col,o){ o=o||{}; cx.font=(o.w||800)+' '+size+'px '+(o.f||FONT); cx.textAlign=o.a||'center'; cx.textBaseline='middle'; if(o.s){ cx.lineJoin='round'; cx.lineWidth=o.sw||6; cx.strokeStyle=o.s; cx.strokeText(s,x,y); } cx.fillStyle=col; cx.fillText(s,x,y); }
+  function circ(x,y,r,c){ cx.beginPath(); cx.arc(x,y,Math.max(.1,r),0,7); cx.fillStyle=c; cx.fill(); }
+  function drawBall(x,y,r,gold){
+    const g=cx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r); g.addColorStop(0,'#fff'); g.addColorStop(.7,gold?'#ffdf6b':'#f3efe6'); g.addColorStop(1,gold?'#c98512':'#bdb5a5'); circ(x,y,r,g);
+    if(r>4){ cx.strokeStyle='#d61f57'; cx.lineWidth=Math.max(.8,r*.11); [-1,1].forEach(s=>{ cx.beginPath(); cx.arc(x+s*r*1.35,y,r,s>0?2.35:-.79,s>0?3.93:.79); cx.stroke(); }); }
   }
-  gamePitchStartTime=performance.now();
-
-  // 変化球の左右カーブ（見た目のみ。打撃タイミングの判定には影響しません）
-  function curveTick(){
-    if(myToken!==gamePitchToken) return;
-    const el=document.getElementById('gameBall');
-    if(!el) return;
-    const progress=Math.min(1,(performance.now()-gamePitchStartTime)/gamePitchDuration);
-    const off=curveAmp*progress*progress*curveDir; // 終盤ほど大きく曲がる
-    el.style.marginLeft=(-5+off)+'px';
-    if(progress<1) requestAnimationFrame(curveTick);
+  function stadium(){
+    let g=cx.createLinearGradient(0,0,0,FENCE); g.addColorStop(0,'#050b1f'); g.addColorStop(.6,'#15295a'); g.addColorStop(1,'#3b3f7d'); cx.fillStyle=g; cx.fillRect(-20,-20,W+40,FENCE+20);
+    stars.forEach(s=>circ(s[0],s[1],s[2],'rgba(255,255,255,.7)'));
+    [[34,58],[326,58]].forEach(([x,y])=>{ const l=cx.createRadialGradient(x,y,2,x,y,120); l.addColorStop(0,'rgba(255,248,214,.55)'); l.addColorStop(1,'rgba(255,248,214,0)'); cx.fillStyle=l; cx.fillRect(x-120,y-120,240,240); cx.fillStyle='#39456b'; cx.fillRect(x-2.5,y,5,100); cx.fillStyle='#22304f'; cx.fillRect(x-23,y-14,46,27); for(let i=0;i<8;i++) circ(x-16.5+(i%4)*11,y-7+(i>>2)*12,4,'#fffbe2'); });
+    cx.fillStyle='#1a2648'; cx.beginPath(); cx.moveTo(-20,152); cx.quadraticCurveTo(180,126,W+20,152); cx.lineTo(W+20,FENCE); cx.lineTo(-20,FENCE); cx.fill();
+    const j=S.joy>0?Math.min(1,S.joy/700):0; crowd.forEach(c=>{ const y=c.y-(j?Math.abs(Math.sin(clock/95+c.p+c.x/38))*7*j:Math.sin(clock/700+c.p)*.6); circ(c.x,y,2.5,c.c); if(j>.2&&c.p>3.6){ cx.fillStyle=c.c; cx.fillRect(c.x-3.4,y-6,1.4,5); cx.fillRect(c.x+2,y-6,1.4,5); } });
+    // フェンスと看板
+    g=cx.createLinearGradient(0,FENCE-24,0,FENCE); g.addColorStop(0,'#1d6b45'); g.addColorStop(1,'#0f4a2e'); cx.fillStyle=g; cx.fillRect(-20,FENCE-22,W+40,22); cx.fillStyle='#ffd95a'; cx.fillRect(-20,FENCE-24,W+40,2.5);
+    txt('HIGASHIKIWA',52,FENCE-10,10,'rgba(255,255,255,.75)',{f:NUM,w:700}); txt('UBE CITY',312,FENCE-10,10,'rgba(255,255,255,.75)',{f:NUM,w:700});
+    const bd=S.board; if(bd.to!==undefined) bd.x+=(bd.to-bd.x)*.09; const pu=1+Math.sin(clock/220)*.03, hit=S.fly&&S.fly.board&&S.fly.t>=S.fly.T;
+    cx.save(); cx.translate(bd.x,184); cx.scale(pu,pu); cx.fillStyle='#39456b'; cx.fillRect(-20,16,4,34); cx.fillRect(16,16,4,34); cx.shadowColor=hit?'#fff':'#ff5fb0'; cx.shadowBlur=hit?34:14; cx.fillStyle='#ffd95a'; cx.fillRect(-32,-22,64,42); cx.shadowBlur=0; cx.fillStyle=hit&&Math.floor(clock/80)%2?'#fff':'#d61f77'; cx.fillRect(-28.5,-18.5,57,35); txt('50',0,-3.5,26,'#ffd95a',{f:NUM,w:700}); txt('+50点',0,10.5,8.5,'#fff'); cx.restore();
+    // グラウンド
+    g=cx.createLinearGradient(0,FENCE,0,H); g.addColorStop(0,'#1f8a4c'); g.addColorStop(1,'#2fae5f'); cx.fillStyle=g; cx.fillRect(-20,FENCE,W+40,H-FENCE+20);
+    cx.save(); cx.beginPath(); cx.rect(-20,FENCE,W+40,H-FENCE+20); cx.clip(); cx.fillStyle='rgba(255,255,255,.055)'; for(let i=-7;i<8;i+=2){ cx.beginPath(); cx.moveTo(180+i*17,FENCE); cx.lineTo(180+(i+1)*17,FENCE); cx.lineTo(180+(i+1)*88,H+20); cx.lineTo(180+i*88,H+20); cx.fill(); }
+    cx.fillStyle='#b9793f'; cx.beginPath(); cx.moveTo(180,268); cx.lineTo(330,362); cx.quadraticCurveTo(300,470,180,560); cx.quadraticCurveTo(60,470,30,362); cx.fill(); cx.fillStyle='#2aa359'; cx.beginPath(); cx.moveTo(180,282); cx.lineTo(292,364); cx.lineTo(180,462); cx.lineTo(68,364); cx.fill();
+    cx.fillStyle='#fff'; [[180,276],[314,363],[46,363]].forEach(([x,y])=>{ cx.beginPath(); cx.moveTo(x,y-4); cx.lineTo(x+8,y); cx.lineTo(x,y+4); cx.lineTo(x-8,y); cx.fill(); });
+    cx.fillStyle='#b9793f'; cx.beginPath(); cx.ellipse(180,520,120,62,0,0,7); cx.fill(); cx.beginPath(); cx.ellipse(MX,MY+13,30,9,0,0,7); cx.fillStyle='#c98a4b'; cx.fill();
+    cx.strokeStyle='rgba(255,255,255,.85)'; cx.lineWidth=3; cx.beginPath(); cx.moveTo(152,508); cx.lineTo(-20,392); cx.moveTo(208,508); cx.lineTo(W+20,392); cx.stroke(); cx.lineWidth=2.5; cx.strokeRect(82,486,58,74); cx.strokeRect(220,486,58,74);
+    cx.fillStyle='#fff'; cx.beginPath(); cx.moveTo(161,506); cx.lineTo(199,506); cx.lineTo(199,518); cx.lineTo(180,530); cx.lineTo(161,518); cx.fill(); cx.restore();
   }
-  requestAnimationFrame(curveTick);
-
-  clearTimeout(gameMissTimer);
-  gameMissTimer=setTimeout(()=>{
-    if(!gameSwung) judgeSwing(true);
-  }, gamePitchDuration+280);
-}
-function swingBat(){
-  if(gameSwung) return;
-  judgeSwing(false);
-}
-function judgeSwing(missedEntirely){
-  gameSwung=true;
-  clearTimeout(gameMissTimer);
-  const swingBtn=document.getElementById('gameSwingBtn');
-  if(swingBtn) swingBtn.classList.remove('show');
-  const elapsed=performance.now()-gamePitchStartTime;
-  const diff=Math.abs(elapsed-gamePitchDuration);
-  let result, cls;
-  if(missedEntirely || diff>350){ result='空振り'; cls='result-out'; }
-  else if(diff<=60){ result='ホームラン'; cls='result-hr'; }
-  else if(diff<=180){ result='ヒット'; cls='result-hit'; }
-  else{ result='ファウル'; cls='result-foul'; }
-  gameResults.push(result);
-  const resultEl=document.getElementById('gameResultText');
-  if(resultEl){
-    resultEl.textContent=result+(result==='ホームラン'?'！！🎉':result==='ヒット'?'！':'…');
-    resultEl.className='game-result '+cls;
+  function limb(pts,w,c){ cx.strokeStyle=c; cx.lineWidth=w; cx.lineCap='round'; cx.lineJoin='round'; cx.beginPath(); pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.stroke(); }
+  function pitcher(){
+    const b=S.ball; let k=0; if(b){ const l=b.t0-clock; k=l>620?0:l>0?1-l/620:1; } const up=k>0&&k<.75?Math.sin(k/.75*Math.PI):0, th=k>=.75?(k-.75)/.25:0; const x=MX,y=MY;
+    cx.save(); cx.translate(x,y+4); cx.scale(1.12,1.12); limb([[-1,-14],[-5,-4],[-5,8]],5.4,'#e9edf6'); limb([[1,-14],[8*up+4,-6-10*up+3*th],[5+9*th,8-13*up]],5.4,'#e9edf6'); limb([[0,-28],[0,-14]],11,'#22407a'); limb([[-4,-28],[-10,-22+2*up],[-6,-17-6*up]],4.2,'#22407a');
+    limb([[4,-28],[11,-30-6*up-4*th],[th?6+4*th:12,(th?-42+20*th:-22-16*up)]],4.2,'#22407a'); circ(0,-38,6.2,'#f0c39b'); cx.fillStyle='#0f2247'; cx.beginPath(); cx.arc(0,-40,6.6,Math.PI,0); cx.fill(); cx.fillRect(-8,-41,16,2.4); cx.restore();
   }
-  const histEl=document.getElementById('gameHistory');
-  if(histEl){
-    const span=document.createElement('span');
-    span.textContent=gamePitchNum+'球目:'+result;
-    histEl.appendChild(span);
+  function batter(){
+    const el=S.swing<0?-1:clock-S.swing, k=el<0?0:Math.min(1,el/150), ease=1-Math.pow(1-k,3), x=108,y=540; cx.save(); cx.translate(x,y); cx.scale(1.25,1.25);
+    cx.fillStyle='rgba(0,0,0,.22)'; cx.beginPath(); cx.ellipse(6,14,34,7,0,0,7); cx.fill();
+    limb([[-3,-34],[-15,-12],[-14,12]],12,'#eef1f8'); limb([[7,-34],[18+6*ease,-14],[24+8*ease,12]],12,'#eef1f8'); limb([[-14,12],[-21,13]],7,'#16294f'); limb([[24+8*ease,12],[32+8*ease,13]],7,'#16294f');
+    limb([[2,-64],[2,-38]],24,'#e83e93'); txt('50',2,-52,16,'#fff',{f:NUM,w:700}); limb([[-7,-38],[12,-38]],6,'#16294f');
+    const a=(-128+ (el<0?Math.sin(clock/240)*5:0))+ease*232, r=a*Math.PI/180, hx=14+Math.cos(r)*13, hy=-60+Math.sin(r)*9; limb([[-6,-66],[(hx-6)/2-2,-54],[hx,hy]],7,'#c42c78'); limb([[12,-66],[(hx+12)/2+5,-57],[hx,hy]],7,'#e83e93');
+    if(k>0&&k<1&&!low){ cx.strokeStyle='rgba(255,255,255,.42)'; cx.lineWidth=13; cx.beginPath(); cx.arc(14,-60,54,(-128)*Math.PI/180,r); cx.stroke(); }
+    const bx=hx+Math.cos(r)*54,by=hy+Math.sin(r)*46; limb([[hx,hy],[hx+(bx-hx)*.4,hy+(by-hy)*.4]],4.5,'#a8650a'); limb([[hx+(bx-hx)*.4,hy+(by-hy)*.4],[bx,by]],8.5,'#ffd079'); circ(hx,hy,5,'#fff');
+    circ(3,-84,11,'#f0c39b'); cx.fillStyle='#16294f'; cx.beginPath(); cx.arc(3,-86,12.5,Math.PI*.95,.3); cx.lineTo(15,-80); cx.lineTo(-9,-80); cx.fill(); cx.fillRect(9,-86,13,4); cx.restore();
   }
-  clearTimeout(gameAdvanceTimer);
-  gameAdvanceTimer=setTimeout(()=>{ pitchBall(); }, 1100);
-}
-function finishGame(){
-  let best='空振り';
-  gameResults.forEach(r=>{ if(GAME_RESULT_RANK[r]>GAME_RESULT_RANK[best]) best=r; });
-  const subEl=document.getElementById('gamePitchCount');
-  if(subEl) subEl.textContent='結果発表';
-  const resultEl=document.getElementById('gameResultText');
-  if(resultEl){
-    const cls=best==='ホームラン'?'result-hr':best==='ヒット'?'result-hit':best==='ファウル'?'result-foul':'result-out';
-    resultEl.textContent='3球中ベスト：'+best+(best==='ホームラン'?'！！🎉':'');
-    resultEl.className='game-result '+cls;
+  function burst(x,y,n,cols,sp){ for(let i=0;i<n;i++){ const a=rnd(0,6.3),v=rnd(.3,1)*sp; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(600,1200),t:0,c:pick(cols),r:rnd(1.4,3.2)}); } }
+  function frame(now){
+    raf=requestAnimationFrame(frame); let dt=Math.min(50,now-last); last=now; if(!S||dt<=0) return; clock+=dt;
+    S.joy=Math.max(0,S.joy-dt); S.flash=Math.max(0,S.flash-dt/420); S.shake*=Math.pow(.9,dt/16);
+    cx.setTransform(scale,0,0,scale,0,0); cx.save(); if(S.shake>.4) cx.translate(rnd(-1,1)*S.shake,rnd(-1,1)*S.shake);
+    stadium(); pitcher();
+    const b=S.ball;
+    // タイミングの丸
+    if(S.mode==='play'&&b&&!b.done){ const p=(clock-b.t0)/b.dur; const on=p>.86; cx.strokeStyle=on?'#ffd95a':'rgba(255,255,255,.8)'; cx.lineWidth=on?4:2.5; cx.beginPath(); cx.arc(PX+b.x,PY,21,0,7); cx.stroke();
+      if(p>0&&p<1&&S.n<=6){ cx.strokeStyle='rgba(255,217,90,'+(.25+.6*p)+')'; cx.lineWidth=2.5; cx.beginPath(); cx.arc(PX+b.x,PY,21+58*(1-p),0,7); cx.stroke(); } }
+    batter();
+    if(b&&!S.fly){ const p=(clock-b.t0)/b.dur; if(p>=0&&p<1.22&&!(b.done&&!b.swung)){ let al=1; if(b.t.ghost) al=p<.32?1:p<.45?1-(p-.32)/.13:p<.74?0.05:p<.84?(p-.74)/.1:1; cx.globalAlpha=al; for(let i=4;i>0;i--){ const q=ballAt(p-i*.028); if(p-i*.028>0){ cx.globalAlpha=al*.16; circ(q.x,q.y,q.r*(1-i*.1),b.gold?'#ffd95a':b.k==='fa'?'#ff7a3c':'#fff'); } } cx.globalAlpha=al; const q=ballAt(p); if(b.gold){ cx.shadowColor='#ffd95a'; cx.shadowBlur=18; } drawBall(q.x,q.y,q.r,b.gold); cx.shadowBlur=0; cx.globalAlpha=1; }
+      if(!b.done&&clock-(b.t0+b.dur)>175){ b.done=true; settle('miss',0,999); } }
+    // 打球
+    if(S.fly){ const f=S.fly; S.slow=Math.min(1,S.slow+dt/420); f.t+=dt*S.slow; const u=Math.min(1,f.t/f.T), e=1-Math.pow(1-u,1.6), x=f.from.x+(f.x-f.from.x)*e, y=f.from.y+(f.y-f.from.y)*e-Math.sin(u*Math.PI)*f.h, r=17-14*e;
+      if(f.kind==='hr'&&u<1&&!low) parts.push({x,y,vx:rnd(-.02,.02),vy:rnd(0,.03),l:480,t:0,c:pick(['#ffd95a','#ff5fb0','#fff']),r:r*.45});
+      if(u<1||f.kind==='hit') drawBall(x,y,Math.max(2.8,r),b&&b.gold);
+      if(u>=1&&!f.end){ f.end=1; if(f.kind==='hr'){ const cs=['#ffd95a','#ff5fb0','#fff','#7fd4ff','#ff8a3c']; burst(f.x,f.y,low?20:60,cs,.17); if(!low) [0,1,2].forEach(i=>setTimeout(()=>{ if(S&&S.mode!=='title') burst(rnd(50,310),rnd(50,130),44,cs,.15); },240+i*300)); } } }
+    parts=parts.filter(p=>(p.t+=dt)<p.l); if(parts.length>420) parts.splice(0,parts.length-420); parts.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=.00013*dt; cx.globalAlpha=1-p.t/p.l; circ(p.x,p.y,p.r,p.c); }); cx.globalAlpha=1; cx.restore();
+    if(S.flash>0&&!low){ cx.fillStyle='rgba(255,255,255,'+S.flash*.55+')'; cx.fillRect(0,0,W,H); }
+    if(S.mode==='play') hud();
+    if(S.mode==='play'&&b&&b.done&&clock>S.wait) next();
   }
-  document.getElementById('gameRetryBtn').style.display='block';
-}
+  function hud(){
+    const b=S.ball; cx.fillStyle='rgba(5,11,31,.78)'; cx.fillRect(0,0,W,46); cx.fillStyle='#ffd95a'; cx.fillRect(0,46,W,1.5);
+    txt(S.score.toLocaleString(),14,24,28,'#ffd95a',{f:NUM,w:700,a:'left'}); cx.font='700 28px '+NUM; const w=cx.measureText(S.score.toLocaleString()).width; txt('点',18+w,29,13,'#fff',{a:'left'});
+    for(let i=0;i<PITCHES;i++){ const k=S.log[i], c={hr:'#ffd95a',hit:'#7fd4ff',foul:'#8a93ad',miss:'#ff6b6b'}[k]||(i===S.n-1?'#fff':'rgba(255,255,255,.22)'); circ(142+i*13,24,i===S.n-1&&!k?5.2:4.3,c); if((i===4||i===9)&&!k){ cx.strokeStyle='#ffd95a'; cx.lineWidth=1.5; cx.beginPath(); cx.arc(142+i*13,24,6.4,0,7); cx.stroke(); } }
+    if(b&&!b.done){ const l=b.t0-clock; if(l>0){ if(b.gold) txt('金の球！得点2倍',180,82,22,'#ffd95a',{s:'#5a2b00'}); else if(S.n===1) txt('丸に重なったらタップ！',180,82,20,'#fff',{s:'#0b1730'}); if(S.combo>0) txt(S.combo+'連続ホームラン中',180,112,14,'#ff9fd0',{s:'#0b1730',sw:5}); } else if(!b.t.ghost||clock-b.t0<b.dur*.3) txt(b.t.n+'  '+b.km+'km/h',180,72,16,b.k==='fa'?'#ff9a5c':'#fff',{s:'#0b1730',sw:5}); }
+    const m=S.msg; if(m){ const a=clock-m.at,p=Math.min(1,a/180),s=low?1:(m.kind==='hr'?2.1-1.1*p:1.35-.35*p); cx.save(); cx.globalAlpha=p; cx.translate(180,m.kind==='hr'?342:350); cx.scale(s,s); const big=m.kind==='hr'; if(big) cx.rotate(-.05);
+      txt(m.t,0,0,big?(m.t.length>6?35:42):31,{hr:'#ffd95a',hit:'#9fe0ff',foul:'#e3e7f2',miss:'#ff9c9c'}[m.kind],{s:big?'#a00d55':'#0b1730',sw:big?11:8,w:900}); cx.restore(); cx.globalAlpha=p; if(m.sub) txt(m.sub,180,m.kind==='hr'?384:384,17,'#fff',{s:'#0b1730',sw:6}); if(m.pts) txt('+'+m.pts,180,418,30,'#fff',{f:NUM,w:700,s:'#d61f77',sw:7}); cx.globalAlpha=1; }
+  }
+  function fit(){ if(!cv) return; const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1); if(!r.width) return; cv.width=Math.round(r.width*d); cv.height=Math.round(r.width*H/W*d); scale=cv.width/W; }
+  function open(){
+    const ov=document.getElementById('gameOverlay'); ov.classList.add('open'); document.body.style.overflow='hidden'; cv=document.getElementById('bgCanvas'); cx=cv.getContext('2d');
+    if(!cv._b){ cv._b=1; cv.addEventListener('pointerdown',e=>{ e.preventDefault(); swing(); }); window.addEventListener('resize',fit); document.addEventListener('keydown',e=>{ if(!ov.classList.contains('open')) return; if(e.code==='Space'&&!e.repeat&&S.mode==='play'){ e.preventDefault(); swing(); } if(e.key==='Escape') close(); }); }
+    reset(); fit(); title(); mark(); cancelAnimationFrame(raf); last=performance.now(); raf=requestAnimationFrame(frame);
+  }
+  function close(){ document.getElementById('gameOverlay').classList.remove('open'); document.body.style.overflow=''; cancelAnimationFrame(raf); reset(); if(ac&&ac.state==='running') ac.suspend(); }
+  function mark(){ const b=document.getElementById('bgMute'); b.textContent=muted?'🔇':'🔊'; b.setAttribute('aria-label',muted?'音を出す':'音を消す'); }
+  function mute(){ muted=!muted; try{ localStorage.setItem(SKEY,muted?'1':'0'); }catch(e){} if(muted&&ac) ac.suspend(); mark(); }
+  return {open,close,start,share,mute,swing,state:()=>S,now:()=>clock};
+})();
+function openGameModal(){ BG.open(); }
+function closeGameModal(){ BG.close(); }
 async function saveSiteName(teamName,tournamentTitle,eventDate,eventVenue,heroSubtitle){
   const value=JSON.stringify({teamName,tournamentTitle,eventDate,eventVenue,heroSubtitle});
   const {error}=await sb.from('settings').upsert({key:'site_name',value},{onConflict:'key'});
