@@ -82,7 +82,8 @@ const FEATURES = { donation: true };
  * (higashikiwa-50th)を読み書きする方式に変更。書き込み(PUT/DELETE)はWorkerを経由し、
  * 読み込みはR2のPublic Development URLを直接参照する（Workerを介さない）。
  * 認可（誰が削除していいか）は今まで通りSupabase側(RLS/RPCのdelete_token照合)が判断し、
- * Workerはファイル実体の削除だけを担当する設計（認可ロジックの二重管理を避けるため）。
+ * Workerは、その判断をSupabaseの関数 storage_check に問い合わせてから保存・削除する（2026/12/30〜）。
+ * 運営者はログイン情報、投稿者とチームは手元の鍵（options.token）を添えて送る。
  * 旧Supabase Storageに残っている過去データ（フルURL保存）はSUPABASE_LEGACY_BUCKET経由で
  * 引き続き解決できるようにし、resolveMediaUrl/toStoragePathの新旧混在対応はそのまま活かす。
  */
@@ -90,15 +91,27 @@ const STORAGE_WORKER_URL='https://higashikiwa-storage.star24kino66.workers.dev';
 const STORAGE_PUBLIC_URL='https://pub-17f3a29307714893bbca16a3d26a1d6f.r2.dev';
 const SUPABASE_LEGACY_BUCKET='photos'; // 移行前の既存データ（フルURL）解決用。新規保存には使わない。
 
+async function storageAuthHeaders(token){
+  const h={};
+  try{ const {data}=await sb.auth.getSession(); const t=data&&data.session&&data.session.access_token; if(t) h['Authorization']='Bearer '+t; }catch(e){}
+  if(token) h['X-Storage-Token']=token;
+  return h;
+}
+// 権限の情報を添えて送る。保存先が旧版のあいだは情報付きの通信が拒まれるため、情報なしで送り直す
+async function storageFetch(path, init, token){
+  const auth=await storageAuthHeaders(token), url=STORAGE_WORKER_URL+'/'+path;
+  if(!Object.keys(auth).length) return fetch(url,init);
+  try{ return await fetch(url,{...init,headers:{...(init.headers||{}),...auth}}); }catch(e){ return fetch(url,init); }
+}
 async function storageUpload(path, blob, options){
   if(DEMO) return {data:null, error:{message:'見本の画面なので保存されません'}};
   try{
     const contentType=(options&&options.contentType)||(blob&&blob.type)||'image/jpeg';
-    const res=await fetch(STORAGE_WORKER_URL+'/'+path, {
+    const res=await storageFetch(path, {
       method:'PUT',
       headers:{'Content-Type':contentType},
       body:blob,
-    });
+    }, options&&options.token);
     if(!res.ok){
       const text=await res.text().catch(()=>'');
       return {data:null, error:{message:'アップロード失敗（'+res.status+'）：'+text}};
@@ -108,12 +121,12 @@ async function storageUpload(path, blob, options){
     return {data:null, error:{message:String(e)}};
   }
 }
-async function storageDelete(paths){
+async function storageDelete(paths, token){
   if(DEMO) return {data:[], error:null};
   if(!paths||!paths.length) return {data:[], error:null};
   try{
     const r2Promise=Promise.all(paths.map(p=>
-      fetch(STORAGE_WORKER_URL+'/'+p, {method:'DELETE'}).then(res=>({path:p, ok:res.ok}))
+      storageFetch(p, {method:'DELETE'}, token).then(res=>({path:p, ok:res.ok}))
     ));
     // 旧Supabase Storageにまだ実体が残っている過去データも対象に削除を試みる（ベストエフォート）。
     // R2の削除は存在しないキーに対してもok:trueを返す（冪等な仕様）ため、R2側の結果だけでは
@@ -4869,6 +4882,7 @@ async function deleteMyPost(id){
   if(!entry) return;
   if(!confirm('この投稿を削除します。元に戻せません。よろしいですか？')) return;
   try{
+    if(entry.type!=='cheer'){ try{ await withTimeout(deletePhotoStorageFiles([id], entry.token), 8000); }catch(e){ console.warn('写真ファイルの削除:',e); } } // 本人かどうかの確認に投稿の記録を使うため、記録より先にファイルを消す
     const rpcName=entry.type==='cheer'?'delete_own_message':'delete_own_photo';
     const {error}=await withTimeout(sb.rpc(rpcName,{target_id:id, token:entry.token}), 8000);
     if(error){ alert('削除に失敗しました：'+friendlyErrorMessage(error)); return; }
@@ -4876,7 +4890,6 @@ async function deleteMyPost(id){
     if(entry.type==='cheer'){
       await loadCheersFromSupabase(); mergeApproved(); rebuildCheerRows();
     } else {
-      deletePhotoStorageFiles([id]); // 本体・サムネイルファイルも削除
       await loadPhotosFromSupabase(); mergeApproved(); rp();
     }
     renderMyPostsModal();
@@ -6320,11 +6333,11 @@ function renderApprovedCheerList(){
 // 写真の却下・取下・リセット時にSupabase Storage側の孤児ファイルを削除する。
 // 命名規則（submitEntryでのアップロード時）：本体=<id>.jpg、サムネイル=thumb_<id>.jpg
 // ファイルが存在しない場合もエラーにはならないため、失敗しても投稿削除自体には影響させない。
-async function deletePhotoStorageFiles(ids){
+async function deletePhotoStorageFiles(ids, token){
   if(!ids||!ids.length) return;
   const paths=ids.flatMap(id=>[id+'.jpg', id+'.webp', 'thumb_'+id+'.jpg', 'thumb_'+id+'.webp']);
   try{
-    const {error}=await storageDelete(paths);
+    const {error}=await storageDelete(paths, token);
     if(error) console.warn('Storage孤児ファイル削除エラー（投稿自体は削除済み）:',error.message);
   } catch(e){ console.warn('Storage孤児ファイル削除で例外（投稿自体は削除済み）:',e); }
 }
@@ -6332,11 +6345,11 @@ async function deletePhotoStorageFiles(ids){
 // バケット内パスを逆算して削除する共通ヘルパー。
 // ロゴ・選手名簿写真の「差し替え」など、旧ファイルをピンポイントで消したい場面で使う。
 // 失敗しても投稿・保存自体には影響させない（孤児ファイルが1つ残るだけなので握りつぶす）。
-async function deleteStorageFileByUrl(url){
+async function deleteStorageFileByUrl(url, token){
   try{
     const path=toStoragePath(url);
     if(!path) return;
-    const {error}=await storageDelete([path]);
+    const {error}=await storageDelete([path], token);
     if(error) console.warn('旧ストレージファイル削除エラー（実害なし）:',error.message);
   }catch(e){ console.warn('旧ストレージファイル削除で例外（実害なし）:',e); }
 }
@@ -8127,7 +8140,7 @@ async function submitTeamRoster(){
       showInlineMsg('tiSuccess','集合写真をアップロード中…');
       const path='roster/team_'+Date.now()+'_'+Math.random().toString(36).slice(2,10)+'.'+extFromBlob(_pendingTiTeamPhotoBlob);
       try{
-        const {error:upErr}=await withTimeout(storageUpload(path, _pendingTiTeamPhotoBlob), 15000);
+        const {error:upErr}=await withTimeout(storageUpload(path, _pendingTiTeamPhotoBlob, {token:_tiCurrentToken}), 15000);
         if(!upErr){
           teamPhotoUrl=storageGetUrl(path);
           if(_tiExistingTeamPhotoUrl) oldUrlsToDelete.push(_tiExistingTeamPhotoUrl);
@@ -8141,7 +8154,7 @@ async function submitTeamRoster(){
         const job=photoJobs[i];
         const path='roster/'+Date.now()+'_'+Math.random().toString(36).slice(2,10)+'.'+extFromBlob(job.blob);
         try{
-          const {error:upErr}=await withTimeout(storageUpload(path, job.blob), 15000);
+          const {error:upErr}=await withTimeout(storageUpload(path, job.blob, {token:_tiCurrentToken}), 15000);
           if(!upErr){
             roster[job.rosterIndex].photoUrl=storageGetUrl(path);
             if(job.oldUrl) oldUrlsToDelete.push(job.oldUrl);
@@ -8165,7 +8178,7 @@ async function submitTeamRoster(){
     if(team.teamPhotoUrl) liveUrls.add(team.teamPhotoUrl);
     const urlsToClean=oldUrlsToDelete.concat(_tiRemovedPhotoUrls).filter(u=>!liveUrls.has(u));
     _tiRemovedPhotoUrls=[];
-    urlsToClean.forEach(u=>{ deleteStorageFileByUrl(u); });
+    urlsToClean.forEach(u=>{ deleteStorageFileByUrl(u, _tiCurrentToken); });
     showInlineMsg('tiSuccess','✅ 提出しました。大会事務局の確認後、選手紹介ページに反映されます。');
   }catch(err){
     showInlineMsg('tiError','❌ 送信に失敗しました。電波の良い場所でもう一度お試しください：'+err.message);
