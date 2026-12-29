@@ -52,6 +52,11 @@
   function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',tb_from:g.p.tb&&Math.floor(k/2)>=g.p.tb-1?g.p.tb:null,created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
   function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5]}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
   const clock=()=>{ const m=Math.min(570+Math.floor(now),570+310); return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
+  // 大会要綱：役員打合せ（1/23）の資料にある案。決まるまでは見本だけに出す
+  const INFO=[['大会名','東岐波クラブ 創立50周年記念大会'],['開催日','2027年10月10日（日）'],['会場','東部グラウンド'],['参加チーム数','A級20・C級10'],['参加費','1チーム 8,000円'],['受付','7時45分〜8時15分'],['試合開始','9時30分（第1試合）'],['主催','東岐波少年野球クラブ'],['表彰','ブロック・パートごとに優勝チームへ盾を贈ります'],
+    ['A級ルール：試合方式','4チームのトーナメント（5ブロック）'],['A級ルール：試合時間','90分'],['A級ルール：同点のとき','タイブレークで勝敗を決めます'],['A級ルール：コールド','ドカベン香川杯に準じます'],['A級ルール：主審','協議会の審判が担当します'],
+    ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差で決めます'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
+    ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：次の回に入らない時間','調整中'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
   const FAKE={donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
   // どの順でつないでも最後に結果を返すだけの、読み取り専用の代用品
   function q(result){ const o=new Proxy({},{get(_,k){ if(k==='then') return (a,b)=>Promise.resolve(result).then(a,b); if(k==='catch'||k==='finally') return f=>Promise.resolve(result)[k](f); return ()=>o; }}); return o; }
@@ -64,7 +69,7 @@
           if(FAKE[t]) return q({data:FAKE[t],error:null,count:FAKE[t].length});
           if(t==='settings'&&(!a[0]||a[0]==='*'||/value/.test(a[0]))){
             const r=real.from(t).select(...a);
-            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>!['best_shots','speed_status','speed_sponsor'].includes(v.key)).concat([{key:'speed_sponsor',value:JSON.stringify({name:'みほんスポーツ',label:'sponsor',logo:U('l7')})},{key:'speed_status',value:'live'},{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
+            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>!['tournament_info','best_shots','speed_status','speed_sponsor'].includes(v.key)).concat([{key:'tournament_info',value:JSON.stringify(INFO)},{key:'speed_sponsor',value:JSON.stringify({name:'みほんスポーツ',label:'sponsor',logo:U('l7')})},{key:'speed_status',value:'live'},{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
             return new Proxy(r,{get(o,k){ if(k==='then') return p.then.bind(p); const v=o[k]; return typeof v==='function'?v.bind(o):v; }});
           }
           return real.from(t).select(...a);
