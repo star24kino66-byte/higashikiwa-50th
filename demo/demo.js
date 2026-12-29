@@ -35,21 +35,21 @@
      9:30からの経過分 now を進めると、その時点の途中経過になる */
   const AT=['東岐波クラブA','あかつきクラブ','いなほ少年団','うみかぜ野球クラブ','えがおクラブ','おおぞら少年団','かがやき野球クラブ','きぼうクラブ','くろしお少年団','こだま野球クラブ','さざなみクラブ','しらかば少年団','すばる野球クラブ','せせらぎクラブ','たいよう少年団','つばさ野球クラブ','ときわクラブ','なぎさ少年団','にじいろ野球クラブ','はやてクラブ'];
   const CT=['東岐波クラブC','ひかり少年団','ふたばクラブ','ほしぞら少年団','まつかぜクラブ','みはらし少年団','むさしクラブ','やまびこ少年団','ゆうやけクラブ','わかば少年団'];
-  let gd=num('seed',5,9999)*7919+11; const gr=()=>(gd=(gd*16807)%2147483647)/2147483647, runs=()=>{ const x=gr(); return x<.6?0:x<.8?1:x<.92?2:x<.975?3:4; };
+  let gd=num('seed',147,9999)*7919+11; const gr=()=>(gd=(gd*16807)%2147483647)/2147483647, runs=()=>{ const x=gr(); return x<.6?0:x<.8?1:x<.92?2:x<.975?3:4; };
   const tot=a=>a.reduce((x,y)=>x+(Number(y)||0),0);
   // 1試合分を先に作っておく。inn=回数、tie=引き分けあり
   function play(inn,tie){
-    const a=[],b=[]; let note='';
-    for(let i=1;i<20;i++){ a.push(runs()); if(i>=inn&&tot(b)>tot(a)){ b.push('×'); break; } b.push(runs());
-      const d=Math.abs(tot(a)-tot(b)); if((i===3&&d>=10)||(i===4&&d>=7)){ note=i+'回コールド'; break; } if(i>=inn&&(tie||d>0)){ if(i>inn) note='延長'+i+'回'; break; } }
-    return {a,b,note,win:tot(a)>=tot(b)?0:1};
+    const a=[],b=[]; let note='', tb=0;
+    for(let i=1;i<20;i++){ const go=()=>tb?[0,1,1,2,2,3][Math.floor(gr()*6)]:runs(); a.push(go()); if(i>=inn&&tot(b)>tot(a)){ b.push('×'); break; } b.push(go());
+      const d=Math.abs(tot(a)-tot(b)); if((i===3&&d>=10)||(i===4&&d>=7)){ note=i+'回コールド'; break; } if(i>=inn&&(tie||d>0))break; if(i>=inn&&!tb) tb=i+1; }
+    return {a,b,note,tb,win:tot(a)>=tot(b)?0:1};
   }
   const all=[], G1=(blk,id,round,A,B,at,dur,inn,tie)=>{ const p=play(inn,tie), h=p.a.length+p.b.filter(x=>x!=='×').length; const g={blk,id,round,A,B,at,p,h,step:dur/(Math.max(h,inn*2)+1)*(.74+gr()*.26)}; g.end=at+g.step*h+1; g.winner=p.win?B:A; all.push(g); return g; };
   const GB=[]; for(let i=0;i<5;i++){ const t=AT.slice(i*4,i*4+4), k='da'+i; const x=G1(k,'m1_0','準決勝',t[0],t[1],0,90,6), y=G1(k,'m1_1','準決勝',t[2],t[3],110,90,6), z=G1(k,'m2_0','決勝',x.winner,y.winner,220,90,6); GB.push({id:k,name:'A級 第'+(i+1)+'ブロック',format:'knockout',sort_order:i,x,y,z}); }
   const SL=[[0,160,0,80,160],[0,160,80,240,80]]; // C級3面で組んだ、1-2・2-3・3-4・4-5・5-1の開始
   [0,1].forEach(i=>{ const t=CT.slice(i*5,i*5+5), k='dc'+i; t.forEach((n,j)=>G1(k,'lk_'+j,(j+1)+'試合目',n,t[(j+1)%5],SL[i][j],60,5,true)); GB.push({id:k,name:'C級 第'+(i+1)+'パート',format:'league',sort_order:5+i,t}); });
-  const PH=[['1','第1試合',36],['2','第2試合',150],['3','決勝',262],['9','全試合終了',400]], ph=PH.find(x=>x[0]===P.get('g'))||PH[0]; let now=ph[2];
-  function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
+  const PH=[['1','第1試合',36],['2','第2試合',150],['3','決勝',262],['4','タイブレーク',(g=>g?g.at+g.step*12.2:262)(all.find(g=>g.id==='m2_0'&&g.p.tb))],['9','全試合終了',400]], ph=PH.find(x=>x[0]===P.get('g'))||PH[0]; let now=ph[2];
+  function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',tb_from:g.p.tb&&Math.floor(k/2)>=g.p.tb-1?g.p.tb:null,created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
   function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5]}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
   const clock=()=>{ const m=Math.min(570+Math.floor(now),570+310); return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
   const FAKE={donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};

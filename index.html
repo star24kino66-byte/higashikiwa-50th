@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=3"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=4"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1395,6 +1395,12 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 @media(prefers-reduced-motion:reduce){.lv-m em::before,.lv-t u{animation:none !important;}}
 @media(min-width:701px){.lv{display:grid;grid-template-columns:1fr 1fr;} .lv-g{border-right:1px solid rgba(255,255,255,.13);}}
 [data-theme="minecraft"] .lv{border-radius:0;border:3px solid #2b2b2b;}
+.lv-b{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),var(--c)) 36px;align-items:center;row-gap:3px;text-align:center;font-family:var(--f-num);} .lv-b small{align-self:stretch;font-size:12.5px;line-height:19px;color:#9fb0d3;} .lv-b small.now{border-radius:5px;background:#ffd95a;color:#3a2500;font-weight:700;}
+.lv-b .nm{padding-right:7px;text-align:left;font-family:var(--f-body);font-style:normal;font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;} .lv-b .host{color:#ffd95a;} .lv-b span{height:30px;line-height:30px;font-size:17px;color:#b9c6e2;} .lv-b span.pt{color:#fff;font-weight:700;} .lv-b span.now{margin:0 1px;border-radius:5px;background:#d61f77;animation:srLive 1.6s ease-in-out infinite;} .lv-b span.up{margin:0 1px;border-radius:5px;background:#ffd95a;color:#3a2500;font-weight:700;animation:lvUp .5s ease;} .lv-b strong{font-size:27px;font-weight:700;line-height:1;} .lv-b strong.up{color:#ffd95a;}
+.lv-g:not(.live) .lv-b .nm:not(.win),.lv-g:not(.live) .lv-b strong:not(.win){opacity:.66;} .lv-m .tb{padding:1px 8px;border-radius:5px;background:#ffd95a;color:#3a2500;font-size:12.5px;font-weight:700;white-space:nowrap;}
+.gb thead th.now{border-radius:5px;background:#ffd95a;color:#3a2500;font-weight:700;} .gb td.now{border-radius:5px;background:#d61f77;animation:srLive 1.6s ease-in-out infinite;}
+@media(max-width:350px){.lv-g{padding-left:11px;padding-right:9px;} .lv-b{grid-template-columns:minmax(0,1fr) repeat(var(--n),min(var(--c),20px)) 31px;} .lv-b .nm{font-size:14.5px;}}
+@media(prefers-reduced-motion:reduce){.lv-b span,.gb td.now{animation:none !important;}}
 </style>
 </head>
 <body>
@@ -2205,6 +2211,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
             <div id="gScoreBRow" style="display:flex;gap:4px;flex-wrap:wrap;flex:1;"></div>
           </div>
         </div>
+        <div class="admin-form-row" id="gTbRow" style="display:none;">
+          <div style="font-size:14px;color:#33405c;padding:6px 0;flex:1;">タイブレーク</div>
+          <select id="gTb" style="flex:2;font-size:16px;padding:8px;border:1px solid #ddd;border-radius:8px;"><option value="">なし</option><option value="2">2回から</option><option value="3">3回から</option><option value="4">4回から</option><option value="5">5回から</option><option value="6">6回から</option><option value="7">7回から</option><option value="8">8回から</option><option value="9">9回から</option><option value="10">10回から</option></select>
+        </div>
         <p style="font-size:13.5px;line-height:1.7;color:#42506d;margin:0 0 10px;">攻撃が終わった回だけ数字を入れてください（0点は「0」、まだの回は空欄）。速報の「3回裏」などは、ここから自動で決まります。</p>
         <div class="admin-form-row">
           <input type="text" id="gNote" placeholder="ハイライトコメント（任意）" style="flex:1;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;">
@@ -2862,7 +2872,8 @@ function dbRowToGame(r){
     block_id: r.block_id||null,
     match_id: r.match_id||null,
     first_bat: r.first_bat||'A',
-    status: r.status||'live'
+    status: r.status||'live',
+    tb: Number(r.tb_from)||0 // タイブレークが始まった回（なければ0）
   };
 }
 
@@ -8354,10 +8365,15 @@ function gameSides(g){
   const a={k:'a',name:g.teamA,inn:g.scoreA||[],sum:sumInnings(g.scoreA)}, b={k:'b',name:g.teamB,inn:g.scoreB||[],sum:sumInnings(g.scoreB)};
   const x=g.first_bat==='B'?[b,a]:[a,b]; x[0].win=g.status==='done'&&x[0].sum>x[1].sum; x[1].win=g.status==='done'&&x[1].sum>x[0].sum; return x;
 }
-function gameInning(g){
-  if(g.status==='done') return '試合終了';
-  const [f,l]=gameSides(g).map(x=>x.inn.length); return f>l?f+'回裏':f===l?(f+1)+'回表':l+'回';
+// いま攻撃中の側（0=先攻,1=後攻）と回。終わった試合は null
+function gameNow(g){
+  if(g.status==='done') return null;
+  const [f,l]=gameSides(g).map(x=>x.inn.length); return f>l?{side:1,inn:f}:{side:0,inn:f+1};
 }
+function gameInning(g){ const w=gameNow(g); return w?w.inn+'回'+(w.side?'裏':'表'):'試合終了'; }
+const isTb=(g,inn)=>g.tb>0&&inn>=g.tb;
+// 表に出す回の数。トーナメントは6回、リーグ戦・パートリンクは5回までは空欄でも出す
+function gameCols(g){ const b=BLOCKS.find(x=>x.id===g.block_id), w=gameNow(g); return Math.max(b&&b.format==='league'?5:6,g.scoreA.length,g.scoreB.length,w?w.inn:0); }
 const isHostTeam=n=>!!SITE_TEAM_NAME&&String(n||'').startsWith(SITE_TEAM_NAME);
 // 1試合の勝者と敗者（同点・試合中は null）
 function matchResult(block,m){
@@ -8370,15 +8386,18 @@ function blockChampion(b){
   if(b.format==='league'){
     const ms=blockMatches(b); if(!ms.length||ms.some(m=>{ const x=matchResult(b,m); return !x.g||x.live; })) return null;
     const st=computeLeagueStandings(b); if(st.filter(x=>x.rank===1).length!==1) return {tie:true};
-    return {name:st[0].team,sub:`${st[0].win}勝${st[0].lose}敗${st[0].draw}分`+(isLinkBlock(b)?`　勝ち点${st[0].pts}`:'')};
+    return {name:st[0].team,sub:`${st[0].win}勝${st[0].lose}敗${st[0].draw}分`+(isLinkBlock(b)?`　勝ち点${st[0].pts}　得失点差 ${st[0].rs-st[0].ra>0?'+':''}${st[0].rs-st[0].ra}`:'')};
   }
   const rs=blockRounds(b).filter(x=>!x.isPlacement), m=rs.length&&rs[rs.length-1].matches[0]; if(!m) return null;
   const x=matchResult(b,m); if(!x.win) return null;
-  return {name:m[x.win],sub:`決勝　${Math.max(x.top,x.bot)} 対 ${Math.min(x.top,x.bot)}　${m[x.win==='top'?'bottom':'top']}`};
+  return {name:m[x.win],sub:`決勝　${Math.max(x.top,x.bot)} 対 ${Math.min(x.top,x.bot)}　${m[x.win==='top'?'bottom':'top']}${x.g.tb?'（タイブレーク）':''}`};
 }
 function scoreRowHtml(g){
-  const b=BLOCKS.find(x=>x.id===g.block_id), live=g.status==='live', up=_scUp[g.id], now=Date.now();
-  return `<button type="button" class="lv-g${live?' live':''}" onclick="openGames('${esc(g.block_id||'')}')"><span class="lv-m"><b>${esc(b?blockShort(b):'')}</b><span>${esc(g.round)}</span><em>${gameInning(g)}</em></span>${gameSides(g).map(t=>`<span class="lv-t${t.win?' win':''}${isHostTeam(t.name)?' host':''}"><i>${esc(t.name)}</i>${up&&up.k===t.k&&up.until>now?`<u>+${up.n}</u>`:''}<strong>${t.sum}</strong></span>`).join('')}</button>`;
+  const b=BLOCKS.find(x=>x.id===g.block_id), live=g.status==='live', up=_scUp[g.id], w=gameNow(g), t=gameSides(g), n=gameCols(g), tb=isTb(g,w?w.inn:n);
+  const cols=Array.from({length:n},(_,i)=>i+1), hot=k=>up&&up.k===k&&up.until>Date.now();
+  const row=(x,si)=>`<i class="nm${x.win?' win':''}${isHostTeam(x.name)?' host':''}">${esc(x.name)}</i>`+cols.map(c=>{ const v=x.inn[c-1], on=w&&w.side===si&&w.inn===c, u=hot(x.k)&&c===x.inn.length; return `<span class="${on?'now':u?'up':v>0?'pt':''}">${v==null?'':v}</span>`; }).join('')+`<strong class="${x.win?'win':''}${hot(x.k)?' up':''}">${x.sum}</strong>`;
+  const label=`${b?b.name:''} ${g.round} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}`;
+  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" onclick="openGames('${esc(g.block_id||'')}')"><span class="lv-m"><b>${esc(b?blockShort(b):'')}</b><span>${esc(g.round)}</span>${tb?'<span class="tb">タイブレーク</span>':''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
 }
 function renderLatestScoreboard(){
   updateTopLayout();
@@ -8397,7 +8416,7 @@ function renderLatestScoreboard(){
   // ブロックごとに：優勝決定 → 試合中 → 最後に終わった試合、の順で1つを選ぶ
   const rows=BLOCKS.filter(b=>cls.length<2||blockClass(b)===_scClass||!blockClass(b)).map(b=>{
     const gs=GAMES.filter(g=>g.block_id===b.id), live=gs.filter(g=>g.status==='live'), c=!live.length&&blockChampion(b);
-    if(c) return `<button type="button" class="lv-g champ" onclick="openGames('${esc(b.id)}')"><span class="lv-m"><b>${esc(blockShort(b))}</b><em>${c.tie?'全試合終了':'優勝'}</em></span><span class="lv-t"><i>${c.tie?'1位が同点です':esc(c.name)}</i></span><small>${c.tie?'順位は決まりしだいお知らせします':esc(c.sub)}</small></button>`;
+    if(c) return `<button type="button" class="lv-g champ" onclick="openGames('${esc(b.id)}')"><span class="lv-m"><b>${esc(blockShort(b))}</b><em>${c.tie?'全試合終了':'優勝'}</em></span><span class="lv-t"><i>${c.tie?'1位が並んでいます':esc(c.name)}</i></span><small>${c.tie?'順位は決まりしだいお知らせします':esc(c.sub)}</small></button>`;
     return (live.length?live:gs.slice(-1)).map(scoreRowHtml).join('');
   }).join('')+GAMES.filter(g=>!BLOCKS.some(b=>b.id===g.block_id)).slice(-3).map(scoreRowHtml).join('');
   el.innerHTML=html+(rows?`<div class="lv">${rows}</div>`:scoreWaitHtml());
@@ -8405,9 +8424,9 @@ function renderLatestScoreboard(){
 }
 // 回ごとの得点表
 function gameBoardHtml(g){
-  const t=gameSides(g), n=Math.max(t[0].inn.length,t[1].inn.length,5), live=g.status==='live';
-  const row=x=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${Array.from({length:n},(_,i)=>`<td class="${x.inn[i]>0?'pt':''}">${x.inn[i]==null?'':x.inn[i]}</td>`).join('')}<td class="r">${x.sum}</td></tr>`;
-  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.note?`<p>${esc(g.note)}</p>`:''}</div>`;
+  const t=gameSides(g), n=gameCols(g), w=gameNow(g), live=!!w, cols=Array.from({length:n},(_,i)=>i+1);
+  const row=(x,si)=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${cols.map(c=>{ const v=x.inn[c-1]; return `<td class="${w&&w.side===si&&w.inn===c?'now':v>0?'pt':''}">${v==null?'':v}</td>`; }).join('')}<td class="r">${x.sum}</td></tr>`;
+  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}</div>`;
 }
 // 閲覧用のトーナメント表：下にチーム名（縦書き）、上に優勝。勝ち上がりは赤い太線
 function knockoutView(block){
@@ -8495,6 +8514,7 @@ function setGameFormMode(mode, g=null){
     // ラウンド選択肢の再構築（onBlockChange）が終わった後に値を設定する
     // （先に設定すると再構築で上書きされてしまうため）
     document.getElementById('gRound').value=g.round||'1回戦';
+    document.getElementById('gTb').value=g.tb?String(g.tb):'';
     _editingGameId=g.id;
     // フォームまでスクロール
     document.getElementById('gameFormTitle').scrollIntoView({behavior:'smooth',block:'start'});
@@ -8506,6 +8526,7 @@ function setGameFormMode(mode, g=null){
       document.getElementById(id).value='';
     });
     renderInningInputs(6,[],[]);
+    document.getElementById('gTb').value='';
     document.getElementById('gDate').value='';
     _editingGameId=null;
     const dupEl=document.getElementById('gMatchDupNotice');
@@ -8538,6 +8559,8 @@ async function addGame(){
     const F=firstBat==='B'?scoreB:scoreA, S=firstBat==='B'?scoreA:scoreB;
     if(S.length===F.length-1&&sumInnings(S)>sumInnings(F)) S.push('×'); // 後攻がリードして最終回の裏がないとき
     if(!F.length||F.length!==S.length){ alert('「試合終了」にするには、両チームの点数を同じ回まで入れてください。\n0点の回は「0」を入れてください。'); return; }
+    const kb=BLOCKS.find(b=>b.id===blockId);
+    if(kb&&kb.format!=='league'&&sumInnings(F)===sumInnings(S)){ alert('同点のままでは終了にできません。\n「タイブレーク」の始まった回を選び、続きの回の点数を入れてください。'); return; }
   }
   let dateLabel=dateRaw;
   if(dateRaw){ const d=new Date(dateRaw); dateLabel=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'; }
@@ -8552,7 +8575,8 @@ async function addGame(){
     round, date:dateLabel, team_a:teamA, team_b:teamB,
     score_a:scoreA.join(','), score_b:scoreB.join(','),
     note, block_id:blockId||null, match_id:matchId||null,
-    first_bat:firstBat, status:status
+    first_bat:firstBat, status:status,
+    tb_from:Number(document.getElementById('gTb').value)||null
   };
 
   try{
@@ -8683,7 +8707,7 @@ function renderBlockAdminList(){
       </div>
       <div style="padding:10px 12px;">
         ${isLeague
-          ? `<div style="font-size:11px;color:#888;margin-bottom:6px;">同勝ち点の場合は「手動順位」に数字を入力すると順位を固定できます（未入力は自動順）</div>${renderLeagueStandings(b, true)}`
+          ? `<div style="font-size:11px;color:#888;margin-bottom:6px;">順位は自動で決まります（パートリンクは勝ち点→得失点差）。どちらも同じときは「手動順位」に数字を入れると確定できます</div>${renderLeagueStandings(b, true)}`
           : `<div style="font-size:11px;color:#888;margin-bottom:6px;">チーム名をタップして直接編集できます</div>${renderBlockTournament(b, true)}`}
       </div>
     </div>
@@ -8723,8 +8747,8 @@ function computeLeagueStandings(block){
   list.forEach((row,autoIdx)=>{ row._sortKey=(manualRanks[row.team]!=null&&manualRanks[row.team]!=='')?Number(manualRanks[row.team]):(9000+autoIdx); });
   list.sort((a,b)=>a._sortKey-b._sortKey);
   list.forEach((row,i)=>{ row.rank=i+1; row.manualRank=manualRanks[row.team]!=null?manualRanks[row.team]:'';
-    // パートリンクは同点の決め方が大会ごとに違うため、勝ち点が同じなら同じ順位で出す（手動順位を入れると確定）
-    if(link&&i>0&&row.manualRank===''&&list[i-1].manualRank===''&&list[i-1].pts===row.pts) row.rank=list[i-1].rank; });
+    // パートリンクは勝ち点→得失点差の順。両方とも同じときだけ同じ順位で出す（手動順位を入れると確定）
+    if(link&&i>0&&row.manualRank===''&&list[i-1].manualRank===''&&list[i-1].pts===row.pts&&list[i-1].rs-list[i-1].ra===row.rs-row.ra) row.rank=list[i-1].rank; });
   return list;
 }
 
@@ -8747,7 +8771,7 @@ function renderLeagueStandings(block, editable){
   const standings=computeLeagueStandings(block), link=isLinkBlock(block);
   if(!editable){
     const any=standings.some(x=>x.played);
-    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th></tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td></tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3><div class="lk-list">${blockMatches(block).map(m=>linkRowHtml(block,m)).join('')}</div>`;
+    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th></tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td></tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。勝ち点が同じときは得失点差で決めます。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3><div class="lk-list">${blockMatches(block).map(m=>linkRowHtml(block,m)).join('')}</div>`;
   }
   const bracket=typeof block.bracket==='string'?JSON.parse(block.bracket):block.bracket;
   const matches=(bracket[0]&&bracket[0].matches)||[];
@@ -9113,6 +9137,7 @@ function onBlockChange(){
   const blockId=document.getElementById('gBlock').value;
   const matchSel=document.getElementById('gMatch');
   const firstBatRow=document.getElementById('firstBatRow');
+  { const b=BLOCKS.find(x=>x.id===blockId); document.getElementById('gTbRow').style.display=b&&b.format!=='league'?'flex':'none'; document.getElementById('gTb').value=''; } // タイブレークはトーナメントだけ
   const roundSel=document.getElementById('gRound');
   matchSel.innerHTML='<option value="">対戦カードを選択</option>';
   firstBatRow.style.display='none';
