@@ -2,7 +2,7 @@
    ・協賛企業、写真、応援メッセージを架空のものに差し替えて表示する
    ・本番のデータは読むだけ。保存・投稿・削除・ログイン・いいねの記録はすべて止める */
 (function(){
-  const P=new URLSearchParams(location.search), N=Math.max(0,Math.min(8,parseInt(P.get('n')||'6',10)||0));
+  const P=new URLSearchParams(location.search), num=(k,d,m)=>{ const v=parseInt(P.get(k),10); return isNaN(v)?d:Math.max(0,Math.min(m,v)); }, N=num('n',3,8), M=num('c',30,30);
   const U=f=>new URL('demo/'+f+'.svg',location.origin+location.pathname).href;
   const day=i=>new Date(Date.UTC(2026,11,1+i,3,0)).toISOString();
   const S=[
@@ -14,7 +14,10 @@
     ['みほん不動産','営業 見本 さくら','50周年おめでとうございます。次の50年も一緒に！','l6','f4'],
     ['みほんスポーツ','','いい道具で、いい仲間と、いい野球を。','l7',''],
     ['みほんベーカリー','','焼きたてパンのように、ふっくら大きく育て！','l8','']];
-  const donors=S.slice(0,N).map((s,i)=>({id:'demo_s'+i,name:s[0],contact:s[1],note:s[2],logo_url:U(s[3]),photo_url:s[4]?U(s[4]):null,link_url:null,type:'sponsor',amount:10000,created_at:day(i)}))
+  const CO=['美容室','工務店','整骨院','電機','酒店','設備','生花店','写真館','印刷','塗装','時計店','書店','鮮魚','青果','精肉店','茶舗','石油','運送','造園','米店','保険事務所','税理士事務所','クリーニング','自転車商会','眼科医院','幼稚園','釣具店','豆腐店','製菓','ガス'];
+  const co=CO.slice(0,M).map((n,i)=>({id:'demo_c'+i,name:'みほん'+n,contact:'',note:['がんばれ、東岐波クラブ！','みんなの全力プレーを応援しています。','50周年おめでとうございます！'][i%3],logo_url:i<20?U('c'+(i+1)):null,photo_url:null,link_url:null,type:'sponsor',amount:10000,created_at:day(i%20)})).sort((a,b)=>(parseInt(a.id.slice(6),10)*7%30)-(parseInt(b.id.slice(6),10)*7%30));
+  const su=['みほん商店','みほん農園','みほん畳店','みほん理容'].map((n,i)=>({id:'demo_u'+i,name:n,contact:'',note:'',logo_url:null,photo_url:null,link_url:null,type:'sponsor',amount:5000,created_at:day(i)}));
+  const donors=S.slice(0,N).map((s,i)=>({id:'demo_s'+i,name:s[0],contact:s[1],note:s[2],logo_url:U(s[3]),photo_url:s[4]?U(s[4]):null,link_url:null,type:'sponsor',amount:50000,created_at:day(i)})).concat(co,su)
     .concat(['見本 一郎','見本 三奈','OB一同'].map((n,i)=>({id:'demo_d'+i,name:n,note:['がんばれ東岐波クラブ！','50周年おめでとう！','後輩たちへ。野球を楽しめ！'][i],type:'donor',amount:3000,created_at:day(10+i)})));
   const T='東岐波クラブC', A='東岐波クラブA', ALL='（チーム全体）';
   const photos=[['fiftieth','夕焼けのグラウンド',T,'p1',18],['cute','最高の一球',A,'p2',22],['team','ハイタッチ！',T,'p3',31],['hard','相棒のグローブ',A,'p4',15],['smile','はじめての背番号10',T,'p7',27],['cheer','みんなでバンザイ',A,'p11',19],
@@ -41,7 +44,7 @@
           return real.from(t).select(...a);
         }};
       },
-      rpc(n){ return n==='get_donation_public'?q({data:{total:donors.reduce((s,d)=>s+d.amount,0),special_ids:donors.filter(d=>d.type==='sponsor').map(d=>d.id)},error:null}):q({data:null,error:NO}); },
+      rpc(n){ return n==='get_donation_public'?q({data:{total:donors.reduce((s,d)=>s+d.amount,0),special_ids:donors.filter(d=>d.id.startsWith('demo_s')).map(d=>d.id),sponsor_ids:co.map(d=>d.id)},error:null}):q({data:null,error:NO}); },
       channel(){return ch;}, removeChannel(){}, removeAllChannels(){},
       storage:{from:()=>({remove:async()=>({data:[],error:null})})},
       auth:{getSession:async()=>({data:{session:null}}),signInWithPassword:async()=>({error:NO}),signOut:async()=>({error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}
@@ -50,8 +53,9 @@
   const m=document.createElement('meta'); m.name='robots'; m.content='noindex'; document.head.appendChild(m);
   document.addEventListener('DOMContentLoaded',()=>{
     const b=document.createElement('div'); b.className='demo-bar';
-    b.innerHTML='<b>見本</b><span>企業・写真・メッセージは架空です</span><label>協賛<select>'+[1,2,3,4,6,8].map(n=>'<option value="'+n+'"'+(n===N?' selected':'')+'>'+n+'社</option>').join('')+'</select></label>';
-    b.querySelector('select').onchange=e=>{ P.set('n',e.target.value); location.search=P.toString(); };
+    const sel=(k,l,o,v)=>'<label>'+l+'<select data-k="'+k+'">'+o.map(n=>'<option value="'+n+'"'+(n===v?' selected':'')+'>'+n+'社</option>').join('')+'</select></label>';
+    b.innerHTML='<b>見本</b><span>架空の企業です</span>'+sel('n','特別',[1,2,3,4,5,6,8],N)+sel('c','協賛',[0,4,8,16,30],M);
+    b.querySelectorAll('select').forEach(x=>x.onchange=()=>{ P.set(x.dataset.k,x.value); location.search=P.toString(); });
     document.body.appendChild(b); document.documentElement.classList.add('is-demo');
   });
 })();
