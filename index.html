@@ -1338,11 +1338,28 @@ html:not([data-theme="minecraft"]) .if-tile.wide .if-k{color:#6a7287;} html:not(
 button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-width:none;min-width:0;text-align:left;cursor:pointer;} button.sponsor-card+button.sponsor-card{border-top:1px solid var(--line);} .sc-txt{flex:1;min-width:0;} .sc-txt .sponsor-name,.sc-txt .sponsor-msg{display:block;} .su-list{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15.5px;line-height:1.8;color:#22304f;} .dr-tier{display:inline-block;margin-right:3px;padding:1px 8px;border-radius:99px;background:#e8edf8;color:#1a3260;font-size:12px;}
 @media(min-width:620px){.co-grid{grid-template-columns:repeat(4,1fr);} .tiles .st-item{width:calc(33.33% - 6px);}}
 [data-theme="minecraft"] .co-all,[data-theme="minecraft"] .tier-h{color:#14223f;}
+
+/* スピードコンテスト */
+#speedSection{order:5;} #page-top.has-speed #speedSection{order:2;} #page-top.has-speed.has-games #speedSection{order:2;}
+.sr-lead{font-size:15px;line-height:1.8;color:#3a465f;margin:0;} .sr-note{margin:18px 0 0;font-size:13px;line-height:1.7;color:#58637c;}
+.sr-state{display:inline-block;margin-bottom:12px;padding:5px 13px;border-radius:6px;background:#d61f77;color:#fff;font-size:13.5px;font-weight:700;} .sr-state.final{background:#1a3260;color:#ffd95a;font-size:15px;}
+.sr-now{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:13px 14px;border-radius:12px;color:#fff;background:radial-gradient(circle at 92% 0,rgba(224,36,127,.5),transparent 55%),linear-gradient(120deg,#0b1730,#1a3260);} .sr-live{flex:0 0 auto;padding:3px 9px;border-radius:5px;background:#d61f77;font-size:12.5px;font-weight:700;animation:srLive 1.6s ease-in-out infinite;} @keyframes srLive{50%{opacity:.55;}}
+.sr-now-who{flex:1;min-width:0;} .sr-now-who b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere;} .sr-now-who small{display:block;font-size:12.5px;color:#cbd6ee;} .sr-now-v{text-align:center;font-family:var(--f-num);font-size:31px;font-weight:700;line-height:1.05;color:#ffd95a;} .sr-now-v small{display:block;font-family:var(--f-body);font-size:11.5px;font-weight:700;color:#fff;margin-bottom:3px;}
+.sr-kind{display:flex;padding:4px;border-radius:12px;background:#e8ecf5;margin-bottom:12px;} .sr-kind button{flex:1;min-height:46px;border:none;border-radius:9px;background:none;color:#42506d;font-size:16px;font-weight:700;cursor:pointer;} .sr-kind button.on{background:#1a3260;color:#fff;}
+.sr-grades{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px;} .sr-grades::-webkit-scrollbar{display:none;} .sr-grades button{flex:1 0 auto;min-height:44px;padding:0 13px;border:none;border-radius:99px;background:#eef1f8;color:#1a3260;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;} .sr-grades button.on{background:#d61f77;color:#fff;}
+.sr-search{width:100%;min-height:46px;margin-bottom:8px;padding:8px 14px;border:1px solid #cfd6e5;border-radius:10px;background:#fff;font-size:16px;}
+.sr-h{margin:4px 0 2px;font-size:14.5px;font-weight:700;color:#58637c;} .sr-gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 2px;} .sr-gh h3{margin:0;font-family:var(--f-show);font-size:22px;font-weight:800;color:var(--theme-sl-color);} .sr-gh small{font-size:13.5px;color:#58637c;} .sr-gh button{min-height:40px;padding:0 4px;border:none;background:none;color:#c4166c;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+.sr-list{list-style:none;margin:0 0 12px;padding:0;} .sr{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);} .sr-rank{flex:0 0 38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--f-num);font-size:20px;font-weight:700;color:#42506d;} .r1 .sr-rank{background:linear-gradient(160deg,#ffe98f,#e5a51a);color:#4a2c00;box-shadow:0 2px 6px rgba(190,130,0,.4);} .r2 .sr-rank{background:linear-gradient(160deg,#f3f6fa,#aab5c6);color:#2b3650;} .r3 .sr-rank{background:linear-gradient(160deg,#f3c79c,#b9713a);color:#3b1c04;}
+.sr-g{flex:0 0 52px;font-family:var(--f-show);font-size:18px;font-weight:800;color:#d61f77;} .sr-who{flex:1;min-width:0;} .sr-who b{display:block;font-size:17px;font-weight:700;line-height:1.35;color:#16264a;overflow-wrap:anywhere;} .r1 .sr-who b{font-size:19px;} .sr-who small{display:block;font-size:13px;color:#58637c;} .sr-who em{display:inline-block;margin-left:7px;padding:0 6px;border-radius:4px;background:#d61f77;color:#fff;font-size:11px;font-style:normal;vertical-align:2px;} .sr-who i{display:block;height:5px;margin-top:6px;border-radius:9px;background:linear-gradient(90deg,#e0247f,#ffc93c);transition:width .6s;}
+.sr-v{flex:0 0 auto;text-align:right;font-family:var(--f-num);font-size:29px;font-weight:700;line-height:1;color:#16264a;} .r1 .sr-v{font-size:35px;color:#c4166c;} .sr-v small{margin-left:3px;font-size:12.5px;font-weight:500;color:#58637c;} .sr-find{margin-top:12px;font-size:13.5px;font-weight:700;color:#58637c;}
+.sp-two{display:flex;gap:10px;margin-bottom:10px;} .sp-two label{position:relative;flex:1;min-width:0;font-size:14px;font-weight:700;color:#1a3260;} .sp-two input{display:block;width:100%;height:66px;margin-top:4px;padding:4px 50px 4px 12px;border:2px solid #1a3260;border-radius:11px;font-family:var(--f-num);font-size:34px !important;font-weight:700;color:#16264a;background:#fff;} .sp-two small{position:absolute;right:11px;bottom:12px;font-size:13px;color:#58637c;font-weight:500;}
+.sp-hide{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;color:#33405c;} .sp-hide input{width:22px;height:22px;} .sp-msg{margin-bottom:10px;padding:11px 13px;border-radius:9px;background:#e7f6ec;color:#14532d;font-size:15px;line-height:1.6;} .sp-msg.ng{background:#fdecef;color:#9b1c3b;} #speedAdmin .admin-form-row select,#speedAdmin .admin-form-row input{font-size:16px;min-height:48px;} #speedAdmin #spSave{min-height:56px;font-size:18px;}
+[data-theme="minecraft"] #page-speed .wrap>#speedPageBody{padding:16px;background:#eef1e6;border:3px solid #2b2b2b;} @media(prefers-reduced-motion:reduce){.sr-live{animation:none;}}
 </style>
 </head>
 <body>
 <!-- 線画アイコン（絵文字は端末ごとに見た目が変わるため、サイト側で用意する） -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4.2h3.2L16 19V5.2L7.2 10z"/><path d="M8 14.5l1.2 5h2.6l-1-4"/><path d="M18.8 9.2a4 4 0 0 1 0 5.8"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-2.6h6L16.5 8h4v11.5h-17z"/><circle cx="12" cy="13.3" r="3.7"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M6.3 5.6c3 3.6 3 9.2 0 12.8M17.7 5.6c-3 3.6-3 9.2 0 12.8"/><path d="M7.5 9.3l1.8-.6M7.5 14.7l1.8.6M16.5 9.3l-1.8-.6M16.5 14.7l-1.8.6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h2.5M11 12h9M4 17h7M15.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.7" cy="12" r="2.2"/><circle cx="13.2" cy="17" r="2.2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M14 3.5V8h4.5M9 12h6.5M9 15.8h6.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5C5.5 15.2 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.2A4.3 4.3 0 0 1 20.5 9c0 3-2 6.2-8.5 10.5z"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M5 20.5V4h9v16.5M14 9.5h5v11M3 20.5h18"/><path d="M8 8h3M8 12h3M8 16h3M16.5 13v0M16.5 16.5v0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8 9h8M8 12.3h5"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M4 11h3.5v9H4zM7.5 11.5L11.5 4c2 0 2.6 1.5 2.2 3.2L13 10h5.7c1.3 0 1.9 1 1.6 2.2l-1.6 6.3c-.3 1-1 1.5-2 1.5H7.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12C5 8 8.2 6 12 6s7 2 9.2 6c-2.2 4-5.4 6-9.2 6s-7-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.3-4 2.7-6 6-6s5.7 2 6 6M15 5.6a3.2 3.2 0 0 1 0 6M17 14c2.4.6 3.8 2.4 4 5.5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4.5-5-6.5-8.2-6.5-11a6.5 6.5 0 0 1 13 0c0 2.8-2 6-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.8c0 3.3 1.2 5 3.7 5M17 6h3.2c0 3.3-1.2 5-3.7 5M12 15v3.5M8 20h8"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M9.3 10.5L6 3.5M14.7 10.5L18 3.5M10.5 3.5l1.5 4 1.5-4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z"/><path d="M4 6.5l8 6.5 8-6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.5 2"/></symbol><symbol id="i-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M8.5 7.5l3.5 5 3.5-5M12 12.5V17M9 12.8h6M9 15h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-2.8 7.3-7 9-4.2-1.7-7-4.5-7-9V6z"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6 16.5V19M18 16.5V19"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/></symbol><symbol id="i-horn" viewBox="0 0 24 24"><path d="M4 10v4.2h3.2L16 19V5.2L7.2 10z"/><path d="M8 14.5l1.2 5h2.6l-1-4"/><path d="M18.8 9.2a4 4 0 0 1 0 5.8"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-2.6h6L16.5 8h4v11.5h-17z"/><circle cx="12" cy="13.3" r="3.7"/></symbol><symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M6.3 5.6c3 3.6 3 9.2 0 12.8M17.7 5.6c-3 3.6-3 9.2 0 12.8"/><path d="M7.5 9.3l1.8-.6M7.5 14.7l1.8.6M16.5 9.3l-1.8-.6M16.5 14.7l-1.8.6"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h2.5M11 12h9M4 17h7M15.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="8.7" cy="12" r="2.2"/><circle cx="13.2" cy="17" r="2.2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8.5L18.5 7.5v13H6z"/><path d="M14 3.5V8h4.5M9 12h6.5M9 15.8h6.5"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5C5.5 15.2 3.5 12 3.5 9a4.3 4.3 0 0 1 8.5-1.2A4.3 4.3 0 0 1 20.5 9c0 3-2 6.2-8.5 10.5z"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M5 20.5V4h9v16.5M14 9.5h5v11M3 20.5h18"/><path d="M8 8h3M8 12h3M8 16h3M16.5 13v0M16.5 16.5v0"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.5L7 20v-4H4z"/><path d="M8 9h8M8 12.3h5"/></symbol><symbol id="i-thumb" viewBox="0 0 24 24"><path d="M4 11h3.5v9H4zM7.5 11.5L11.5 4c2 0 2.6 1.5 2.2 3.2L13 10h5.7c1.3 0 1.9 1 1.6 2.2l-1.6 6.3c-.3 1-1 1.5-2 1.5H7.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12C5 8 8.2 6 12 6s7 2 9.2 6c-2.2 4-5.4 6-9.2 6s-7-2-9.2-6z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.3-4 2.7-6 6-6s5.7 2 6 6M15 5.6a3.2 3.2 0 0 1 0 6M17 14c2.4.6 3.8 2.4 4 5.5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4.5-5-6.5-8.2-6.5-11a6.5 6.5 0 0 1 13 0c0 2.8-2 6-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.8c0 3.3 1.2 5 3.7 5M17 6h3.2c0 3.3-1.2 5-3.7 5M12 15v3.5M8 20h8"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M9.3 10.5L6 3.5M14.7 10.5L18 3.5M10.5 3.5l1.5 4 1.5-4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z"/><path d="M4 6.5l8 6.5 8-6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.5 2"/></symbol><symbol id="i-yen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M8.5 7.5l3.5 5 3.5-5M12 12.5V17M9 12.8h6M9 15h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-2.8 7.3-7 9-4.2-1.7-7-4.5-7-9V6z"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5v-4l2-5.5h12l2 5.5v4zM4 12.5h16M6 16.5V19M18 16.5V19"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2zM12 6.5v14"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.500 18.500a9 9 0 1 1 15 0"/><path d="M12 13.500l4-5"/><circle cx="12" cy="13.700" r="1.500"/><path d="M12 4.700v1.800M4.800 11.500l1.700.500M19.200 11.500l-1.700.500"/></symbol></defs></svg>
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
 <!-- 写真拡大Lightbox -->
@@ -1455,6 +1472,12 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
   <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openModal('games')">すべての試合結果を見る</button>
 </div>
 
+
+<!-- スピードコンテスト -->
+<div class="sc" id="speedSection">
+  <div class="sl">スピードコンテスト</div>
+  <div id="speedTopBody"></div>
+</div>
 
 <div class="admin-entry" style="display:none;" onclick="openAdminLogin()">🔒 管理者ログイン</div>
 
@@ -1600,6 +1623,15 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
   </div>
   </div><!-- /photoInPeriod -->
 </div><!-- /sc photo -->
+</div>
+</div>
+
+<!-- スピードコンテスト -->
+<div class="page-view" id="page-speed">
+<div class="wrap" style="padding-top:.4rem;">
+  <button type="button" class="ph-back" onclick="switchPageByName('top')">← トップへもどる</button>
+  <header class="ph"><span class="ph-en">SPEED CONTEST</span><h2 class="ph-t">スピードコンテスト</h2><p class="ph-lead">球速とスイング、学年別の順位表</p></header>
+  <div id="speedPageBody" style="margin-top:1.5rem;"></div>
 </div>
 </div>
 
@@ -1905,6 +1937,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div class="admin-tab-group"><span class="admin-tab-group-label">📷 フォトベスト9</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'pendingPhotos')">未承認写真 <span class="pending-count" id="photoCount">0</span></button><button class="admin-tab" onclick="switchAdminTab(this,'approvedPhotos')">承認済写真</button><button class="admin-tab" onclick="switchAdminTab(this,'bestNineAdmin')" style="grid-column:span 2;">🏆 ベスト9選定</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">💬 応援メッセージ</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'pendingCheers')">未承認メッセージ <span class="pending-count" id="cheerCount">0</span></button><button class="admin-tab" onclick="switchAdminTab(this,'approvedCheers')">承認済メッセージ</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚾ 試合管理</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'gameAdmin')">⚾ 試合結果入力</button><button class="admin-tab" onclick="switchAdminTab(this,'tournamentAdmin')">🏆 トーナメント・リーグ戦設定</button></div></div>
+      <div class="admin-tab-group"><span class="admin-tab-group-label">⚡ スピードコンテスト</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'speedAdmin');renderSpeedAdmin();">⚡ 記録の入力・公開</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">👥 選手・大会情報</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'csvAdmin')">👥 選手登録</button><button class="admin-tab" onclick="switchAdminTab(this,'infoAdmin')">⚙️ 大会設定</button><button class="admin-tab" onclick="switchAdminTab(this,'teamLinkAdmin')">🔗 チーム入力リンク</button><button class="admin-tab" onclick="switchAdminTab(this,'rosterPendingAdmin')">📋 名簿承認待ち <span class="pending-count" id="rosterPendingCount">0</span></button></div></div>
       <div class="admin-tab-group" id="donationAdminTabGroup"><span class="admin-tab-group-label">💰 寄付金・協賛</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'donationAdmin')">💰 寄付金管理</button><button class="admin-tab" onclick="switchAdminTab(this,'albumAdmin')">🖼 活動アルバム</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚙️ サイト設定</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'periodAdmin')" style="grid-column:span 2;">⏰ 期間設定</button></div></div>
@@ -2047,6 +2080,34 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     </div>
 
     <!-- 試合結果入力 -->
+    <div class="admin-section" id="speedAdmin">
+      <div class="admin-form-card">
+        <div class="admin-form-title" id="spFormTitle">➕ 記録を入力</div>
+        <div id="spMsg" class="sp-msg" style="display:none;" role="status"></div>
+        <div id="spQueueNote" class="sp-msg ng" style="display:none;"></div>
+        <div class="admin-form-row"><select id="spTeam" onchange="spTeamChange()" aria-label="チーム"><option value="">チームを選ぶ</option></select></div>
+        <div class="admin-form-row"><input type="text" id="spTeamFree" placeholder="チーム名（無ければ空欄）" maxlength="20" style="display:none;"></div>
+        <div class="admin-form-row"><select id="spPlayer" onchange="spPlayerChange()" aria-label="選手" style="display:none;"></select></div>
+        <div class="admin-form-row" id="spFree" style="display:none;"><input type="text" id="spName" placeholder="名前" maxlength="20"></div>
+        <div class="admin-form-row" id="spGradeWrap" style="display:none;"><select id="spGradeIn" aria-label="学年"><option value="">学年を選ぶ</option><option value="6">6年</option><option value="5">5年</option><option value="4">4年</option><option value="3">3年</option><option value="2">2年</option><option value="1">1年</option><option value="0">その他（未就学・中学生以上）</option></select></div>
+        <div id="spBefore" style="font-size:13.5px;color:#1a3260;font-weight:700;margin:0 2px 8px;"></div>
+        <div class="sp-two"><label>球速<input type="text" inputmode="decimal" id="spPitch" maxlength="5" autocomplete="off"><small>km/h</small></label><label>スイング<input type="text" inputmode="decimal" id="spSwing" maxlength="5" autocomplete="off"><small>km/h</small></label></div>
+        <label class="sp-hide"><input type="checkbox" id="spHide"> 名前をサイトに出さない（「匿名」と表示）</label>
+        <button class="ubtn" id="spSave" onclick="saveSpeed()">保存する</button>
+        <button class="btn-reject" id="spCancel" onclick="cancelSpeedEdit(false)" style="display:none;width:100%;margin-top:8px;padding:10px;font-size:14px;">修正をやめる</button>
+      </div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">📣 サイトでの公開</div>
+        <select id="spStatus" onchange="saveSpeedStatus(this.value)" aria-label="公開の状態" style="width:100%;font-size:16px;padding:10px;border:1px solid #c3cbe0;border-radius:9px;background:#fff;"><option value="before">準備中（公開しない）</option><option value="live">速報中（記録をすぐ公開）</option><option value="final">最終結果（確定）</option></select>
+        <p id="spStatusNote" style="font-size:13.5px;line-height:1.7;margin:.6rem 0 0;"></p>
+      </div>
+      <div class="admin-form-card">
+        <div class="admin-form-title" id="spListCount">記録</div>
+        <input type="search" id="spListFind" placeholder="名前・チームで探す" oninput="renderSpeedAdmin()" style="width:100%;font-size:16px;padding:9px 11px;border:1px solid #d0d6e4;border-radius:9px;margin-bottom:9px;">
+        <div id="spList"></div>
+        <button class="ubtn" style="background:#2d6a4f;margin-top:.6rem;" onclick="downloadSpeedExcel()">⬇️ 順位と全記録をExcelで保存</button>
+      </div>
+    </div>
     <div class="admin-section" id="gameAdmin">
 
       <!-- 試合追加フォーム -->
@@ -5736,7 +5797,8 @@ async function submitCheer(){
 // 一般の人には見せない情報（入力リンクの鍵・寄付金額・名簿の提出分）を、ログイン状態に合わせて読み直す
 async function reloadPrivateData(){
   try{
-    await Promise.all([loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadDonorsFromSupabase()]);
+    await Promise.all([loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadDonorsFromSupabase(), loadSpeedFromSupabase()]);
+    flushSpeedQueue(false);
     renderAllTeamViews(); renderDonationAdmin(); rebuildDonorRows(); rebuildSponsorRow(); animateMeter(); updateDashboard();
   }catch(e){ console.error('管理データの読み直しエラー:',e); }
 }
@@ -6843,7 +6905,9 @@ function renderAlbumAdmin(){
     loadPhotosFromSupabase(),
     loadAlbumFromSupabase(),
     loadAwardsFromSupabase(),
+    loadSpeedFromSupabase(),
   ]);
+  renderSpeedAll(); // 公開状態（settings）と記録の両方がそろってから描く
   mergeApproved();
   rp(ct);
   rebuildCheerRows();
@@ -6924,6 +6988,7 @@ function renderAlbumAdmin(){
     await loadBlocksFromSupabase();
   });
   // 表彰（awards）：他端末でのMVP・敢闘賞等の追加・編集・選出を反映
+  const _scheduleSpeedSync=_makeBurstSync(async()=>{ await loadSpeedFromSupabase(); });
   const _scheduleAwardsSync=_makeBurstSync(async()=>{
     await loadAwardsFromSupabase();
   });
@@ -6940,6 +7005,7 @@ function renderAlbumAdmin(){
   const _scheduleSettingsSync=_makeBurstSync(async()=>{
     await loadSettingsFromSupabase();
     _safeRender('期間判定', ()=>checkPeriods());
+    _safeRender('スピードコンテスト', ()=>renderSpeedAll());
     _safeRender('大会要綱', ()=>renderTournamentInfo(getDisplayTournamentInfo()));
     _safeRender('参考画像', ()=>renderInfoImages());
     _safeRender('期間設定管理', ()=>{
@@ -7004,6 +7070,7 @@ function renderAlbumAdmin(){
       .on('postgres_changes',{event:'*',schema:'public',table:'games'}, _scheduleGamesSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'tournament_blocks'}, _scheduleBlocksSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'awards'}, _scheduleAwardsSync)
+      .on('postgres_changes',{event:'*',schema:'public',table:'speed_records'}, _scheduleSpeedSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'teams'}, _scheduleTeamsSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'roster_submissions'}, payload=>{
         _scheduleRosterSubmissionsSync();
@@ -7025,7 +7092,7 @@ function renderAlbumAdmin(){
   // フォールバック：Realtimeが繋がっていない場合は10秒ポーリング
   setInterval(async()=>{
     if(_realtimeOk) return;
-    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase()]);
+    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
     checkPeriods();
     _refreshPublic(); _refreshAdmin();
     renderAllTeamViews();
@@ -7051,7 +7118,7 @@ function renderAlbumAdmin(){
   // その場で最新データを取り直す。管理画面を開いている場合は管理側の表示も更新する。
   async function forceRefreshAll(reason){
     try{
-      await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase()]);
+      await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
       checkPeriods();
       _refreshPublic();
       renderAllTeamViews();
@@ -7323,6 +7390,7 @@ async function loadSettingsFromSupabase(){
     if(row.key==='cheer_end')   PERIODS.cheer.end  =row.value||'';
     if(row.key==='photo_start') PERIODS.photo.start=row.value||'';
     if(row.key==='photo_end')   PERIODS.photo.end  =row.value||'';
+    if(row.key==='speed_status'){ SPEED_STATUS=['before','live','final'].includes(row.value)?row.value:'before'; }
     if(row.key==='best_shots'){
       try{ bestShots=JSON.parse(row.value)||{}; }catch(e){ bestShots={}; }
     }
@@ -9554,6 +9622,190 @@ function renderGameAdmin(){
   document.addEventListener('visibilitychange',wake); wake();
   window.__heroFx=()=>({raf:!!raf,clock,shot});
 })();
+
+/* ==================== スピードコンテスト（球速・スイング速度） ====================
+   ・1行＝1回の測定（球速とスイングを一緒に記録）。同じ人が何度挑戦しても、種目ごとに一番良い記録で順位を付ける
+   ・同じ速さは同じ順位
+   ・公開状態（settings の speed_status）：before=準備中／live=速報中／final=最終結果 */
+let SPEED=[], SPEED_STATUS='before', _spKind='pitch', _spGrade='all', _spFind='';
+const SP_KIND={pitch:'球速',swing:'スイング'};
+const spGradeLabel=g=>Number(g)===0?'その他':g+'年';
+const spNum=v=>{ const n=Number(v); return Number.isInteger(n)?String(n):n.toFixed(1); };
+function spGradeOf(s){ const m=String(s||'').normalize('NFKC').match(/[1-6]/); return m?Number(m[0]):0; }
+const spQueueKey=()=>'hk_speedQueue_'+siteKey();
+function spQueue(){ return loadLS(spQueueKey(),[])||[]; }
+async function loadSpeedFromSupabase(){
+  try{
+    const {data,error}=await sb.from('speed_records').select(await isLoggedIn()?'*':'id,person_key,name,team,grade,pitch,swing,created_at').order('created_at',{ascending:true});
+    if(error){ console.error('speed_records読み込みエラー:',error.message||error); return; }
+    const ids=new Set((data||[]).map(r=>r.id));
+    SPEED=(data||[]).concat(spQueue().filter(r=>!ids.has(r.id)));
+    renderSpeedAll();
+  }catch(e){ console.error('loadSpeed例外:',e); }
+}
+// 種目・学年ごとの順位表（grade を省くと全員）
+function speedRank(kind,grade){
+  const best=new Map();
+  SPEED.forEach(r=>{
+    const v=r[kind]==null?null:Number(r[kind]); if(v===null||(grade!==undefined&&Number(r.grade)!==Number(grade))) return;
+    const k=r.person_key+'|'+r.grade, b=best.get(k); if(!b||v>b.v) best.set(k,{v,r,k});
+  });
+  const list=[...best.values()].sort((a,b)=>b.v-a.v||new Date(a.r.created_at)-new Date(b.r.created_at));
+  let rank=0; list.forEach((x,i)=>{ if(i===0||x.v!==list[i-1].v) rank=i+1; x.rank=rank; });
+  return list;
+}
+const spOpen=()=>SPEED_STATUS!=='before'&&SPEED.length>0;
+function spRow(x,max){
+  const fresh=SPEED_STATUS==='live'&&Date.now()-new Date(x.r.created_at)<180000;
+  return `<li class="sr${x.rank<=3?' r'+x.rank:''}"><span class="sr-rank">${x.rank}</span><span class="sr-who"><b>${esc(x.r.name)}${fresh?'<em>NEW</em>':''}</b><small>${esc(x.r.team||'')}</small><i style="width:${Math.max(6,Math.round(x.v/max*100))}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`;
+}
+function spTabs(){ return `<div class="sr-kind" role="group" aria-label="種目">${Object.entries(SP_KIND).map(([k,l])=>`<button type="button" class="${k===_spKind?'on':''}" aria-pressed="${k===_spKind}" onclick="setSpeedKind('${k}')">${l}</button>`).join('')}</div>`; }
+function setSpeedKind(k){ _spKind=k; renderSpeedAll(); }
+function setSpeedGrade(g){ _spGrade=g; _spFind=''; renderSpeedAll(); }
+function spLatestHtml(){
+  if(SPEED_STATUS!=='live'||!SPEED.length) return '';
+  const r=SPEED.reduce((a,b)=>new Date(b.created_at)>=new Date(a.created_at)?b:a);
+  return `<div class="sr-now"><span class="sr-live">速報</span><span class="sr-now-who"><b>${esc(r.name)}</b><small>${spGradeLabel(r.grade)}・${esc(r.team||'')}</small></span>${['pitch','swing'].filter(k=>r[k]!=null).map(k=>`<span class="sr-now-v"><small>${SP_KIND[k]}</small>${spNum(r[k])}</span>`).join('')}</div>`;
+}
+const spGrades=()=>[6,5,4,3,2,1,0].filter(g=>g>0||SPEED.some(r=>Number(r.grade)===0));
+// トップページ：最新の記録と、学年ごとの1位
+function renderSpeedTop(){
+  const el=document.getElementById('speedTopBody'), top=document.getElementById('page-top'); if(!el) return;
+  top.classList.toggle('has-speed',spOpen()&&SPEED_STATUS==='live');
+  if(!spOpen()){ el.innerHTML='<p class="sr-lead">球速とスイング速度を測って、学年ごとに表彰します。大会当日、ここで速報と順位をお届けします。</p>'; return; }
+  const max=Math.max(1,...speedRank(_spKind).map(x=>x.v));
+  el.innerHTML=spLatestHtml()+spTabs()+`<div class="sr-h">学年ごとの1位${SPEED_STATUS==='final'?'（最終結果）':''}</div><ul class="sr-list first">`+spGrades().map(g=>{
+    const l=speedRank(_spKind,g).filter(x=>x.rank===1); if(!l.length) return `<li class="sr none"><span class="sr-g">${spGradeLabel(g)}</span><span class="sr-who"><small>まだ記録がありません</small></span></li>`;
+    return l.map(x=>`<li class="sr"><span class="sr-g">${spGradeLabel(g)}</span><span class="sr-who"><b>${esc(x.r.name)}</b><small>${esc(x.r.team||'')}</small><i style="width:${Math.round(x.v/max*100)}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`).join('');
+  }).join('')+'</ul><button type="button" class="more-btn" onclick="switchPageByName(\'speed\')">学年別の順位表を見る</button>';
+}
+// 順位表のページ
+function renderSpeedPage(){
+  const el=document.getElementById('speedPageBody'); if(!el) return;
+  if(!spOpen()){ el.innerHTML='<div class="sw"><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-msg" role="status"><b>準備中</b><span>大会当日、測ったその場で<br>速報と順位をお届けします</span></div></div><p class="sr-lead" style="margin-top:16px;">球速とスイング速度を測り、学年ごとに順位を付けます。何度か挑戦した人は、一番良い記録が残ります。</p>'; return; }
+  const grades=spGrades();
+  let body='';
+  if(_spFind){
+    const q=_spFind.normalize('NFKC').replace(/\s/g,''), hit=grades.flatMap(g=>{ const l=speedRank(_spKind,g); return l.filter(x=>(x.r.name+x.r.team).normalize('NFKC').replace(/\s/g,'').includes(q)).map(x=>({x,g,n:l.length})); });
+    body=hit.length?`<ul class="sr-list">${hit.map(h=>`<li class="sr-find">${spGradeLabel(h.g)}・${h.n}人中</li>`+spRow(h.x,Math.max(...speedRank(_spKind,h.g).map(y=>y.v)))).join('')}</ul>`:'<p class="sr-lead">見つかりませんでした。名前の一部だけでも探せます。</p>';
+  }else if(_spGrade==='all'){
+    body=grades.map(g=>{ const l=speedRank(_spKind,g); return `<div class="sr-gh"><h3>${spGradeLabel(g)}</h3>${l.length>3?`<button type="button" onclick="setSpeedGrade(${g})">全${l.length}人を見る</button>`:`<small>${l.length}人</small>`}</div>`+(l.length?`<ol class="sr-list">${l.filter(x=>x.rank<=3).map(x=>spRow(x,l[0].v)).join('')}</ol>`:'<p class="sr-lead">まだ記録がありません</p>'); }).join('');
+  }else{
+    const l=speedRank(_spKind,_spGrade); body=`<div class="sr-gh"><h3>${spGradeLabel(_spGrade)}の${SP_KIND[_spKind]}</h3><small>${l.length}人</small></div>`+(l.length?`<ol class="sr-list">${l.map(x=>spRow(x,l[0].v)).join('')}</ol>`:'<p class="sr-lead">まだ記録がありません</p>');
+  }
+  const f=document.activeElement&&document.activeElement.id==='spFindInput', pos=f?document.activeElement.selectionStart:0;
+  el.innerHTML=`<div class="sr-state ${SPEED_STATUS}">${SPEED_STATUS==='final'?'最終結果':'速報中　記録が出るたびに自動で変わります'}</div>${spLatestHtml()}${spTabs()}
+    <div class="sr-grades" role="group" aria-label="学年"><button type="button" class="${_spGrade==='all'?'on':''}" onclick="setSpeedGrade('all')">全学年</button>${grades.map(g=>`<button type="button" class="${_spGrade===g?'on':''}" onclick="setSpeedGrade(${g})">${spGradeLabel(g)}</button>`).join('')}</div>
+    <input type="search" id="spFindInput" class="sr-search" placeholder="名前で探す" aria-label="名前で探す" value="${esc(_spFind)}" oninput="if(!event.isComposing){_spFind=this.value.trim();renderSpeedPage();}" oncompositionend="_spFind=this.value.trim();renderSpeedPage();">
+    ${body}<p class="sr-note">何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さは同じ順位です。</p>`;
+  if(f){ const i=document.getElementById('spFindInput'); i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} }
+}
+function renderSpeedAll(){ renderSpeedTop(); renderSpeedPage(); renderSpeedAdmin(); }
+
+/* ---- 記録の入力（運営者） ---- */
+let _spEdit=null;
+function spAdminOpen(){ const m=document.getElementById('adminMainView'); return m&&m.style.display!=='none'; }
+function renderSpeedAdmin(){
+  if(!spAdminOpen()) return;
+  const st=document.getElementById('spStatus'); if(!st) return; st.value=SPEED_STATUS;
+  document.getElementById('spStatusNote').innerHTML=SPEED_STATUS==='before'?'⚠️ 今は公開していません。記録を入れても、一般の人には「準備中」と出ます。':SPEED_STATUS==='live'?'🔴 速報中です。入れた記録がすぐサイトに出ます。':'✅ 最終結果として公開中です。';
+  const team=document.getElementById('spTeam'), cur=team.value, names=getDisplayTeams().map(t=>t.name);
+  if(team.dataset.sig!==names.join('|')){ team.dataset.sig=names.join('|'); team.innerHTML='<option value="">チームを選ぶ</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__other">その他（チームが無い・一覧に無い）</option>'; team.value=cur; if(!_spEdit) spTeamChange(); }
+  const q=spQueue(), qe=document.getElementById('spQueueNote'); qe.style.display=q.length?'':'none'; qe.innerHTML=q.length?`📶 まだ送れていない記録が${q.length}件あります。この端末に保存してあり、電波が戻ると自動で送ります。 <button type="button" class="btn-approve" onclick="flushSpeedQueue(true)">今すぐ送る</button>`:'';
+  const f=document.getElementById('spListFind').value.trim().normalize('NFKC'), qs=new Set(q.map(r=>r.id));
+  const l=SPEED.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).filter(r=>!f||[r.name,r.real_name,r.team].join(' ').normalize('NFKC').includes(f));
+  document.getElementById('spListCount').textContent=`記録 ${SPEED.length}件・${new Set(SPEED.map(r=>r.person_key)).size}人`;
+  document.getElementById('spList').innerHTML=l.slice(0,60).map(r=>`<div class="donor-table-row"><div class="dr-main"><div class="dr-name">${esc(r.real_name||r.name)}${r.real_name?'（匿名）':''}${qs.has(r.id)?' <span class="dr-tier">未送信</span>':''}</div><div class="dr-meta">${spGradeLabel(r.grade)}・${esc(r.team||'')}　${new Date(r.created_at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}</div></div><div class="dr-amt">球 ${r.pitch==null?'－':spNum(r.pitch)}<br>振 ${r.swing==null?'－':spNum(r.swing)}</div><button class="dr-del" data-id="${esc(r.id)}" onclick="editSpeed(this.dataset.id)" aria-label="修正">✏️</button><button class="dr-del" data-id="${esc(r.id)}" onclick="deleteSpeed(this.dataset.id)" aria-label="削除">✕</button></div>`).join('')||'<div class="admin-empty">記録はまだありません</div>';
+}
+function spTeamChange(){
+  const t=document.getElementById('spTeam').value, pl=document.getElementById('spPlayer'), team=getDisplayTeams().find(x=>x.name===t), ros=(team&&team.roster)||[];
+  pl.innerHTML='<option value="">選手を選ぶ</option>'+ros.map((p,i)=>`<option value="${i}">${esc([p.num,p.name].filter(Boolean).join('　'))}${p.grade?'（'+esc(p.grade)+'）':''}</option>`).join('')+'<option value="__free">名簿に無い人（名前を入力）</option>';
+  if(t&&!ros.length) pl.value='__free';
+  pl.style.display=t&&t!=='__other'?'':'none'; if(t==='__other') pl.value='__free';
+  document.getElementById('spTeamFree').style.display=t==='__other'?'':'none'; spPlayerChange();
+}
+function spPlayerChange(){
+  const v=document.getElementById('spPlayer').value, free=v==='__free', p=spPicked();
+  document.getElementById('spFree').style.display=free?'':'none';
+  if(p) document.getElementById('spGradeIn').value=p.grade?String(spGradeOf(p.grade)):'';
+  document.getElementById('spGradeWrap').style.display=v?'':'none';
+  const b=document.getElementById('spBefore'); b.textContent='';
+  if(p){ const mine=SPEED.filter(r=>r.person_key==='p:'+p.id); if(mine.length) b.textContent='これまでの最高　'+['pitch','swing'].map(k=>{ const m=mine.filter(r=>r[k]!=null).map(r=>Number(r[k])); return SP_KIND[k]+' '+(m.length?spNum(Math.max(...m)):'－'); }).join('　'); }
+}
+function spPicked(){ const v=document.getElementById('spPlayer').value, team=getDisplayTeams().find(x=>x.name===document.getElementById('spTeam').value); return v!==''&&v!=='__free'&&team?(team.roster||[])[Number(v)]:null; }
+function spMsg(t,ng){ const e=document.getElementById('spMsg'); e.className='sp-msg'+(ng?' ng':''); e.innerHTML=t; e.style.display=t?'':'none'; }
+const spNorm=s=>String(s||'').normalize('NFKC').replace(/\s/g,'');
+async function saveSpeed(){
+  const g=id=>document.getElementById(id), p=spPicked(), other=g('spTeam').value==='__other', team=other?g('spTeamFree').value.trim():g('spTeam').value;
+  const real=(p?p.name:g('spName').value).trim(), gr=g('spGradeIn').value, hide=g('spHide').checked;
+  const val=id=>{ const t=g(id).value.normalize('NFKC').trim(); return t===''?null:Number(t); }, pitch=val('spPitch'), swing=val('spSwing');
+  if(!_spEdit&&!g('spTeam').value) return spMsg('チームを選んでください',1);
+  if(!real) return spMsg('選手を選ぶか、名前を入力してください',1);
+  if(gr==='') return spMsg('学年を選んでください',1);
+  if(pitch===null&&swing===null) return spMsg('球速かスイングの、どちらかを入力してください',1);
+  for(const [v,l] of [[pitch,'球速'],[swing,'スイング']]) if(v!==null&&!(v>=10&&v<=200)) return spMsg(l+'は10〜200の数字で入力してください',1);
+  const odd=[pitch>120?'球速 '+pitch:'',swing>140?'スイング '+swing:''].filter(Boolean);
+  if(odd.length&&!confirm(odd.join('・')+' km/h で合っていますか？')) return;
+  const old=_spEdit?SPEED.find(r=>r.id===_spEdit):null, grade=Number(gr), id=old?old.id:'sp_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+  // 同じ人かどうかの目印。名簿の選手はID、それ以外はチーム・学年・名前。匿名の人は、名前が推測できない目印にする
+  let key=p&&p.id?'p:'+p.id:'n:'+grade+':'+spNorm(team)+':'+spNorm(real);
+  if(hide){ const same=SPEED.find(r=>r.real_name&&spNorm(r.real_name)===spNorm(real)&&Number(r.grade)===grade&&spNorm(r.team)===spNorm(team)); key=same?same.person_key:(old&&old.real_name?old.person_key:'x:'+Math.random().toString(36).slice(2,12)); }
+  else if(old&&!old.real_name&&spNorm(old.name)===spNorm(real)&&Number(old.grade)===grade&&old.team===team) key=old.person_key;
+  const rec={id,person_key:key,name:hide?'匿名':real,real_name:hide?real:null,team,grade,pitch,swing,created_at:old?old.created_at:new Date().toISOString()};
+  const q=spQueue().filter(r=>r.id!==id); q.push(rec); saveLS(spQueueKey(),q);
+  if(!spQueue().some(r=>r.id===id)) return spMsg('この端末に保存できませんでした。記録を紙に控えて、ページを読み込み直してください',1);
+  SPEED=SPEED.filter(r=>r.id!==id).concat(rec);
+  const pos=['pitch','swing'].filter(k=>rec[k]!=null).map(k=>{ const x=speedRank(k,grade).find(y=>y.k===key+'|'+grade); return x?`${SP_KIND[k]} <b>${x.rank}位</b>（最高 ${spNum(x.v)}）`:''; }).join('　');
+  const keep=!old; cancelSpeedEdit(keep);
+  spMsg(`✅ ${esc(real)} さん（${spGradeLabel(grade)}）　${pos}`); renderSpeedAll(); flushSpeedQueue(false);
+}
+let _spFlushing=false;
+async function flushSpeedQueue(manual){
+  if(_spFlushing||DEMO) return; const q=spQueue(); if(!q.length) return; _spFlushing=true; let err='';
+  try{
+    if(!(await isLoggedIn())) err='ログインが切れています。ログインし直すと送れます（記録はこの端末に残っています）。';
+    else for(const r of q){
+      let e; try{ ({error:e}=await withTimeout(sb.from('speed_records').upsert(r,{onConflict:'id'}),8000)); }catch(x){ e=x; }
+      if(e){ err='電波が弱いようです。記録はこの端末に残っていて、自動で送り直します。'; console.warn('スピード記録の送信エラー:',e.message||e); break; }
+      // 送っている間に同じ記録が修正されていたら、新しい方は残しておく
+      saveLS(spQueueKey(),spQueue().filter(x=>x.id!==r.id||JSON.stringify(x)!==JSON.stringify(r)));
+    }
+  }finally{ _spFlushing=false; }
+  if(err&&manual) spMsg(err,1);
+  renderSpeedAdmin();
+}
+setInterval(()=>{ if(spQueue().length) flushSpeedQueue(false); },15000); window.addEventListener('online',()=>flushSpeedQueue(false));
+function cancelSpeedEdit(keepTeam){
+  _spEdit=null; const g=id=>document.getElementById(id); ['spPitch','spSwing','spName'].forEach(i=>g(i).value=''); g('spHide').checked=false; g('spGradeIn').value='';
+  g('spFormTitle').textContent='➕ 記録を入力'; g('spSave').textContent='保存する'; g('spCancel').style.display='none'; g('spTeam').disabled=false;
+  if(!keepTeam){ g('spTeam').value=''; g('spTeamFree').value=''; } spTeamChange(); spMsg('');
+}
+function editSpeed(id){
+  const r=SPEED.find(x=>x.id===id); if(!r) return; cancelSpeedEdit(false); _spEdit=id; const g=i=>document.getElementById(i), t=getDisplayTeams().find(x=>x.name===r.team);
+  g('spTeam').value=t?r.team:'__other'; g('spTeamFree').value=t?'':r.team; spTeamChange();
+  const i=t?(t.roster||[]).findIndex(p=>'p:'+p.id===r.person_key):-1; g('spPlayer').value=i>=0?String(i):'__free'; g('spName').value=r.real_name||r.name; spPlayerChange();
+  g('spGradeIn').value=String(r.grade); g('spHide').checked=!!r.real_name; g('spPitch').value=r.pitch==null?'':spNum(r.pitch); g('spSwing').value=r.swing==null?'':spNum(r.swing);
+  g('spFormTitle').textContent='✏️ '+(r.real_name||r.name)+' さんの記録を修正'; g('spSave').textContent='修正を保存する'; g('spCancel').style.display='block'; g('spFormTitle').scrollIntoView({block:'center'});
+}
+async function deleteSpeed(id){
+  const r=SPEED.find(x=>x.id===id); if(!r||!confirm(`${r.real_name||r.name} さんの記録（球速 ${r.pitch??'－'}・スイング ${r.swing??'－'}）を削除します。元に戻せません。よろしいですか？`)) return;
+  const {data,error}=await sb.from('speed_records').delete().eq('id',id).select('id'), queued=spQueue().some(x=>x.id===id);
+  if(error||((!data||!data.length)&&!queued)){ alert('削除できませんでした。電波とログインを確認して、もう一度お試しください。'); return; }
+  saveLS(spQueueKey(),spQueue().filter(x=>x.id!==id)); SPEED=SPEED.filter(x=>x.id!==id); if(_spEdit===id) cancelSpeedEdit(true); renderSpeedAll();
+}
+async function saveSpeedStatus(v){
+  if(v==='final'&&spQueue().length&&!confirm('まだ送れていない記録があります。このまま最終結果にしますか？')){ renderSpeedAdmin(); return; }
+  const {error}=await sb.from('settings').upsert({key:'speed_status',value:v},{onConflict:'key'});
+  if(error){ alert('変更できませんでした。電波とログインを確認して、もう一度お試しください。'); renderSpeedAdmin(); return; }
+  SPEED_STATUS=v; renderSpeedAll();
+}
+function downloadSpeedExcel(){
+  if(!SPEED.length){ alert('記録はまだありません'); return; }
+  const nm=r=>r.real_name?r.real_name+'（サイトでは匿名）':r.name, wb=XLSX.utils.book_new(), add=(a,n,w)=>{ const s=XLSX.utils.aoa_to_sheet(a); s['!cols']=w.map(x=>({wch:x})); XLSX.utils.book_append_sheet(wb,s,n); };
+  ['pitch','swing'].forEach(k=>add([['学年','順位','名前','チーム',SP_KIND[k]+'（km/h）'],...spGrades().flatMap(g=>speedRank(k,g).map(x=>[spGradeLabel(g),x.rank,nm(x.r),x.r.team||'',x.v]))],SP_KIND[k]+'の順位',[8,6,24,22,14]));
+  add([['時刻','学年','名前','チーム','球速（km/h）','スイング（km/h）'],...SPEED.map(r=>[new Date(r.created_at).toLocaleString('ja-JP'),spGradeLabel(r.grade),nm(r),r.team||'',r.pitch==null?'':Number(r.pitch),r.swing==null?'':Number(r.swing)])],'全記録',[20,8,24,22,12,14]);
+  XLSX.writeFile(wb,'スピードコンテスト結果.xlsx');
+}
 
 function applyFeatureFlags(){
   if(!FEATURES.donation){

@@ -26,7 +26,12 @@
   const best={}; photos.slice(0,6).forEach(p=>{best[p.cat]=p.id;});
   const messages=[[T,ALL,'最後まであきらめない姿に、いつも元気をもらっています！','C級の保護者'],[A,ALL,'6年間の集大成。思いきり楽しんで！','A級の保護者'],[T,ALL,'大きな声、全力疾走。それだけで100点満点！','コーチ'],[A,ALL,'かっこいい先輩たちみたいになりたいです','2年生'],[T,ALL,'50周年おめでとう！グラウンドに会いに行くよ','OBより'],[A,ALL,'エラーしても下を向くな。次の一球！','OB一同'],[T,ALL,'毎週の早起き、がんばったね。見ているよ','おばあちゃん'],[A,ALL,'仲間を信じて、フルスイング！','応援団'],[T,ALL,'朝ごはんたくさん食べて、いってらっしゃい！','お母さん'],[A,ALL,'声を出したチームが勝つ！','お父さん']]
     .map((m,i)=>({id:'demo_m'+i,seq_no:i+1,team:m[0],name:m[1],msg:m[2],from_label:m[3],status:'approved',player_id:null,created_at:day(i)}));
-  const FAKE={donors,photos,messages}, NO={message:'見本の画面なので保存されません'};
+  // スピードコンテスト：学年が上がるほど速くなる架空の記録
+  const G='あおい はると さくら ゆうと りお そうた ひなた れん めい かいと つむぎ いつき ゆい あさひ こはる みなと ほのか だいち すず けんと'.split(' ');
+  let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647, tm=[T,A,'みほんスターズ','みほんファイターズ','みほんイーグルス'];
+  const mkSpeed=(i,t)=>{ const g=1+Math.floor(rnd()*6); return {id:'demo_v'+i,person_key:'demo'+i,name:'見本 '+G[i%G.length]+(i>=G.length?' '+'ABCDEF'[Math.floor(i/G.length)-1]:''),team:tm[Math.floor(rnd()*tm.length)],grade:g,pitch:Math.round(38+g*8.5+rnd()*20),swing:Math.round(44+g*9+rnd()*22),created_at:new Date(t).toISOString()}; };
+  const speed=Array.from({length:64},(_,i)=>mkSpeed(i,Date.now()-(70-i)*60000));
+  const FAKE={donors,photos,messages,speed_records:speed}, NO={message:'見本の画面なので保存されません'};
   // どの順でつないでも最後に結果を返すだけの、読み取り専用の代用品
   function q(result){ const o=new Proxy({},{get(_,k){ if(k==='then') return (a,b)=>Promise.resolve(result).then(a,b); if(k==='catch'||k==='finally') return f=>Promise.resolve(result)[k](f); return ()=>o; }}); return o; }
   window.makeDemoClient=function(real){
@@ -38,7 +43,7 @@
           if(FAKE[t]) return q({data:FAKE[t],error:null,count:FAKE[t].length});
           if(t==='settings'&&(!a[0]||a[0]==='*'||/value/.test(a[0]))){
             const r=real.from(t).select(...a);
-            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>v.key!=='best_shots').concat([{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
+            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>!['best_shots','speed_status'].includes(v.key)).concat([{key:'speed_status',value:'live'},{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
             return new Proxy(r,{get(o,k){ if(k==='then') return p.then.bind(p); const v=o[k]; return typeof v==='function'?v.bind(o):v; }});
           }
           return real.from(t).select(...a);
@@ -54,8 +59,9 @@
   document.addEventListener('DOMContentLoaded',()=>{
     const b=document.createElement('div'); b.className='demo-bar';
     const sel=(k,l,o,v)=>'<label>'+l+'<select data-k="'+k+'">'+o.map(n=>'<option value="'+n+'"'+(n===v?' selected':'')+'>'+n+'社</option>').join('')+'</select></label>';
-    b.innerHTML='<b>見本</b><span>架空の企業です</span>'+sel('n','特別',[1,2,3,4,5,6,8],N)+sel('c','協賛',[0,4,8,16,30],M);
+    b.innerHTML='<b>見本</b><span>架空の内容です</span>'+sel('n','特別',[1,2,3,4,5,6,8],N)+sel('c','協賛',[0,4,8,16,30],M);
     b.querySelectorAll('select').forEach(x=>x.onchange=()=>{ P.set(x.dataset.k,x.value); location.search=P.toString(); });
+    let k=64; setInterval(()=>{ if(document.hidden||k>=110) return; speed.push(mkSpeed(k++,Date.now())); if(typeof loadSpeedFromSupabase==='function') loadSpeedFromSupabase(); },8000); // 速報が増えていく様子
     document.body.appendChild(b); document.documentElement.classList.add('is-demo');
   });
 })();
