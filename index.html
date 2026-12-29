@@ -1296,6 +1296,8 @@ html:not([data-theme="minecraft"]) .if-tile.wide .if-k{color:#6a7287;} html:not(
 .pl-player-card,.pl-player-card.accent-red{box-shadow:0 1px 5px rgba(16,27,48,.13);}
 .ph .ph-lead{max-width:none;padding-right:74px;} .post-acc>summary .ic{margin-right:.35em;color:#d61f77;} .post-acc>summary>span{white-space:nowrap;}
 .if-big i{color:#fff;} html:not([data-theme="minecraft"]) .ph+.sc,html:not([data-theme="minecraft"]) .dn-panel+.sc{margin-top:1.9rem;} #spStage{margin-top:.5rem;}
+.tm-select{position:relative;display:block;width:100%;} .tm-select-k{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 6px;font-size:15px;font-weight:700;color:var(--theme-sl-color);} .tm-select-k small{font-size:13px;font-weight:500;color:#58637c;}
+.tm-select select{width:100%;min-height:54px;padding:10px 46px 10px 16px;border:2px solid #1a3260;border-radius:12px;background:#fff;color:#16264a;font-size:17px;font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;} .tm-select::after{content:'';position:absolute;right:20px;bottom:23px;width:10px;height:10px;border:solid #d61f77;border-width:0 3px 3px 0;transform:rotate(45deg);pointer-events:none;}
 </style>
 </head>
 <body>
@@ -8226,16 +8228,13 @@ function initPlTeamTabs(){
   if((!_plCurrentTeam || !teams.find(t=>t.name===_plCurrentTeam)) && teams.length>0){
     _plCurrentTeam=(teams.find(t=>(t.roster||[]).length>0)||teams[0]).name;
   }
-  if(teams.length<=3){ // 3チームまではボタン、それより多ければ選択欄
-    const box=document.createElement('div'); box.className='tm-tabs';
-    if(teams.length>1) teams.forEach(t=>{ const b=document.createElement('button'); b.type='button'; b.className='tm-tab'+(t.name===_plCurrentTeam?' on':''); b.dataset.team=t.name; b.textContent=t.name; b.onclick=()=>switchPlTeam(t.name); box.appendChild(b); });
-    tabsEl.appendChild(box);
-  }else{
-    const sel=document.createElement('select');
-    sel.style.cssText='width:100%;font-size:16px;padding:12px 14px;border:2px solid #e0247f;border-radius:12px;font-weight:800;color:#1b2a4a;background:#fff;cursor:pointer;';
-    teams.forEach(t=>{ const opt=document.createElement('option'); opt.value=t.name; opt.textContent=t.name+(t.isHost?'（主催チーム）':''); sel.appendChild(opt); });
-    sel.value=_plCurrentTeam; sel.onchange=()=>switchPlTeam(sel.value); tabsEl.appendChild(sel);
-  }
+  // チームはドロップリストで選ぶ（参加チームが増えてもそのまま使える）
+  const box=document.createElement('label'); box.className='tm-select';
+  box.innerHTML=`<span class="tm-select-k">チームを選ぶ<small>全${teams.length}チーム</small></span>`;
+  const sel=document.createElement('select');
+  teams.forEach(t=>{ const opt=document.createElement('option'); opt.value=t.name; opt.textContent=t.name+(t.isHost?'（主催チーム）':''); sel.appendChild(opt); });
+  sel.value=_plCurrentTeam; sel.onchange=()=>switchPlTeam(sel.value);
+  box.appendChild(sel); tabsEl.appendChild(box);
   document.getElementById('plViewMain').style.display='none';
   document.getElementById('plViewOpp').style.display='';
   if(_plCurrentTeam) renderTeamPlayerCards(_plCurrentTeam);
@@ -8245,7 +8244,6 @@ function switchPlTeam(teamName){
   _plCurrentTeam=teamName;
   const sel=document.querySelector('#plTeamTabs select');
   if(sel) sel.value=teamName;
-  document.querySelectorAll('.tm-tab').forEach(b=>b.classList.toggle('on',b.dataset.team===teamName));
   renderTeamPlayerCards(teamName);
 }
 
