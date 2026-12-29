@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex"><title>確認</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2"></script><pre id="o">確認中</pre><script>
-const W='https://higashikiwa-storage.star24kino66.workers.dev/',R='https://pub-17f3a29307714893bbca16a3d26a1d6f.r2.dev/',o=document.getElementById('o');let t='';const ok=(n,c,x)=>{t+=(c?'OK ':'NG ')+n+' '+(x||'')+'\n';o.textContent=t;};
-(async()=>{const sb=supabase.createClient('https://imaaemmldqqjiealaqxc.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltYWFlbW1sZHFxamllYWxhcXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDQxOTcsImV4cCI6MjA5NzgyMDE5N30.x0nk9yN-SG-eVDg8qbIl4yAvw2x0YMOpZ6J7B4zXJ08');
-const c=document.createElement('canvas');c.width=c.height=8;const b=await new Promise(r=>c.toBlob(r,'image/jpeg'));const q=async(m,p,h,body)=>{try{return (await fetch(W+p,{method:m,headers:h||{},body:m==='PUT'?(body||b):undefined})).status}catch(e){return String(e)}};
-const n=Date.now(),p='p_'+n+'_chk01.jpg',l='logo/chk_'+n+'.jpg';let s;
-const id='p_'+n+'_chk03',tk='chk-'+crypto.randomUUID();s=await q('PUT',id+'.jpg');ok('投稿',s===200,s);const e=await sb.from('photos').insert({id,title:'確認用',author:'確認',cat:'cute',team:'確認',player:'確認',status:'pending',image_url:id+'.jpg',delete_token:tk});ok('記録',!e.error,e.error&&e.error.message);
-s=await q('DELETE',id+'.jpg',{'X-Storage-Token':'chigau-kagi-12345'});ok('違う鍵では消せない',s===403,s);s=await q('DELETE',id+'.jpg',{'X-Storage-Token':tk});ok('本人は消せる',s===200,s);const d=await sb.rpc('delete_own_photo',{target_id:id,token:tk});ok('記録も消す',!d.error);
-t+='おわり';o.textContent=t;})();
-</script></html>
