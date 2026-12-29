@@ -43,7 +43,7 @@
           if(FAKE[t]) return q({data:FAKE[t],error:null,count:FAKE[t].length});
           if(t==='settings'&&(!a[0]||a[0]==='*'||/value/.test(a[0]))){
             const r=real.from(t).select(...a);
-            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>!['best_shots','speed_status'].includes(v.key)).concat([{key:'speed_status',value:'live'},{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
+            const p=Promise.resolve(r).then(x=>({...x,data:Array.isArray(x.data)?x.data.filter(v=>!['best_shots','speed_status','speed_sponsor'].includes(v.key)).concat([{key:'speed_sponsor',value:JSON.stringify({name:'みほんスポーツ',label:'sponsor',logo:U('l7')})},{key:'speed_status',value:'live'},{key:'best_shots',value:JSON.stringify(best)}]):x.data}));
             return new Proxy(r,{get(o,k){ if(k==='then') return p.then.bind(p); const v=o[k]; return typeof v==='function'?v.bind(o):v; }});
           }
           return real.from(t).select(...a);

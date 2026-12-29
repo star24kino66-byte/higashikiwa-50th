@@ -1358,7 +1358,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 /* スマホの下のメニュー：画面から浮いた丸いバー。後ろの内容がうっすら透ける */
 @media(max-width:700px){
   body{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
-  .page-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom)*.6);width:auto;max-width:520px;margin:0 auto !important;padding:5px;gap:0;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(10,20,44,.84);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 26px rgba(6,14,36,.38),0 2px 6px rgba(6,14,36,.25);}
+  .page-nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom)*.6);width:auto;max-width:520px;margin:0 auto !important;padding:5px;gap:0;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(12,24,54,.55);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 8px 26px rgba(6,14,36,.38),0 2px 6px rgba(6,14,36,.25);}
   .page-nav-btn{min-width:0;min-height:54px;padding:5px 0 4px;border-radius:99px;color:rgba(255,255,255,.86);font-size:11px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent;} .page-nav-btn:active{background:rgba(255,255,255,.1);}
   .page-nav-btn.on{background:rgba(255,255,255,.17);color:#fff;} .page-nav-btn.on .ic{color:#ffd95a;}
   .demo-bar{bottom:calc(88px + env(safe-area-inset-bottom)*.6);} .is-demo body{padding-bottom:160px;}
@@ -1366,6 +1366,9 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 }
 @media(max-width:350px){.page-nav{left:6px;right:6px;} .page-nav-btn{font-size:10px;}}
 @media(max-width:380px){.demo-bar>span{display:none;} .ph-t{font-size:26px;}}
+.sp-by{position:relative;display:table;margin:5px 0 3px;padding:3px 11px;border-radius:5px;background:#ffd95a;color:#3b2400;font-size:14.5px;font-weight:700;letter-spacing:.04em;} .sp-bylogo{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;} .sp-bylogo span{font-size:14px;font-weight:700;color:#58637c;} .sp-bylogo img{max-width:210px;max-height:58px;object-fit:contain;}
+#eventCard{order:2;margin-bottom:1.6rem;} #page-top.has-games #scoreSection{order:2;margin-top:0;}
+@media(max-width:700px){.page-nav-btn{color:#fff;text-shadow:0 1px 3px rgba(4,10,28,.75);} .page-nav-btn .ic{filter:drop-shadow(0 1px 2px rgba(4,10,28,.6));} .page-nav-btn.on{background:rgba(10,20,48,.62);}}
 </style>
 </head>
 <body>
@@ -1395,10 +1398,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 <!-- PAGE NAV（常時表示） -->
 <nav class="page-nav" style="max-width:700px;margin:var(--sp-top-height) auto .4rem;">
   <button class="page-nav-btn on" onclick="switchPage(this,'top')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> トップ</button>
+  <button class="page-nav-btn" onclick="switchPage(this,'players')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span> 選手紹介</button>
   <button class="page-nav-btn" onclick="switchPage(this,'cheer')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-horn"/></svg></span> 応援</button>
   <button class="page-nav-btn" onclick="switchPage(this,'photo')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-cam"/></svg></span> フォト</button>
   <button class="page-nav-btn" onclick="switchPage(this,'speed')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></span> スピード</button>
-  <button class="page-nav-btn" onclick="switchPage(this,'players')"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span> 選手紹介</button>
   <button class="page-nav-btn" onclick="openAdminLogin()"><span class="ni"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span> 設定</button>
 </nav>
 <!-- TOP PAGE -->
@@ -1423,6 +1426,14 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     <div class="hw-place"><span class="hw-label">会場</span><span class="hw-venue" id="heroEventVenue"></span></div>
   </div>
   <div class="hero-count" id="evCount" style="display:none;"></div>
+</div>
+
+<!-- SCOREBOARD -->
+<div class="sc" id="scoreSection" style="display:none;">
+  <div class="sl">試合速報・結果</div>
+  <div id="latestScoreboard"></div>
+  <div id="mvpAwardsSection" style="display:none;"></div>
+  <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openModal('games')">すべての試合結果を見る</button>
 </div>
 
 <!-- 特別協賛（大きな枠） -->
@@ -1474,14 +1485,6 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div class="dash-label">アクセス数</div>
     </div>
   </div>
-</div>
-
-<!-- SCOREBOARD -->
-<div class="sc" id="scoreSection" style="display:none;">
-  <div class="sl">試合速報・結果</div>
-  <div id="latestScoreboard"></div>
-  <div id="mvpAwardsSection" style="display:none;"></div>
-  <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openModal('games')">すべての試合結果を見る</button>
 </div>
 
 
@@ -1635,7 +1638,8 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 <!-- スピードコンテスト -->
 <div class="page-view" id="page-speed">
 <div class="wrap" style="padding-top:.4rem;">
-  <header class="ph"><span class="ph-en">SPEED CONTEST</span><h2 class="ph-t">スピードコンテスト</h2><p class="ph-lead">球速とスイング、学年別の順位表</p></header>
+  <header class="ph"><span class="ph-en">SPEED CONTEST</span><div class="sp-by" id="spBy" style="display:none;"></div><h2 class="ph-t">スピードコンテスト</h2><p class="ph-lead">球速とスイング、学年別の順位表</p></header>
+  <div class="sp-bylogo" id="spByLogo" style="display:none;"></div>
   <div id="speedPageBody" style="margin-top:1.5rem;"></div>
 </div>
 </div>
@@ -2105,6 +2109,15 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
         <div class="admin-form-title">📣 サイトでの公開</div>
         <select id="spStatus" onchange="saveSpeedStatus(this.value)" aria-label="公開の状態" style="width:100%;font-size:16px;padding:10px;border:1px solid #c3cbe0;border-radius:9px;background:#fff;"><option value="before">準備中（公開しない）</option><option value="live">速報中（記録をすぐ公開）</option><option value="final">最終結果（確定）</option></select>
         <p id="spStatusNote" style="font-size:13.5px;line-height:1.7;margin:.6rem 0 0;"></p>
+      </div>
+      <div class="admin-form-card">
+        <div class="admin-form-title">🤝 協賛企業の表示</div>
+        <p style="font-size:13px;color:#555;line-height:1.7;margin-bottom:.6rem;">「スピード」ページの題名の上に出ます。企業の了解をもらってから入れてください。企業名を空にして保存すると消えます。</p>
+        <div class="admin-form-row"><input type="text" id="spByName" placeholder="企業名" maxlength="24"></div>
+        <div class="admin-form-row"><select id="spByLabel" aria-label="表示のしかた"><option value="sponsor">○○ 協賛</option><option value="presents">○○ プレゼンツ</option><option value="gear">機材協力 ○○</option></select></div>
+        <div class="im-row"><span class="im-prev" id="spByPrev">ロゴ</span><label class="im-btn">ロゴを選ぶ（任意）<input type="file" accept="image/*" hidden onchange="pickSpeedByLogo(this)"></label><button type="button" class="im-del" onclick="_spByBlob=null;_spByCur='';drawSpeedByPrev()">外す</button></div>
+        <button class="ubtn" onclick="saveSpeedBy()">協賛の表示を保存する</button>
+        <div id="spByMsg" class="sp-msg" style="display:none;margin-top:9px;"></div>
       </div>
       <div class="admin-form-card">
         <div class="admin-form-title" id="spListCount">記録</div>
@@ -7395,6 +7408,7 @@ async function loadSettingsFromSupabase(){
     if(row.key==='cheer_end')   PERIODS.cheer.end  =row.value||'';
     if(row.key==='photo_start') PERIODS.photo.start=row.value||'';
     if(row.key==='photo_end')   PERIODS.photo.end  =row.value||'';
+    if(row.key==='speed_sponsor'){ SPEED_BY=parseSpeedBy(row.value); }
     if(row.key==='speed_status'){ SPEED_STATUS=['before','live','final'].includes(row.value)?row.value:'before'; }
     if(row.key==='best_shots'){
       try{ bestShots=JSON.parse(row.value)||{}; }catch(e){ bestShots={}; }
@@ -9694,14 +9708,34 @@ function renderSpeedPage(){
     ${body}<p class="sr-note">何度か挑戦した人は、種目ごとに一番良い記録で順位を付けています。同じ速さは同じ順位です。</p>`;
   if(f){ const i=document.getElementById('spFindInput'); i.focus(); try{ i.setSelectionRange(pos,pos); }catch(e){} }
 }
-function renderSpeedAll(){ renderSpeedPage(); renderSpeedAdmin(); }
+/* ---- コンテストの協賛企業（settings の speed_sponsor：{name,label,logo}） ---- */
+let SPEED_BY={name:'',label:'sponsor',logo:''}, _spByBlob=null, _spByCur='', _spByFilled=false;
+function parseSpeedBy(v){ try{ const o=JSON.parse(v)||{}; return {name:String(o.name||''),label:['sponsor','presents','gear'].includes(o.label)?o.label:'sponsor',logo:String(o.logo||'')}; }catch(e){ return {name:'',label:'sponsor',logo:''}; } }
+function renderSpeedBy(){
+  const t=document.getElementById('spBy'), l=document.getElementById('spByLogo'), b=SPEED_BY; if(!t) return;
+  t.style.display=b.name?'':'none'; t.textContent=!b.name?'':b.label==='presents'?b.name+' プレゼンツ':b.label==='gear'?'機材協力　'+b.name:b.name+' 協賛';
+  l.style.display=b.name&&b.logo?'':'none'; l.innerHTML=b.name&&b.logo?`<span>${b.label==='gear'?'機材協力':b.label==='presents'?'プレゼンツ':'協賛'}</span><img src="${esc(resolveMediaUrl(b.logo))}" alt="${esc(b.name)}" decoding="async">`:'';
+}
+function drawSpeedByPrev(){ const u=_spByBlob?URL.createObjectURL(_spByBlob):(_spByCur?resolveMediaUrl(_spByCur):''); document.getElementById('spByPrev').innerHTML=u?'<img alt="" src="'+esc(u)+'">':'ロゴ'; }
+function fillSpeedBy(){ if(_spByFilled) return; _spByFilled=true; document.getElementById('spByName').value=SPEED_BY.name; document.getElementById('spByLabel').value=SPEED_BY.label; _spByCur=SPEED_BY.logo; _spByBlob=null; drawSpeedByPrev(); }
+async function pickSpeedByLogo(input){ const f=input.files&&input.files[0]; input.value=''; if(!f) return; try{ _spByBlob=await resizeLogo(f); drawSpeedByPrev(); }catch(e){ alert('❌ '+e.message); } }
+async function saveSpeedBy(){
+  const m=document.getElementById('spByMsg'), say=(t,ng)=>{ m.className='sp-msg'+(ng?' ng':''); m.textContent=t; m.style.display=''; }, name=document.getElementById('spByName').value.trim(), old=SPEED_BY.logo;
+  let logo=name?_spByCur:'';
+  if(name&&_spByBlob){ logo='logo/speed_'+Date.now()+'.png'; const {error}=await storageUpload(logo,_spByBlob); if(error) return say('ロゴを送れませんでした。電波を確認して、もう一度お試しください。',1); }
+  const v={name,label:document.getElementById('spByLabel').value,logo}, {error}=await sb.from('settings').upsert({key:'speed_sponsor',value:JSON.stringify(v)},{onConflict:'key'});
+  if(error) return say('保存できませんでした。電波とログインを確認して、もう一度お試しください。',1);
+  if(old&&old!==logo) deleteStorageFileByUrl(old);
+  SPEED_BY=v; _spByFilled=false; fillSpeedBy(); renderSpeedBy(); say(name?'✅ 保存しました。サイトに表示されています。':'✅ 保存しました。協賛の表示はありません。');
+}
+function renderSpeedAll(){ renderSpeedBy(); renderSpeedPage(); renderSpeedAdmin(); }
 
 /* ---- 記録の入力（運営者） ---- */
 let _spEdit=null;
 function spAdminOpen(){ const m=document.getElementById('adminMainView'); return m&&m.style.display!=='none'; }
 function renderSpeedAdmin(){
   if(!spAdminOpen()) return;
-  const st=document.getElementById('spStatus'); if(!st) return; st.value=SPEED_STATUS;
+  const st=document.getElementById('spStatus'); if(!st) return; st.value=SPEED_STATUS; fillSpeedBy();
   document.getElementById('spStatusNote').innerHTML=SPEED_STATUS==='before'?'⚠️ 今は公開していません。記録を入れても、一般の人には「準備中」と出ます。':SPEED_STATUS==='live'?'🔴 速報中です。入れた記録がすぐサイトに出ます。':'✅ 最終結果として公開中です。';
   const team=document.getElementById('spTeam'), cur=team.value, names=getDisplayTeams().map(t=>t.name);
   if(team.dataset.sig!==names.join('|')){ team.dataset.sig=names.join('|'); team.innerHTML='<option value="">チームを選ぶ</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="__other">その他（チームが無い・一覧に無い）</option>'; team.value=cur; if(!_spEdit) spTeamChange(); }
