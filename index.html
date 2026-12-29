@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=7"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=8"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -4022,7 +4022,7 @@ function downloadInfoTemplate(){
     ['試合時刻A級：準決勝 1','9:30〜11:00'],
     ['催し：遠投','チームの代表選手で競います'],
     ['A級ルール：試合時間','90分'],
-    ['A級ルール：同点のとき','タイブレーク'],
+    ['A級ルール：同点のとき','タイブレーク（無死一・二塁から）'],
     ['C級ルール：試合時間','60分'],
     ['共通ルール：塁審','試合をしているチーム同士で担当'],
   ];
@@ -8454,7 +8454,7 @@ function renderLatestScoreboard(){
 function gameBoardHtml(g){
   const t=gameSides(g), n=gameCols(g), w=gameNow(g), live=!!w, cols=Array.from({length:n},(_,i)=>i+1);
   const row=(x,si)=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${cols.map(c=>{ const v=x.inn[c-1]; return `<td class="${w&&w.side===si&&w.inn===c?'now':v>0?'pt':''}">${v==null?'':v}</td>`; }).join('')}<td class="r">${x.sum}</td></tr>`;
-  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}</div>`;
+  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}</div>`;
 }
 // 閲覧用のトーナメント表：下にチーム名（縦書き）、上に優勝。勝ち上がりは赤い太線
 function knockoutView(block){
