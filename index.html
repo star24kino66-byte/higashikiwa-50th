@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltYWFlbW1sZHFxamllYWxhcXhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDQxOTcsImV4cCI6MjA5NzgyMDE5N30.x0nk9yN-SG-eVDg8qbIl4yAvw2x0YMOpZ6J7B4zXJ08';
@@ -1223,6 +1223,13 @@ img{
 .ph-back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 8px;padding:0 16px;border:1px solid var(--theme-morebtn-border);border-radius:999px;background:var(--theme-morebtn-bg);color:var(--theme-morebtn-text);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
 .ph .ph-lead{max-width:76%;} #page-cheer .cheer-card{min-width:230px;max-width:290px;}
 @media(max-width:350px){.hero .hw-venue{font-size:14px;}}
+/* キャッチコピー */
+.hero-sub{display:flex;flex-direction:column;align-items:center;white-space:normal;padding:0;margin:.1rem 0 .55rem;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;font-weight:800;}
+.hero-sub span{max-width:100%;} .hs-lead{font-size:min(17px,calc((100vw - 66px)/(var(--n)*1.1)));line-height:1.6;letter-spacing:.08em;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.hs-main{font-size:max(17px,min(27px,calc((100vw - 66px)/((var(--n) + .5)*1.05))));line-height:1.4;letter-spacing:.04em;background:linear-gradient(180deg,#fffbe0,#ffd95a 48%,#eaa224);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.75));}
+.hs-dot{padding-left:.5em;} /* 句点の右側の余白ぶん、見た目の中心を合わせる */
+[data-theme="pastel"] .hs-main,[data-theme="minecraft"] .hs-main{background:none;color:#fff;} [data-theme="pastel"] .hs-main{filter:drop-shadow(0 2px 2px rgba(120,40,10,.75));} [data-theme="pastel"] .hs-lead{text-shadow:0 1px 4px rgba(120,40,10,.8);}
+@media(min-width:700px){.hs-lead{font-size:20px;}.hs-main{font-size:33px;}}
 </style>
 </head>
 <body>
@@ -3305,7 +3312,11 @@ function applySiteName(){
   renderHeroWhen();
   if(GAMES.length===0) renderLatestScoreboard(); // 「準備中」の案内に開催日を反映する
   const heroSub=document.getElementById('heroSubtitle');
-  if(heroSub) heroSub.textContent=SITE_HERO_SUBTITLE;
+  if(heroSub){
+    // 最後の行を金色で大きく、それより前の行は白で小さめに見せる（長い文は幅に合わせて縮む）
+    const lines=SITE_HERO_SUBTITLE.normalize('NFKC').split('\n').map(t=>t.trim()).filter(Boolean);
+    heroSub.innerHTML=lines.map((t,i)=>`<span class="${i===lines.length-1?'hs-main':'hs-lead'}${/[。、]$/.test(t)?' hs-dot':''}" style="--n:${[...t].length}">${esc(t)}</span>`).join('');
+  }
   const mtName=document.getElementById('mainTeamName');
   if(mtName) mtName.textContent=SITE_TEAM_NAME;
   const mtTag=document.getElementById('mainTeamTag');
