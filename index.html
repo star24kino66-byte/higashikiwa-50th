@@ -3270,6 +3270,7 @@ function applySiteName(){
   const heroTag=document.getElementById('heroTournamentTag');
   if(heroTag) heroTag.textContent=SITE_TOURNAMENT_TITLE.normalize('NFKC');
   renderHeroWhen();
+  if(GAMES.length===0) renderLatestScoreboard(); // 「準備中」の案内に開催日を反映する
   const heroSub=document.getElementById('heroSubtitle');
   if(heroSub) heroSub.textContent=SITE_HERO_SUBTITLE;
   const topMsg=document.getElementById('spTopMsg');
