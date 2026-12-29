@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=2"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -5827,6 +5827,7 @@ async function openAdminLogin(){
   // 管理タブに切り替え
   const adminBtn=document.querySelector('.page-nav-btn:last-child');
   if(adminBtn) switchPage(adminBtn,'admin');
+  if(DEMO) return; // 見本ではログインできない（案内は demo.js が出す）
   document.getElementById('adminPw').value='';
   document.getElementById('adminPwError').style.display='none';
   // 既にログイン済み（セッションが有効）ならパスワード入力を省略
@@ -5855,7 +5856,7 @@ async function adminLogin(){
   try{
     const {error}=await sb.auth.signInWithPassword({email:ADMIN_EMAIL, password:pw});
     if(error){
-      errEl.textContent='パスワードが違います';
+      errEl.textContent=(error.status===400||/invalid login/i.test(error.message||''))?'パスワードが違います':error.status===429?'続けて試しすぎたため、少し時間をおいてからお試しください':'通信エラーでログインできませんでした。電波を確認して、もう一度お試しください';
       errEl.style.display='block';
       return;
     }

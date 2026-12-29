@@ -62,6 +62,8 @@
     b.innerHTML='<b>見本</b><span>架空の内容です</span>'+sel('n','特別',[1,2,3,4,5,6,8],N)+sel('c','協賛',[0,4,8,16,30],M);
     b.querySelectorAll('select').forEach(x=>x.onchange=()=>{ P.set(x.dataset.k,x.value); location.search=P.toString(); });
     let k=64; setInterval(()=>{ if(document.hidden||k>=110) return; speed.push(mkSpeed(k++,Date.now())); if(typeof loadSpeedFromSupabase==='function') loadSpeedFromSupabase(); },8000); // 速報が増えていく様子
+    const acc=document.getElementById('adminLoginAcc');
+    if(acc){ acc.open=true; acc.innerHTML='<summary>🔒 運営者ログイン</summary><p style="font-size:15px;line-height:1.8;margin:0 0 12px;">ここは見本の画面なので、ログインできません。<br>運営者ログインは、本番のサイトから行ってください。</p><a class="ubtn" style="display:block;text-align:center;text-decoration:none;" href="'+location.pathname+'">本番のサイトを開く</a>'; }
     document.body.appendChild(b); document.documentElement.classList.add('is-demo');
   });
 })();
