@@ -1604,6 +1604,10 @@ html.uni .lv-t{border:none !important;background:var(--sb);color:#fff;} html.uni
 html.uni .lv-g.champ{border:4px solid var(--sbd);background:var(--sb);} html.uni .lv-g.champ .lv-t{background:none;} html.uni .lv-g.champ .lv-t i{color:#fff;} html.uni .lv-g.champ :is(.lv-m,.lv-m b,small){color:#fff;}
 html.uni #scoreSection .sw{background:var(--sb);border:4px solid var(--sbd);} html.uni .sw-msg b{color:#fff;}
 html.uni .gb :is(th,td){border-color:var(--sb);} html.uni .gb thead th.now{background:var(--sb);} html.uni .gb td.now{background:var(--sb2);} html.uni .gb td.r,html.uni .gb.live tbody tr td.r{background:var(--sb);color:#fff;} html.uni .gb tbody tr:not(.win) td.r{background:var(--sbp);color:var(--sbd);} html.uni .gb.live tbody tr:not(.win) td.r{background:var(--sb);color:#fff;} html.uni .gb .win th{background:var(--sbp);color:var(--sbd);}
+/* 協賛の帯：下の段に、どの幅でも必ず全文が出るお礼の一文 */
+html.uni .sp-top{flex-direction:column;align-items:stretch;padding:10px 14px 0;border-bottom:none;} html.uni[data-theme="gold"] .sp-top{border-bottom:none;}
+.sp-cour{position:relative;z-index:1;display:block;margin:9px -14px 0;padding:4px 10px 6px;background:var(--nv);color:#fff;font-size:min(13.5px,3.6vw);font-weight:700;line-height:1.5;letter-spacing:.06em;text-align:center;white-space:nowrap;}
+.sama{margin-left:.35em;font-size:.68em;font-weight:700;} html.uni .sp-prog{z-index:2;}
 </style>
 </head>
 <body>
@@ -5014,7 +5018,7 @@ function runSpMarquee(el,loop,wait=1500){
 function showSpSlide(sponsors){
   const top=document.getElementById('spTopBanner'), n=sponsors.length, k=_spIdx%n, d=sponsors[k];
   _spCurrentId=d.id;
-  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}<span class="sp-thx"><span class="l">応援ありがとうございます</span><span class="s">感謝！</span></span></span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>${n>1?`<span class="sp-prog"></span>`:''}`;
+  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}<small class="sama"> 様</small></span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span><span class="sp-cour">温かいご支援に、心より感謝申し上げます</span>${n>1?`<span class="sp-prog"></span>`:''}`;
   _syncSpTopHeight();
   if(_spTimer) clearTimeout(_spTimer);
   const name=top.querySelector('.sp-fixed-name'), msg=top.querySelector('.sp-fixed-msg'), run=(loop,wait)=>Math.max(runSpMarquee(name,loop,wait),runSpMarquee(msg,loop,wait));
