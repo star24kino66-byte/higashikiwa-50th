@@ -1575,10 +1575,10 @@ html.uni[data-theme="minecraft"] #page-top #eventCard{padding-top:20px;}
 /* ---------- 協賛への感謝：上の帯は金色に光らせ、トップの特別協賛は一段広い舞台で見せる ---------- */
 html.uni .sp-top{min-height:92px;padding:11px 14px;color:var(--nv);border-bottom:4px solid var(--nv);background:repeating-conic-gradient(from 4deg at 12% 50%,rgba(255,255,255,.5) 0 7deg,transparent 7deg 15deg),linear-gradient(100deg,#fff3b0 0%,#ffdf3d 45%,#ffc21a 100%);}
 html.uni .sp-top::after{display:block;} html.uni .sp-in{position:relative;z-index:1;}
-html.uni .sp-top .sp-fixed-badge{background:var(--nv);color:#fff;font-size:12px;font-weight:900;} html.uni .sp-count,html.uni .sp-count b{color:var(--nv);} .sp-thx{margin-left:auto;font-size:12px;font-weight:900;color:var(--pk);white-space:nowrap;} html.uni .sp-thx{color:#b3125c;}
+html.uni .sp-top .sp-fixed-badge{background:var(--nv);color:#fff;font-size:12px;font-weight:900;} html.uni .sp-count,html.uni .sp-count b{color:var(--nv);}
 html.uni .sp-top .sp-fixed-name{color:var(--nv);font-size:22px;font-weight:900;letter-spacing:.01em;} html.uni .sp-top .sp-fixed-msg{color:#2b3552;font-size:13.5px;font-weight:700;}
 html.uni .sp-top .sp-logo{width:88px;height:64px;border-radius:0;box-shadow:0 0 0 3px var(--nv);} html.uni .sp-top .sp-logo.mono{width:64px;background:var(--nv);color:var(--yl);font-size:32px;} html.uni .sp-top .sp-face{width:60px;height:60px;box-shadow:0 0 0 3px var(--nv);} html.uni .sp-prog{background:var(--pk);}
-.sp-in .sp-fixed-body{container-type:inline-size;flex:1 1 0;} .sp-count{white-space:nowrap;} .sp-thx .s{display:none;font-size:14px;} @container(max-width:272px){.sp-thx .l{display:none;} .sp-thx .s{display:inline;}}
+.sp-in .sp-fixed-body{container-type:inline-size;flex:1 1 0;} .sp-count{white-space:nowrap;}
 .st-thx{margin:-4px 0 14px;font-size:15px;font-weight:700;line-height:1.7;}
 html.uni #spStage{width:100vw !important;margin:-2.4rem var(--bleed) 2.6rem;padding:26px max(12.8px,calc(50vw - 337px)) 30px;background:repeating-conic-gradient(from 0deg at 50% 0,rgba(255,255,255,.055) 0 6deg,transparent 6deg 12deg),var(--nv);color:#fff;}
 html.uni #spStage .sl{margin-bottom:8px;padding:0;border:none;box-shadow:none;color:var(--yl);font-size:min(34px,8.6vw);line-height:1.25;} html.uni #spStage .st-num{color:#fff;} html.uni #spStage .st-num b{color:var(--yl);} html.uni #spStage .st-thx{margin:0 0 18px;font-size:15.5px;}
@@ -1604,10 +1604,10 @@ html.uni .lv-t{border:none !important;background:var(--sb);color:#fff;} html.uni
 html.uni .lv-g.champ{border:4px solid var(--sbd);background:var(--sb);} html.uni .lv-g.champ .lv-t{background:none;} html.uni .lv-g.champ .lv-t i{color:#fff;} html.uni .lv-g.champ :is(.lv-m,.lv-m b,small){color:#fff;}
 html.uni #scoreSection .sw{background:var(--sb);border:4px solid var(--sbd);} html.uni .sw-msg b{color:#fff;}
 html.uni .gb :is(th,td){border-color:var(--sb);} html.uni .gb thead th.now{background:var(--sb);} html.uni .gb td.now{background:var(--sb2);} html.uni .gb td.r,html.uni .gb.live tbody tr td.r{background:var(--sb);color:#fff;} html.uni .gb tbody tr:not(.win) td.r{background:var(--sbp);color:var(--sbd);} html.uni .gb.live tbody tr:not(.win) td.r{background:var(--sb);color:#fff;} html.uni .gb .win th{background:var(--sbp);color:var(--sbd);}
-/* 協賛の帯：下の段に、どの幅でも必ず全文が出るお礼の一文 */
-html.uni .sp-top{flex-direction:column;align-items:stretch;padding:10px 14px 0;border-bottom:none;} html.uni[data-theme="gold"] .sp-top{border-bottom:none;}
-.sp-cour{position:relative;z-index:1;display:block;margin:9px -14px 0;padding:4px 10px 6px;background:var(--nv);color:#fff;font-size:min(13.5px,3.6vw);font-weight:700;line-height:1.5;letter-spacing:.06em;text-align:center;white-space:nowrap;}
-.sama{margin-left:.35em;font-size:.68em;font-weight:700;} html.uni .sp-prog{z-index:2;}
+/* 協賛の帯：お礼の文は入れず、企業のロゴ・名前・メッセージを大きく見せる */
+html.uni .sp-top{min-height:104px;padding:12px 14px 14px;} html.uni .sp-top .sp-logo{width:104px;height:74px;} html.uni .sp-top .sp-logo.mono{width:74px;height:74px;font-size:38px;} html.uni .sp-top .sp-face{width:68px;height:68px;}
+html.uni .sp-top .sp-fixed-name{font-size:25px;line-height:1.3;} html.uni .sp-top .sp-fixed-msg{font-size:15px;line-height:1.45;}
+@media(max-width:350px){html.uni .sp-top .sp-logo{width:84px;height:62px;} html.uni .sp-top .sp-logo.mono{width:64px;height:64px;} html.uni .sp-top .sp-face{width:54px;height:54px;} html.uni .sp-top .sp-fixed-name{font-size:21px;}}
 </style>
 </head>
 <body>
@@ -5018,7 +5018,7 @@ function runSpMarquee(el,loop,wait=1500){
 function showSpSlide(sponsors){
   const top=document.getElementById('spTopBanner'), n=sponsors.length, k=_spIdx%n, d=sponsors[k];
   _spCurrentId=d.id;
-  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}<small class="sama"> 様</small></span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span><span class="sp-cour">温かいご支援に、心より感謝申し上げます</span>${n>1?`<span class="sp-prog"></span>`:''}`;
+  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>${n>1?`<span class="sp-prog"></span>`:''}`;
   _syncSpTopHeight();
   if(_spTimer) clearTimeout(_spTimer);
   const name=top.querySelector('.sp-fixed-name'), msg=top.querySelector('.sp-fixed-msg'), run=(loop,wait)=>Math.max(runSpMarquee(name,loop,wait),runSpMarquee(msg,loop,wait));
