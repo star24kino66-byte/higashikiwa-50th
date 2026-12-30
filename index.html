@@ -1561,10 +1561,11 @@ html.uni[data-theme="minecraft"] :is(.ubtn,.more-btn,.play-game-btn,.ph-back),ht
 html.uni[data-theme="minecraft"] :is(.sl,.sr-gh h3,.tm-name,.modal-title,.gm-h,.uf .post-acc>summary>span,.if-tile.wide .if-v){-webkit-text-stroke:.035em currentColor;} html.uni[data-theme="minecraft"] :is(.cs){background:var(--grass);color:#fff;} html.uni[data-theme="minecraft"] .cs-msg{text-shadow:3px 3px 0 rgba(0,0,0,.5);} html.uni[data-theme="minecraft"] .cs-from{color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.5);}
 html.uni[data-theme="minecraft"] .dash-card{border:none;border-left:2px solid #b9bfae;box-shadow:none;background:none;padding:2px 6px;} html.uni[data-theme="minecraft"] .dash-card::before,html.uni[data-theme="minecraft"] .dash-card::after{display:none;} html.uni[data-theme="minecraft"] .dash-value{font-family:var(--f-num) !important;} html.uni[data-theme="minecraft"] .dash-label{color:var(--nv) !important;}
 html.uni[data-theme="minecraft"] :is(.dn-panel,.tm-hero,.sw,.sr-now){box-shadow:var(--bv);} html.uni[data-theme="minecraft"] .if-tile,html.uni[data-theme="minecraft"] .if-tile.wide{min-height:0;padding:16px 2px;border:none;border-bottom:2px solid var(--nv);background:none;box-shadow:none;color:var(--nv);} html.uni[data-theme="minecraft"] .if-tile::before{display:none;} html.uni[data-theme="minecraft"] .if-grid{gap:0 18px;margin-bottom:0;} html.uni[data-theme="minecraft"] .if-list{padding:0;} html.uni[data-theme="minecraft"] .if-list .if-row{padding:16px 2px;}
-/* 選手カード：写真には何も重ねない */
-.pl-player-card .top::after{display:none !important;} .pl-player-card .top,.pl-player-card.accent-red .top{aspect-ratio:1/1.12;}
-.pc-id{display:flex;align-items:center;gap:10px;} .pc-num{flex:0 0 auto;min-width:1.1em;text-align:center;font-family:var(--f-num);font-size:33px;font-weight:700;line-height:1;color:var(--pk);} .pc-who{flex:1;min-width:0;} .pl-player-card .body{container-type:inline-size;} .pl-player-card .pc-who .name{margin:0;font-size:min(18px,calc((100cqw - 46px)/5.1));line-height:1.3;letter-spacing:.01em;overflow-wrap:anywhere;} .pc-grade{font-size:13.5px;font-weight:700;line-height:1.4;color:#4a5670;} .pc-grade b{margin-left:8px;font-weight:900;color:var(--pk);} .pl-player-card .pos-line{margin-top:7px;}
-@media(max-width:350px){.pl-player-grid{grid-template-columns:1fr 1fr;gap:8px;} .pl-player-card .body{padding:9px 8px 10px;} .pc-id{gap:7px;} .pc-num{font-size:27px;} .pl-player-card .pc-who .name{font-size:min(16px,calc((100cqw - 38px)/5.1));}}
+/* 選手カード：写真の左下に、小さなステッカー風の背番号 */
+.pl-player-card .top::after{display:none !important;} .pl-player-card .top,.pl-player-card.accent-red .top{position:relative;aspect-ratio:1/1.12;}
+.pc-num{position:absolute;z-index:2;left:9px;bottom:8px;padding:0 4px;font-family:var(--f-big);font-size:30px;font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--yl);-webkit-text-stroke:7px var(--nv);paint-order:stroke fill;transform:rotate(-7deg);transform-origin:0 100%;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);} :is([data-theme="gold"],[data-theme="minecraft"]) .pc-num{font-family:var(--f-num);font-weight:700;font-size:33px;}
+.pl-player-card .body{container-type:inline-size;} .pl-player-card .pc-who .name{margin:0;font-size:min(19px,calc(100cqw/5.2));line-height:1.35;letter-spacing:.02em;overflow-wrap:anywhere;} .pc-grade{font-size:13.5px;font-weight:700;line-height:1.5;color:#4a5670;} .pc-grade b{margin-left:9px;font-weight:900;color:var(--pk);} .pl-player-card .pos-line{margin-top:2px;}
+@media(max-width:350px){.pl-player-grid{grid-template-columns:1fr 1fr;gap:8px;} .pl-player-card .body{padding:9px 9px 10px;} .pc-num{font-size:25px !important;}}
 </style>
 </head>
 <body>
@@ -8537,14 +8538,14 @@ function renderTeamPlayerCards(teamName){
           ${myMsgs.length>1?`<button type="button" class="player-cheer-more" data-team="${esc(teamName)}" data-player="${esc(p.name)}" data-player-id="${esc(p.id||'')}" onclick="openPlayerCheersModal(this.dataset.team,this.dataset.player,this.dataset.playerId)">💬 応援メッセージ${myMsgs.length}件をすべて見る</button>`:''}
         </div>`
       :'';
-    // 写真を主役に大きく表示。番号・学年・主将は写真に重ねず、下の名前欄に出す
+    // 写真を主役に大きく表示。背番号だけを左下に小さなステッカー風で重ね、学年・主将は下の名前欄に出す
     const posLine=[p.pos,p.batThrow].filter(Boolean).map(esc).join('・');
     card.innerHTML=`
       <div class="top">
-        ${p.photoUrl?`<img class="photo" src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:jerseySvg(p.num)}
+        ${p.photoUrl?`<img class="photo" src="${esc(p.photoUrl)}" alt="${esc(p.name)}" loading="lazy" decoding="async">${p.num?`<span class="pc-num">${esc(p.num)}</span>`:''}`:jerseySvg(p.num)}
       </div>
       <div class="body">
-        <div class="pc-id">${p.num?`<span class="pc-num">${esc(p.num)}</span>`:''}<div class="pc-who"><div class="name">${esc(p.name)}</div>${p.grade||p.captain?`<div class="pc-grade">${esc(p.grade||'')}${p.captain?'<b>主将</b>':''}</div>`:''}</div></div>
+        <div class="pc-id"><div class="pc-who"><div class="name">${esc(p.name)}</div>${p.grade||p.captain?`<div class="pc-grade">${esc(p.grade||'')}${p.captain?'<b>主将</b>':''}</div>`:''}</div></div>
         ${posLine?`<div class="pos-line">${posLine}</div>`:''}
         ${p.dream?`<div class="dream-box"><div class="dream-label">将来の夢</div><div class="dream">${esc(p.dream)}</div></div>`:''}
         ${msgsHtml}
