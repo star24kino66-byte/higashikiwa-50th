@@ -61,6 +61,7 @@
     ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差で決めます'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
     ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：次の回に入らない時間','調整中'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
   const gscore=[['はると',2410,7,149],['さくら',1980,6,150],['',1720,6,141],['背番号10',1490,5,147],['OBおじさん',1210,5,138],['ゆい',960,4,126],['',740,3,133],['かんとく',520,2,118],['りお',310,1,109]].map((x,i)=>({id:'demo_g'+i,name:x[0],score:x[1],hr:x[2],max_m:x[3],created_at:day(i)}));
+  for(let i=0;i<40;i++) gscore.push({id:'demo_h'+i,name:i%4===1?'':'みほん'+(i+1),score:300-i*6,hr:1,max_m:108,created_at:day(i%20)}); // 10位より下も見本で確かめられるように
   const FAKE={game_scores:gscore,donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
   // どの順でつないでも最後に結果を返すだけの、読み取り専用の代用品
   function q(result){ const o=new Proxy({},{get(_,k){ if(k==='then') return (a,b)=>Promise.resolve(result).then(a,b); if(k==='catch'||k==='finally') return f=>Promise.resolve(result)[k](f); return ()=>o; }}); return o; }
