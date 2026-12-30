@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
@@ -1434,6 +1434,38 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .pt{list-style:none;margin:18px 0 0;padding:0;} .pt li{position:relative;padding:9px 0 9px 1.2em;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6;color:#33405c;} .pt li::before{content:'';position:absolute;left:2px;top:1.35em;width:7px;height:7px;border-radius:50%;background:#d61f77;}
 .ru .ev dt{flex-basis:9.4em;} .dash-label{white-space:nowrap;letter-spacing:0;} .empty-note{line-height:1.85;}
 .notice-box ul{list-style:none;margin:0;padding:0;} .notice-box li{position:relative;margin:0;padding:3px 0 3px 1.1em;font-size:14px;line-height:1.7;color:#5a4a10;} .notice-box li::before{content:'';position:absolute;left:2px;top:1.02em;width:6px;height:6px;border-radius:50%;background:#d9a63a;} .notice-box a{color:#1a3260;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+/* 協賛・寄付のみなさまから：上に「ロゴと名前」、下に文を幅いっぱい */
+button.sm,div.sm{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:13px;row-gap:10px;align-items:center;padding:18px 0;} .sm .sm-l{width:76px;height:50px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(26,50,96,.16);} .sm .sm-l.p{box-shadow:none;} .sm .sm-n{margin:0;font-size:16.5px;font-weight:700;line-height:1.4;color:#16264a;} .sm .sm-n em{display:table;margin:0 0 3px;} .sm .sm-m{grid-column:1/-1;font-size:16px;font-weight:500;line-height:1.8;color:#26334f;}
+/* ==================== 新デザイン「ユニフォーム」 ====================
+   白地の縦じま・背番号の数字・紺とピンク。html.uni のときだけ効く */
+html.uni{--nv:#13224a;--pk:#e0247f;--pin:repeating-linear-gradient(90deg,#fff 0 15px,#ccd5e8 15px 16.5px);--bleed:calc(50% - 50vw);}
+html.uni body{overflow-x:clip;}
+html.uni #page-top{--f-show:var(--f-body);}
+html.uni .sp-top{color:#fff;background:var(--nv);border-bottom:none;box-shadow:none;} html.uni .sp-top::after{display:none;}
+html.uni .sp-top .sp-fixed-name{color:#fff;} html.uni .sp-top .sp-fixed-msg{color:#d5ddf0;} html.uni .sp-top .sp-fixed-badge{border-radius:0;background:var(--pk);} html.uni .sp-count{color:#d5ddf0;} html.uni .sp-count b{color:#fff;} html.uni .sp-top .sp-logo{border-radius:3px;box-shadow:none;} html.uni .sp-top .sp-logo.mono{background:#fff;color:var(--nv);}
+html.uni #page-top>.wrap{padding-top:0 !important;} html.uni .page-nav{margin-top:0 !important;}
+html.uni #page-top .hero{display:flex;flex-direction:column;align-items:center;width:100vw;max-width:none;margin:-6px var(--bleed) 0;padding:18px 0 0;border-radius:0;box-shadow:none;background:var(--pin) 50% 0;} html.uni .hero::before,html.uni .hero::after,html.uni .hero-fx{display:none;}
+html.uni .hero .logo-wrap{order:1;width:min(98vw,460px);max-width:none;margin:0;} html.uni .hero .logo-img{filter:drop-shadow(0 5px 7px rgba(19,34,74,.28));}
+html.uni .hero-title{order:2;margin:6px 0 0;padding:2px 14px;background:#fff;color:var(--nv);font-size:min(24px,6.1vw);font-weight:900;letter-spacing:.06em;text-shadow:none;} html.uni .hero-title::before,html.uni .hero-title::after{display:none;}
+html.uni .hero-count{order:3;display:block;margin:0;padding:3px 0 12px;color:var(--nv);font-size:42px;font-weight:900;line-height:1.3;text-shadow:none;}
+html.uni .hero-count .ct{display:table;margin:0 auto;padding:0 12px;background:#fff;font-size:17px;letter-spacing:.06em;}
+html.uni .hero-count b{margin:0;vertical-align:baseline;font-family:var(--f-num);} html.uni .hero-count b i{min-width:0;margin:0 .012em;padding:0;border-radius:0;background:none;box-shadow:none;color:var(--pk);font-size:min(36vw,190px);line-height:1.12;-webkit-text-stroke:.058em var(--nv);paint-order:stroke fill;}
+html.uni .hero-count{position:relative;} html.uni .hero-count .cd{position:absolute;left:100%;bottom:27px;padding:0 4px;background:#fff;font-size:26px;line-height:1.25;}
+html.uni .hero-when{order:4;width:100%;max-width:none;margin:0;padding:16px 16px 0;gap:14px;background:var(--nv);} html.uni .hero-when::before,html.uni .hero-when::after{display:none;}
+html.uni .hw-year{color:#fff;font-size:14px;} html.uni .hw-md{background:none;color:#fff;font-size:min(56px,14vw);} html.uni .hw-dow{border-radius:0;background:var(--pk);} html.uni .hw-place{border-left:2px solid rgba(255,255,255,.35);padding-left:16px;} html.uni .hw-label{color:#ffb3d4;letter-spacing:.1em;} html.uni .hw-venue{font-size:min(22px,5.2vw) !important;font-weight:900;white-space:nowrap;color:#fff;}
+html.uni .hero-sub{order:5;width:100%;margin:0;padding:14px 16px 4px;background:var(--nv);} html.uni .hs-lead{color:#fff;text-shadow:none;} html.uni .hs-main{background:none;color:#ffb3d4;filter:none;font-weight:900;}
+html.uni #eventCard{order:2;width:100vw !important;gap:10px;margin:0 var(--bleed) 2.4rem;padding:14px max(12.8px,calc(50vw - 337px)) 20px;background:var(--nv);} html.uni #page-top .ev-btns button{min-height:62px;border-radius:0;background:#fff;color:var(--nv);font-size:17px;font-weight:900;} html.uni #page-top .ev-btns .ic{color:var(--pk);} html.uni #page-top #evDonationBtn{background:var(--pk);color:#fff;} html.uni #page-top #evDonationBtn .ic{color:#fff;}
+html.uni #page-top.has-games .hero{margin-bottom:2rem;padding-bottom:0;} html.uni #page-top.has-games .hero-sub{padding-bottom:20px;} html.uni #page-top.has-games #eventCard{order:4;}
+html.uni #page-top .sl{margin-bottom:14px;padding-bottom:7px;border-bottom:4px solid var(--nv);color:var(--nv);font-size:26px;font-weight:900;letter-spacing:.02em;line-height:1.3;} html.uni #page-top .sl::after{height:0;} html.uni #page-top .st-num{color:var(--nv);font-size:14px;} html.uni #page-top .st-num b{color:var(--pk);font-size:23px;}
+html.uni #page-top .st-card{border-radius:0;background:var(--nv);} html.uni #page-top .st-card .st-body{color:#fff;} html.uni #page-top .st-card .st-body *:not(.sp-logo):not(.sp-logo *){color:inherit;} html.uni #page-top .st-item{color:#fff;border-bottom-color:rgba(255,255,255,.22);} html.uni #page-top .st-item .st-txt>span{color:#d5ddf0;} html.uni #page-top .tiles .st-item{border-radius:0;color:var(--nv);} html.uni #page-top .st-card .sp-logo{border-radius:0;box-shadow:none;} html.uni #page-top .st-card .sp-logo.mono{background:#fff;color:var(--nv);}
+html.uni #page-top .co-tile{border-radius:0;box-shadow:inset 0 0 0 1.5px #b9c4dc;} html.uni #page-top .co-all{color:var(--nv);}
+html.uni #page-top .sw{border-radius:0;background:var(--nv);} html.uni #page-top .sw>:not(.sw-msg){display:none;} html.uni #page-top .sw-msg{position:static;padding:10px 0;background:none;} html.uni #page-top .sw-msg b{color:#fff;font-size:34px;font-weight:900;letter-spacing:.1em;padding-left:.1em;}
+html.uni #page-top .lv{border-radius:0;background:var(--nv);} html.uni #page-top .sr-kind{padding:0;gap:0;border-radius:0;background:none;box-shadow:inset 0 0 0 2px var(--nv);} html.uni #page-top .sr-kind button{min-height:50px;border-radius:0;color:var(--nv);font-weight:900;} html.uni #page-top .sr-kind button.on{background:var(--nv);color:#fff;} html.uni #page-top .lv small.now,html.uni #page-top .lv-b span.now,html.uni #page-top .lv-b span.up,html.uni #page-top .lv-m em{border-radius:0;}
+html.uni #page-top .more-btn{min-height:52px;border:2px solid var(--nv);border-radius:0;background:#fff;color:var(--nv);font-weight:900;}
+html.uni .play-game-btn{min-height:72px;border:4px solid var(--nv);border-radius:0;background:var(--pin) 50% 0;box-shadow:none;color:var(--nv);font-size:20px;font-weight:900;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff;} html.uni .play-game-btn .ic{color:var(--pk);} html.uni .play-game-btn:active{background:#fff;box-shadow:none;}
+html.uni #page-top .dash-icon{display:none;} html.uni #page-top .dash-card{border-left:2px solid #ccd5e8;} html.uni #page-top .dash-value{color:var(--pk);font-size:46px;line-height:1.2;-webkit-text-stroke:6px var(--nv);paint-order:stroke fill;} html.uni #page-top .dash-label{color:var(--nv);font-weight:700;}
+@media(max-width:350px){html.uni .hero-when{gap:9px;padding-left:12px;padding-right:10px;} html.uni .hw-place{padding-left:9px;} html.uni .hero .hw-venue{font-size:15px !important;}}
+@media(min-width:701px){html.uni #page-top .hero{margin-top:-10px;} html.uni .hero-when{gap:26px;}}
 </style>
 </head>
 <body>
@@ -3189,6 +3221,8 @@ let SITE_EVENT_VENUE='';
 let SITE_HERO_SUBTITLE='みんなの力で、最高の記念大会を作ろう！';
 
 /* ---------- テーマ切り替え ---------- */
+// 新しいデザイン（ユニフォーム）。仕上がるまでは、アドレスに ?new=1 を付けた人だけに見せる
+const UNI_ON=/[?&]new=1/.test(location.search);
 const THEME_LIST=[
   {id:'classic',   emoji:'⚾', label:'Classic'},
   {id:'gold',      emoji:'🏆', label:'豪華'},
@@ -3217,6 +3251,7 @@ function resolveAwardPhotoUrl(winner, teamName, playerName){
 }
 
 function applyThemeToDOM(themeId){
+  document.documentElement.classList.toggle('uni', UNI_ON && (!themeId||themeId==='classic'));
   if(themeId && themeId!=='classic'){
     document.documentElement.setAttribute('data-theme', themeId);
   }else{
@@ -4654,7 +4689,7 @@ function renderSupporterMsgs(){
   const list=['special','sponsor','support'].flatMap(t=>co.filter(d=>tierOf(d)===t)).concat(pe), N=6;
   el.style.display=list.length?'':'none'; const go=document.getElementById('toSupporterMsgs'); if(go) go.style.display=list.length?'':'none';
   if(!list.length){ el.innerHTML=''; return; }
-  const row=d=>{ const c=d.type==='sponsor', t=c?tierOf(d):'', body=`${c?`<span class="sm-l">${d.logo?`<img src="${esc(resolveMediaUrl(d.logo))}" alt="" decoding="async" loading="lazy">`:esc(String(d.name).trim().charAt(0).toUpperCase())}</span>`:`<span class="sm-l p">${icon('heart')}</span>`}<span class="sm-b"><span class="sm-m">${esc(d.note)}</span><span class="sm-n">${esc(d.name)}${t==='special'?'<em>特別協賛</em>':''}</span></span>`;
+  const row=d=>{ const c=d.type==='sponsor', t=c?tierOf(d):'', body=`${c?`<span class="sm-l">${d.logo?`<img src="${esc(resolveMediaUrl(d.logo))}" alt="" decoding="async" loading="lazy">`:esc(String(d.name).trim().charAt(0).toUpperCase())}</span>`:`<span class="sm-l p">${icon('heart')}</span>`}<span class="sm-n">${t==='special'?'<em>特別協賛</em>':''}${esc(d.name)}</span><span class="sm-m">${esc(d.note)}</span>`;
     return c?`<button type="button" class="sm" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${body}</button>`:`<div class="sm">${body}</div>`; };
   el.innerHTML=`<div class="sl">${co.length&&pe.length?'協賛・寄付のみなさまから':co.length?'協賛企業から':'寄付者から'}</div>${(_smAll?list:list.slice(0,N)).map(row).join('')}${list.length>N&&!_smAll?`<button type="button" class="more-btn" onclick="_smAll=true;renderSupporterMsgs();">すべて見る（全${list.length}件）</button>`:''}`;
 }
@@ -6798,7 +6833,7 @@ function updateTopLayout(){
   if(d){
     const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     const days=Math.round((d-today)/86400000);
-    if(days>0) html='開催まで<b>'+String(days).split('').map(n=>'<i>'+n+'</i>').join('')+'</b>日';
+    if(days>0) html='<span class="ct">開催まで</span><b>'+String(days).split('').map(n=>'<i>'+n+'</i>').join('')+'</b><span class="cd">日</span>';
     else if(days===0) html='本日開催！';
   }
   cnt.innerHTML=html; cnt.style.display=html?'':'none';
