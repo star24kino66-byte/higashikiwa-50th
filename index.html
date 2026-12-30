@@ -1455,7 +1455,7 @@ html.uni .hero-when{order:4;width:100%;max-width:none;margin:0;padding:16px 16px
 html.uni .hw-year{color:#fff;font-size:14px;} html.uni .hw-md{background:none;color:#fff;font-size:min(56px,14vw);} html.uni .hw-dow{border-radius:0;background:var(--pk);} html.uni .hw-place{border-left:2px solid rgba(255,255,255,.35);padding-left:16px;} html.uni .hw-label{color:#ffb3d4;letter-spacing:.1em;} html.uni .hw-venue{font-size:min(22px,5.2vw) !important;font-weight:900;white-space:nowrap;color:#fff;}
 html.uni .hero-sub{order:5;width:100%;margin:0;padding:14px 16px 4px;background:var(--nv);} html.uni .hs-lead{color:#fff;text-shadow:none;} html.uni .hs-main{background:none;color:#ffb3d4;filter:none;font-weight:900;}
 html.uni #eventCard{order:2;width:100vw !important;gap:10px;margin:0 var(--bleed) 2.4rem;padding:14px max(12.8px,calc(50vw - 337px)) 20px;background:var(--nv);} html.uni #page-top .ev-btns button{min-height:62px;border-radius:0;background:#fff;color:var(--nv);font-size:17px;font-weight:900;} html.uni #page-top .ev-btns .ic{color:var(--pk);} html.uni #page-top #evDonationBtn{background:var(--pk);color:#fff;} html.uni #page-top #evDonationBtn .ic{color:#fff;}
-html.uni #page-top.has-games .hero{margin-bottom:2rem;padding-bottom:0;} html.uni #page-top.has-games .hero-sub{padding-bottom:20px;} html.uni #page-top.has-games #eventCard{order:4;}
+html.uni #page-top.has-games .hero{margin-bottom:0;padding-bottom:0;} html.uni #page-top.has-games .hero-sub{padding-bottom:20px;} html.uni #page-top.has-games #eventCard{order:4;}
 html.uni .sl{margin-bottom:14px;padding-bottom:7px;border-bottom:4px solid var(--nv);color:var(--nv);font-size:26px;font-weight:900;letter-spacing:.02em;line-height:1.3;} html.uni .sl::after{height:0;} html.uni .st-num{color:var(--nv);font-size:14px;} html.uni .st-num b{color:var(--pk);font-size:23px;}
 html.uni .st-card{border-radius:0;background:var(--nv);} html.uni .st-card .st-body{color:#fff;} html.uni .st-card .st-body *:not(.sp-logo):not(.sp-logo *){color:inherit;} html.uni .st-item{color:#fff;border-bottom-color:rgba(255,255,255,.22);} html.uni .st-item .st-txt>span{color:#d5ddf0;} html.uni .tiles .st-item{border-radius:0;color:var(--nv);} html.uni .st-card .sp-logo{border-radius:0;box-shadow:none;} html.uni .st-card .sp-logo.mono{background:#fff;color:var(--nv);}
 html.uni .co-tile{border-radius:0;box-shadow:inset 0 0 0 1.5px var(--ln);} html.uni .co-all{color:var(--nv);}
@@ -1569,7 +1569,9 @@ html.uni[data-theme="minecraft"] :is(.dn-panel,.tm-hero,.sw,.sr-now){box-shadow:
 /* 書体の決まり：題字と標語＝--f-big ／ 見出し・名前＝--f-hd（太いゴシック） ／ 読む文字＝--f-body ／ 数字＝--f-num。これ以外は使わない */
 /* 下のメニューの影は、iPhoneで画面の端に切れ目が出ない長さにする */
 html:not([data-theme="minecraft"]) .page-nav{box-shadow:0 2px 7px rgba(6,14,36,.32);}
-html.uni #page-top:not(.has-games) #eventCard{position:relative;margin-top:-1px;}
+/* 大会要綱・寄付のボタンは、試合中もいつも日時のすぐ下（速報の上） */
+html.uni #page-top #eventCard,html.uni #page-top.has-games #eventCard{order:1;position:relative;margin-top:-1px;margin-bottom:2.2rem;padding-top:12px;padding-bottom:20px;} html.uni #page-top.has-games :is(.hero-when,.hero-count){margin-bottom:0;}
+html.uni[data-theme="minecraft"] #page-top #eventCard{padding-top:20px;}
 /* ---------- 協賛への感謝：上の帯は金色に光らせ、トップの特別協賛は一段広い舞台で見せる ---------- */
 html.uni .sp-top{min-height:92px;padding:11px 14px;color:var(--nv);border-bottom:4px solid var(--nv);background:repeating-conic-gradient(from 4deg at 12% 50%,rgba(255,255,255,.5) 0 7deg,transparent 7deg 15deg),linear-gradient(100deg,#fff3b0 0%,#ffdf3d 45%,#ffc21a 100%);}
 html.uni .sp-top::after{display:block;} html.uni .sp-in{position:relative;z-index:1;}
