@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=13"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=14"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1430,9 +1430,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .game-top{order:7;display:block;width:100%;margin:-1.4rem 0 2.4rem;padding:2px 6px 0;border:none;background:none;color:#16264a;font-family:var(--f-body);text-align:left;cursor:pointer;} .gt-h{display:flex;align-items:baseline;justify-content:space-between;padding:4px 0 5px;font-size:14.5px;font-weight:700;color:#1a3260;} .gt-h em{font-style:normal;font-size:13.5px;color:#c4166c;text-decoration:underline;text-underline-offset:3px;} .gt-r{display:flex;align-items:center;gap:11px;padding:7px 0;border-top:1px solid var(--line);} .gt-r i{flex:0 0 27px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--f-num);font-style:normal;font-weight:700;font-size:15px;} .gt-r.t1 i{background:#ffd95a;color:#3b2400;} .gt-r.t2 i{background:#cfd8e6;color:#22304f;} .gt-r.t3 i{background:#d99559;color:#2d1500;} .gt-r b{flex:1;min-width:0;font-size:15.5px;overflow-wrap:anywhere;} .gt-r strong{font-family:var(--f-num);font-size:19px;} .gt-r small{margin-left:3px;font-family:var(--f-body);font-size:12px;} .bg-back{position:sticky;bottom:0;} [data-theme="minecraft"] .game-top{padding:8px 12px;background:#eef1e6;border:3px solid #2b2b2b;margin-top:-1rem;}
 .gr{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #dfe4ee;} .gr i{flex:0 0 28px;font-family:var(--f-num);font-style:normal;font-size:17px;text-align:center;} .gr span{flex:1;min-width:0;} .gr b{display:block;font-size:15.5px;overflow-wrap:anywhere;} .gr small{font-size:12.5px;color:#58637c;} .gr button{min-height:40px;padding:0 10px;border:1px solid #b9c3d8;border-radius:8px;background:#fff;color:#1a3260;font-size:13.5px;cursor:pointer;} .gr .del{border-color:#e6a9b6;color:#b3203f;}
 /* 日本語の折り返し（jpWrap とセット）。行の長さもそろえる */
-.jp{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;} .ph-lead,.empty-note,.empty-note.jp,.cs-msg,.cheer-msg,.sm-m,.dn-lead,.sw-msg span,.sponsor-msg,.st-msg,.st-name,.tk p,.if-v,.tl b,.tl span,.lk-n,.notice-box li,.bl{text-wrap:balance;} .bl{display:block;}
+.jp{word-break:keep-all;overflow-wrap:anywhere;} .empty-note,.sw-msg span,.tk p,.bl{text-wrap:balance;} .bl{display:block;} .jt{white-space:nowrap;}
+.pt{list-style:none;margin:18px 0 0;padding:0;} .pt li{position:relative;padding:9px 0 9px 1.2em;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.6;color:#33405c;} .pt li::before{content:'';position:absolute;left:2px;top:1.35em;width:7px;height:7px;border-radius:50%;background:#d61f77;}
 .ru .ev dt{flex-basis:9.4em;} .dash-label{white-space:nowrap;letter-spacing:0;} .empty-note{line-height:1.85;}
-.notice-box ul{list-style:none;margin:0;padding:0;} .notice-box li{position:relative;margin:0;padding:3px 0 3px 1.1em;font-size:14px;line-height:1.7;color:#5a4a10;} .notice-box li::before{content:'';position:absolute;left:2px;top:1.02em;width:6px;height:6px;border-radius:50%;background:#d9a63a;} .notice-box a{display:inline-block;color:#1a3260;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.notice-box ul{list-style:none;margin:0;padding:0;} .notice-box li{position:relative;margin:0;padding:3px 0 3px 1.1em;font-size:14px;line-height:1.7;color:#5a4a10;} .notice-box li::before{content:'';position:absolute;left:2px;top:1.02em;width:6px;height:6px;border-radius:50%;background:#d9a63a;} .notice-box a{color:#1a3260;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
 </style>
 </head>
 <body>
@@ -1596,14 +1597,14 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div id="cheerDeadlineNotice" style="display:none;" class="deadline-notice"></div>
       <div id="cheerFormFields">
         <div class="notice-box" style="margin-bottom:.6rem;">
-          <ul><li>運営が確認してから載せます。内容によっては、載せない場合があります。</li><li>この端末から、確認や削除ができます。<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿を見る</a></li></ul>
+          <ul><li>運営が確認してから載せます</li><li>内容によっては、載せないことがあります</li><li>投稿の確認と削除は、<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿</a>から</li></ul>
         </div>
         <div class="fr" style="flex-direction:column;gap:6px;">
           <select id="cheerTeam" style="width:100%;font-size:14px;padding:8px;border:1px solid #ddd;border-radius:8px;" onchange="updateCheerPlayerList()">
             <option value="">① チームを選んでください</option>
           </select>
           <select id="cheerPlayer" style="width:100%;font-size:14px;padding:8px;border:1px solid #ddd;border-radius:8px;" disabled>
-            <option value="_team_">② チーム全体へ送る（選手個人へ送る場合は選択）</option>
+            <option value="_team_">② チーム全体へ（選手も選べます）</option>
           </select>
           <div id="cheerNoPlayerMsg" style="display:none;font-size:12px;color:#c00;padding:4px 0;">選手データが未登録です。管理者にお問い合わせください。</div>
         </div>
@@ -1662,7 +1663,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     <div id="photoPeriodNotice" style="display:none;" class="notice-box">⏰ フォトベスト9の受付期間外です。</div>
     <div id="photoFormFields">
       <div class="notice-box" style="margin-bottom:.6rem;">
-        <ul><li>運営が確認してから載せます。個人情報などが写った写真は、載せない場合があります。</li><li>選手を選ぶと名前も出ます。出したくないときは、チームだけ選んでください。</li><li>この端末から、確認や削除ができます。<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿を見る</a></li></ul>
+        <ul><li>運営が確認してから載せます</li><li>個人情報が写ると、載せないことがあります</li><li>選手を選ぶと、名前も出ます</li><li>投稿の確認と削除は、<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿</a>から</li></ul>
       </div>
       <div class="fr">
         <select id="submitCat"></select>
@@ -1672,7 +1673,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
           <option value="">① 対象チームを選んでください</option>
         </select>
         <select id="photoPlayer" style="width:100%;font-size:14px;padding:8px;border:1px solid #ddd;border-radius:8px;" disabled>
-          <option value="_team_">② チーム全体（選手個人を指定する場合は選択）</option>
+          <option value="_team_">② チーム全体（選手も選べます）</option>
         </select>
         <div id="photoNoPlayerMsg" style="display:none;font-size:12px;color:#c00;padding:4px 0;">選手データが未登録です。管理者にお問い合わせください。</div>
       </div>
@@ -4491,7 +4492,7 @@ function renderBest9Grid(){
   // 写真がまだ1枚も無いときは、空の枠を9つ並べずに案内だけを出す
   const noPhotos=realTop3.length===0&&awardCards.every(c=>c.isDummy);
   const moreBtn=document.getElementById('photoMoreBtn'); if(moreBtn) moreBtn.style.display=noPhotos?'none':'';
-  if(noPhotos){ el.innerHTML='<div class="empty-note"><span class="bl">写真を募集しています。</span><span class="bl">投稿された写真から、9枚のベストショットを選びます。</span></div>'; return; }
+  if(noPhotos){ el.innerHTML='<div class="empty-note"><span class="bl">写真を募集しています。</span><span class="bl">投稿写真から、ベスト9を選びます。</span></div>'; return; }
 
   // 描画
   el.innerHTML='';
@@ -4592,14 +4593,21 @@ function jpPhrases(t){
 }
 function jpWrap(root){
   if(!JP_SEG||!root) return;
-  const skip='script,style,select,textarea,svg,canvas,.sp-top,.cs-none,wbr,[data-nojp]';
+  const skip='script,style,select,textarea,svg,canvas,.sp-top,wbr,.jt,[data-nojp]', head='button,h1,h2,h3,h4,.sl,.cs-msg,.dash-label';
   if(root.nodeType===1&&root.closest(skip)) return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; if(root.nodeType===3) list.push(root); else while(w.nextNode()) list.push(w.currentNode);
   list.forEach(n=>{
     const p=n.parentElement; if(!p||n.data.length<6||!/[぀-ヿ一-鿿]/.test(n.data)||p.closest(skip)) return;
-    if(!p.classList.contains('jp')) p.classList.add('jp');
-    if((n.previousSibling&&n.previousSibling.nodeName==='WBR')||(n.nextSibling&&n.nextSibling.nodeName==='WBR')) return; // 処理済み
+    const nx=n.nextSibling, pv=n.previousSibling;
+    if((pv&&pv.nodeName==='WBR')||(nx&&(nx.nodeName==='WBR'||(nx.classList&&nx.classList.contains('jt'))))) return; // 処理済み
+    const cs=getComputedStyle(p); if(/flex|grid/.test(cs.display)) return; // 横並びの枠では、文を分けると別々の部品になってしまう
+    const byPhrase=p.closest(head)||/center/.test(cs.textAlign);
+    if(byPhrase&&!p.classList.contains('jp')) p.classList.add('jp');
     const ph=jpPhrases(n.data); if(ph.length<2) return;
+    if(!byPhrase){
+      let t=ph.pop(); while(t.trim().length<4&&ph.length>1) t=ph.pop()+t; if(t.length>9) return;
+      const e=document.createElement('j-t'); e.className='jt'; e.textContent=t; const h=document.createTextNode(ph.join('')); n.replaceWith(h,e); return;
+    }
     const f=document.createDocumentFragment(); ph.forEach((x,i)=>{ if(i) f.appendChild(document.createElement('wbr')); f.appendChild(document.createTextNode(x)); }); n.replaceWith(f);
   });
 }
@@ -5437,7 +5445,7 @@ async function submitEntry(){
 
     // フォームリセット
     if(photoTeamEl){ photoTeamEl.value=''; }
-    if(photoPlayerEl){ photoPlayerEl.innerHTML='<option value="_team_">② チーム全体（選手個人を指定する場合は選択）</option>'; photoPlayerEl.disabled=true; }
+    if(photoPlayerEl){ photoPlayerEl.innerHTML='<option value="_team_">② チーム全体（選手も選べます）</option>'; photoPlayerEl.disabled=true; }
     document.getElementById('submitTitle').value='';
     document.getElementById('submitName').value='';
     fileInput.value='';
@@ -5465,7 +5473,7 @@ function updateCheerPlayerList(){
   const playerSel=document.getElementById('cheerPlayer');
   const noMsg=document.getElementById('cheerNoPlayerMsg');
   const teamName=teamSel.value;
-  playerSel.innerHTML='<option value="_team_">② チーム全体へ送る（選手個人へ送る場合は選択）</option>';
+  playerSel.innerHTML='<option value="_team_">② チーム全体へ（選手も選べます）</option>';
   noMsg.style.display='none';
   if(!teamName){ playerSel.disabled=true; return; }
   // チームが選ばれたら「チーム全体」のままでもOK → 有効化
@@ -5506,7 +5514,7 @@ function updatePhotoPlayerList(){
   const playerSel=document.getElementById('photoPlayer');
   const noMsg=document.getElementById('photoNoPlayerMsg');
   const teamName=teamSel.value;
-  playerSel.innerHTML='<option value="_team_">② チーム全体（選手個人を指定する場合は選択）</option>';
+  playerSel.innerHTML='<option value="_team_">② チーム全体（選手も選べます）</option>';
   noMsg.style.display='none';
   if(!teamName){ playerSel.disabled=true; return; }
   playerSel.disabled=false;
@@ -9592,7 +9600,7 @@ const spGrades=()=>[6,5,4,3,2,1,0].filter(g=>g>0||SPEED.some(r=>Number(r.grade)=
 // 順位表のページ
 function renderSpeedPage(){
   const el=document.getElementById('speedPageBody'); if(!el) return;
-  if(!spOpen()){ el.innerHTML='<div class="sw"><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-msg" role="status"><b>準備中</b><span>大会当日、測ったその場で<br>速報と順位をお届けします</span></div></div><p class="sr-lead" style="margin-top:16px;">球速とスイング速度を測り、学年ごとに順位を付けます。球速とスイングそれぞれ、各学年の1位に記念品を贈ります。何度か挑戦した人は、一番良い記録が残ります。</p>'; return; }
+  if(!spOpen()){ el.innerHTML='<div class="sw"><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-row"><i></i><i></i><i></i></div><div class="sw-msg" role="status"><b>準備中</b><span>大会当日、測ったその場で<br>速報と順位をお届けします</span></div></div><ul class="pt"><li>球速とスイングの速さを測ります</li><li>種目と学年ごとに、1位に記念品を贈ります</li><li>何度挑戦しても、一番良い記録が残ります</li></ul>'; return; }
   const grades=spGrades();
   let body='';
   if(_spFind){
