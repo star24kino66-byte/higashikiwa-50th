@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>創立５０周年記念大会</title>
+<title>創立50周年記念大会</title>
 <!-- OGPタグ：SNS・LINE等でリンクを共有した際のプレビュー表示用。
      クローラーはJSを実行しないため、この静的な値がそのまま表示される。
      管理画面で大会名・ロゴを変更した場合は、ここも合わせて更新して再デプロイが必要。 -->
-<meta property="og:title" content="創立５０周年記念大会">
-<meta property="og:description" content="地域とともに歩んだ５０年。その感謝を、この一球に。">
+<meta property="og:title" content="創立50周年記念大会">
+<meta property="og:description" content="地域とともに歩んだ50年。その感謝を、この一球に。">
 <meta property="og:image" content="https://star24kino66-byte.github.io/higashikiwa-50th/img/ogp-v3.jpg">
 <meta property="og:type" content="website">
 <!-- Supabase SDK -->
@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=12"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=13"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1429,6 +1429,10 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
 .bg-list{list-style:none;margin:.8rem 0 .5rem;padding:0;text-align:left;} .bg-list li{display:flex;align-items:center;gap:11px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14);} .bg-list i{flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--f-num);font-style:normal;font-weight:700;font-size:16px;} .bg-list .t1 i{background:#ffd95a;color:#3b2400;} .bg-list .t2 i{background:#cfd8e6;color:#22304f;} .bg-list .t3 i{background:#d99559;color:#2d1500;} .bg-list span{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;} .bg-list span small{display:block;font-size:11.5px;font-weight:500;color:#c9d3ea;} .bg-list b{font-family:var(--f-num);font-size:21px;color:#ffd95a;} .bg-list .me{border-radius:9px;background:rgba(224,36,127,.42);} .bg-list .gap{justify-content:center;border:none;}
 .game-top{order:7;display:block;width:100%;margin:-1.4rem 0 2.4rem;padding:2px 6px 0;border:none;background:none;color:#16264a;font-family:var(--f-body);text-align:left;cursor:pointer;} .gt-h{display:flex;align-items:baseline;justify-content:space-between;padding:4px 0 5px;font-size:14.5px;font-weight:700;color:#1a3260;} .gt-h em{font-style:normal;font-size:13.5px;color:#c4166c;text-decoration:underline;text-underline-offset:3px;} .gt-r{display:flex;align-items:center;gap:11px;padding:7px 0;border-top:1px solid var(--line);} .gt-r i{flex:0 0 27px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--f-num);font-style:normal;font-weight:700;font-size:15px;} .gt-r.t1 i{background:#ffd95a;color:#3b2400;} .gt-r.t2 i{background:#cfd8e6;color:#22304f;} .gt-r.t3 i{background:#d99559;color:#2d1500;} .gt-r b{flex:1;min-width:0;font-size:15.5px;overflow-wrap:anywhere;} .gt-r strong{font-family:var(--f-num);font-size:19px;} .gt-r small{margin-left:3px;font-family:var(--f-body);font-size:12px;} .bg-back{position:sticky;bottom:0;} [data-theme="minecraft"] .game-top{padding:8px 12px;background:#eef1e6;border:3px solid #2b2b2b;margin-top:-1rem;}
 .gr{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #dfe4ee;} .gr i{flex:0 0 28px;font-family:var(--f-num);font-style:normal;font-size:17px;text-align:center;} .gr span{flex:1;min-width:0;} .gr b{display:block;font-size:15.5px;overflow-wrap:anywhere;} .gr small{font-size:12.5px;color:#58637c;} .gr button{min-height:40px;padding:0 10px;border:1px solid #b9c3d8;border-radius:8px;background:#fff;color:#1a3260;font-size:13.5px;cursor:pointer;} .gr .del{border-color:#e6a9b6;color:#b3203f;}
+/* 日本語の折り返し（jpWrap とセット）。行の長さもそろえる */
+.jp{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;} .ph-lead,.empty-note,.empty-note.jp,.cs-msg,.cheer-msg,.sm-m,.dn-lead,.sw-msg span,.sponsor-msg,.st-msg,.st-name,.tk p,.if-v,.tl b,.tl span,.lk-n,.notice-box li,.bl{text-wrap:balance;} .bl{display:block;}
+.ru .ev dt{flex-basis:9.4em;} .dash-label{white-space:nowrap;letter-spacing:0;} .empty-note{line-height:1.85;}
+.notice-box ul{list-style:none;margin:0;padding:0;} .notice-box li{position:relative;margin:0;padding:3px 0 3px 1.1em;font-size:14px;line-height:1.7;color:#5a4a10;} .notice-box li::before{content:'';position:absolute;left:2px;top:1.02em;width:6px;height:6px;border-radius:50%;background:#d9a63a;} .notice-box a{display:inline-block;color:#1a3260;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
 </style>
 </head>
 <body>
@@ -1592,8 +1596,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
       <div id="cheerDeadlineNotice" style="display:none;" class="deadline-notice"></div>
       <div id="cheerFormFields">
         <div class="notice-box" style="margin-bottom:.6rem;">
-          ✅ 投稿いただいたメッセージは<b>承認後</b>に掲載します。内容によっては掲載を見送る場合があります。<br>
-          <span style="color:#666;">📱 投稿はこの端末からいつでも確認・削除できます（<a href="javascript:void(0)" onclick="openModal('myposts')" style="color:#1a3260;font-weight:700;text-decoration:underline;">マイ投稿を見る</a>）。</span>
+          <ul><li>運営が確認してから載せます。内容によっては、載せない場合があります。</li><li>この端末から、確認や削除ができます。<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿を見る</a></li></ul>
         </div>
         <div class="fr" style="flex-direction:column;gap:6px;">
           <select id="cheerTeam" style="width:100%;font-size:14px;padding:8px;border:1px solid #ddd;border-radius:8px;" onchange="updateCheerPlayerList()">
@@ -1659,9 +1662,7 @@ button.sponsor-card{display:flex;align-items:center;gap:14px;width:100%;max-widt
     <div id="photoPeriodNotice" style="display:none;" class="notice-box">⏰ フォトベスト9の受付期間外です。</div>
     <div id="photoFormFields">
       <div class="notice-box" style="margin-bottom:.6rem;">
-        ✅ 投稿写真は<b>承認後</b>に掲載します。個人情報が写り込んでいるもの・不適切なものは掲載を見送る場合があります。<br>
-        <span style="color:#666;">📝 個人を特定されたくない場合は、対象チームのみを選択してください（選手個人を指定すると選手名も表示されます）。</span><br>
-        <span style="color:#666;">📱 投稿はこの端末からいつでも確認・削除できます（<a href="javascript:void(0)" onclick="openModal('myposts')" style="color:#1a3260;font-weight:700;text-decoration:underline;">マイ投稿を見る</a>）。</span>
+        <ul><li>運営が確認してから載せます。個人情報などが写った写真は、載せない場合があります。</li><li>選手を選ぶと名前も出ます。出したくないときは、チームだけ選んでください。</li><li>この端末から、確認や削除ができます。<a href="javascript:void(0)" onclick="openModal('myposts')">マイ投稿を見る</a></li></ul>
       </div>
       <div class="fr">
         <select id="submitCat"></select>
@@ -4490,7 +4491,7 @@ function renderBest9Grid(){
   // 写真がまだ1枚も無いときは、空の枠を9つ並べずに案内だけを出す
   const noPhotos=realTop3.length===0&&awardCards.every(c=>c.isDummy);
   const moreBtn=document.getElementById('photoMoreBtn'); if(moreBtn) moreBtn.style.display=noPhotos?'none':'';
-  if(noPhotos){ el.innerHTML='<div class="empty-note">写真を募集しています。<br>投稿された写真から、9枚のベストショットを選びます。</div>'; return; }
+  if(noPhotos){ el.innerHTML='<div class="empty-note"><span class="bl">写真を募集しています。</span><span class="bl">投稿された写真から、9枚のベストショットを選びます。</span></div>'; return; }
 
   // 描画
   el.innerHTML='';
@@ -4567,7 +4568,48 @@ async function tl(tab,i){
   if(p._id){ addLikedId(p._id); const {error}=await sb.rpc('increment_likes',{row_id:p._id}); if(error) console.warn('いいね保存エラー:',error.message); }
 }
 function swTab(el,tab){document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('on'));el.classList.add('on');ct=tab;rp();}
+/* ---------- 日本語の折り返し ----------
+   スマホは単語の途中でも折り返すため、「選びま／す。」のような半端な行ができる。
+   文節の切れ目に <wbr>（ここで折り返してよい印）を入れ、それ以外では折り返さないようにする。あとから表示される文にも自動で効く */
+const JP_SEG=(()=>{ try{ return new Intl.Segmenter('ja',{granularity:'word'}); }catch(e){ return null; } })();
+function jpPhrases(t){
+  const kind=c=>/[\p{sc=Han}々〆]/u.test(c)?'k':/[ァ-ヺー]/.test(c)?'t':/[ぁ-ゖ]/.test(c)?'h':/[A-Za-z0-9]/.test(c)?'n':'o', out=[]; let cur='', last='';
+  const push=()=>{ if(cur) out.push(cur); cur=''; };
+  for(const {segment:w} of JP_SEG.segment(t)){
+    const a=kind(w[0]), z=cur?kind(cur[cur.length-1]):'', len=[...cur].length;
+    if(cur){
+      if(/[、。！？!?…）」』】]$/.test(cur)&&!/^[、。！？!?…）」』】ー]/.test(w)) push();           // 句読点・とじかっこの後
+      else if(/^[（「『【]/.test(w)) push();                                                   // かっこの前
+      else if(/[（「『【・／]$/.test(cur)){ if(/[・／]$/.test(cur)&&len>=5) push(); }
+      else if(z==='h'&&(a==='k'||a==='t'||a==='n')){ if(!/^([おご]|[こそあど]の)$/.test(last)&&!/^[数様人賞社者的中後前間側用]$/.test(w)) push(); }         // ひらがな → 漢字・カタカナ・数字
+      else if(len>=6&&((a==='k'&&z!=='n')||(a==='t'&&z!=='t'))&&w.length>1) push();             // 漢字やカタカナが長く続くとき
+      else if(len>=6&&a==='t'&&z==='t'&&w.length>=3) push();
+      else if(len>=7&&a==='h'&&z==='h'&&w.length>=3&&!/^(ます|まし|ません|です|でした|ください|から|ため|こと|ところ|くださ)/.test(w)) push(); // ひらがなが長く続くとき
+    }
+    cur+=w; last=w;
+  }
+  push(); return out;
+}
+function jpWrap(root){
+  if(!JP_SEG||!root) return;
+  const skip='script,style,select,textarea,svg,canvas,.sp-top,.cs-none,wbr,[data-nojp]';
+  if(root.nodeType===1&&root.closest(skip)) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; if(root.nodeType===3) list.push(root); else while(w.nextNode()) list.push(w.currentNode);
+  list.forEach(n=>{
+    const p=n.parentElement; if(!p||n.data.length<6||!/[぀-ヿ一-鿿]/.test(n.data)||p.closest(skip)) return;
+    if(!p.classList.contains('jp')) p.classList.add('jp');
+    if((n.previousSibling&&n.previousSibling.nodeName==='WBR')||(n.nextSibling&&n.nextSibling.nodeName==='WBR')) return; // 処理済み
+    const ph=jpPhrases(n.data); if(ph.length<2) return;
+    const f=document.createDocumentFragment(); ph.forEach((x,i)=>{ if(i) f.appendChild(document.createElement('wbr')); f.appendChild(document.createTextNode(x)); }); n.replaceWith(f);
+  });
+}
+function startJpWrap(){
+  if(!JP_SEG) return; jpWrap(document.body);
+  const ob=new MutationObserver(ms=>{ const s=new Set(); ms.forEach(m=>m.addedNodes.forEach(n=>{ if((n.nodeType===1&&n.nodeName!=='WBR')||n.nodeType===3) s.add(n); })); s.forEach(n=>{ if(n.isConnected) jpWrap(n); }); ob.takeRecords(); });
+  ob.observe(document.body,{childList:true,subtree:true});
+}
 // 初期化はすべてのJS定義完了後（DOMContentLoaded）に実行
+document.addEventListener('DOMContentLoaded',startJpWrap);
 document.addEventListener('DOMContentLoaded', function(){
   initPhotoPublicUI();
   rp();
