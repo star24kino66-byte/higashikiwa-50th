@@ -15,8 +15,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -215,6 +213,15 @@ function extFromBlob(blob){
 // 通信タイムアウト対策：Supabaseの呼び出しが一定時間で応答しない場合に
 // 「保存できたか分からない」状態を防ぐためのラッパー。
 // 使い方：await withTimeout(sb.from('photos').update(...), 8000)
+// 運営者だけが使う大きな部品（Excel・ZIP）は、使うときに初めて読み込む。来場者の通信量を減らすため
+const LIB_URL={XLSX:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',JSZip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'}, _libWait={};
+async function needLib(name){
+  if(window[name]) return true;
+  _libWait[name]=_libWait[name]||new Promise((ok,ng)=>{ const e=document.createElement('script'); e.src=LIB_URL[name]; e.onload=ok; e.onerror=()=>{ e.remove(); ng(new Error('load')); }; document.head.appendChild(e); });
+  try{ await _libWait[name]; }catch(e){ delete _libWait[name]; }
+  if(!window[name]){ alert('必要な部品を読み込めませんでした。電波を確かめて、もう一度押してください。'); return false; }
+  return true;
+}
 function withTimeout(promiseLike, ms=8000){
   ms = ms || 8000;
   return new Promise((resolve,reject)=>{
@@ -4268,7 +4275,8 @@ function buildRosterLinkUrl(token){
 }
 
 // 選手名簿：Excelテンプレート（サンプル）ダウンロード
-function downloadTeamsRosterTemplate(){
+async function downloadTeamsRosterTemplate(){
+  if(!await needLib('XLSX')) return;
   const aoa=[
     ['東岐波クラブ','山田太郎','鈴木次郎','自チーム'],
     ['1','6年','田中一郎','右投右打','投手','プロ野球選手','◎',''],
@@ -4284,6 +4292,7 @@ function downloadTeamsRosterTemplate(){
 }
 // 選手名簿：現在の登録データをExcelでダウンロード（ID未設定の選手にはこの時点で発番・保存してから出力）
 async function downloadTeamsRosterCurrent(){
+  if(!await needLib('XLSX')) return;
   let changed=false;
   const teams=(TEAMS_ROSTER||[]).map(t=>({
     ...t,
@@ -4346,7 +4355,7 @@ async function fetchWithRetry(url,retries=2){
 // ファイル名は「③ 写真の一括登録」のファイル名マッチング（先頭の背番号で照合）と同じ規則にしてあるので、
 // このZIPを解凍してそのまま再登録に使える（バックアップ兼リストア用データ）。
 async function downloadRosterPhotosZip(){
-  if(typeof JSZip==='undefined'){ alert('ZIP機能の読み込みに失敗しました。ページを再読み込みしてからもう一度お試しください。'); return; }
+  if(!await needLib('JSZip')) return;
   const teams=(TEAMS_ROSTER||[]).filter(t=>(t.roster&&t.roster.length>0)||t.teamPhotoUrl);
   if(teams.length===0){ alert('バックアップ対象の選手データがありません。'); return; }
 
@@ -4443,7 +4452,8 @@ async function saveTournamentInfo(items){
   TOURNAMENT_INFO=items;
 }
 // 大会要綱：Excelテンプレート（サンプル）ダウンロード
-function downloadInfoTemplate(){
+async function downloadInfoTemplate(){
+  if(!await needLib('XLSX')) return;
   const aoa=[
     ['項目名','内容'],
     ['大会名','東岐波クラブ創立50周年記念大会'],
@@ -4463,7 +4473,8 @@ function downloadInfoTemplate(){
   XLSX.writeFile(wb,'大会要綱_テンプレート.xlsx');
 }
 // 大会要綱：現在の登録データをExcelでダウンロード
-function downloadInfoCurrent(){
+async function downloadInfoCurrent(){
+  if(!await needLib('XLSX')) return;
   const items=getDisplayTournamentInfo();
   const aoa=[['項目名','内容'],...items.map(it=>[it.key,it.val])];
   const ws=XLSX.utils.aoa_to_sheet(aoa);
@@ -7044,7 +7055,8 @@ function cancelEditDonor(){
   document.getElementById('donorSubmitBtn').textContent='登録する';
   document.getElementById('donorCancelBtn').style.display='none';
 }
-function downloadDonorsExcel(){
+async function downloadDonorsExcel(){
+  if(!await needLib('XLSX')) return;
   if(DONORS_EXTRA.length===0){ alert('登録された寄付はまだありません'); return; }
   const aoa=[['登録日','区分','名前・企業名','金額（円）','メッセージ']];
   DONORS_EXTRA.forEach(d=>aoa.push([new Date(d.createdAt).toLocaleDateString('ja-JP'), d.type==='donor'?'個人':'団体', d.name, d.amount||0, d.note||'']));
@@ -7211,6 +7223,7 @@ function updateDashboard(){
   setDash('dashPhotoLikesVal', likeCount);
 
   // アクセス数（Supabase access_logから取得）
+  if(Date.now()-(window._acAt||0)<60000) return; window._acAt=Date.now();
   sb.from('access_log').select('id',{count:'exact',head:true})
     .then(({count})=>{
       setDash('dashAccessVal', count||0);
@@ -7467,6 +7480,13 @@ function renderAlbumAdmin(){
   const _schedulePhotosSync=_makeBurstSync(async()=>{
     await loadPhotosFromSupabase(); _refreshPublic(); renderAdminCounts(); renderAdminAll();
   });
+  const _adminOpen=()=>{ const a=document.getElementById('adminMainView'); return !!a&&a.style.display!=='none'; };
+  const _likesRedraw=_makeBurstSync(async()=>{ mergeApprovedPhotos(); rp(ct); updateDashboard(); if(currentModalType==='photo') renderPhotoModalList(true); });
+  function _likesOnly(n){
+    const a=n&&n.status==='approved'&&approvedPhotosExtra.find(p=>p._id===n.id); if(!a) return false;
+    if(a.cat!==n.cat||a.n!==n.title||a.author!==n.author||a.team!==n.team||a.player!==n.player||a.thumb!==(resolveMediaUrl(n.image_url)||'📷')||a.thumbSmall!==(n.thumb_url?resolveMediaUrl(n.thumb_url):null)) return false;
+    if(a.l!==(n.likes||0)){ a.l=Math.max(a.l,n.likes||0); _likesRedraw(); } return true;
+  }
   const _scheduleDonorsSync=_makeBurstSync(async()=>{
     await loadDonorsFromSupabase(); rebuildDonorRows(); rebuildSponsorRow(); animateMeter(); renderDonationAdmin(); updateDashboard();
   });
@@ -7550,12 +7570,14 @@ function renderAlbumAdmin(){
   try{
     sb.channel('realtime-all')
       .on('postgres_changes',{event:'*',schema:'public',table:'messages'}, payload=>{
-        _scheduleMessagesSync();
+        // 承認待ちの投稿は来場者の画面には出ないので、一覧を取り直すのは運営者の画面だけ
+        if(!(payload.eventType==='INSERT'&&payload.new&&payload.new.status==='pending'&&!_adminOpen())) _scheduleMessagesSync();
         if(payload.eventType==='INSERT') notifyOnInsert('応援メッセージ','💬')();
         if(payload.eventType==='UPDATE') notifyOnApprove('💬 応援メッセージが')(payload);
       })
       .on('postgres_changes',{event:'*',schema:'public',table:'photos'}, payload=>{
-        _schedulePhotosSync();
+        if(payload.eventType==='UPDATE'&&_likesOnly(payload.new)) return;
+        if(!(payload.eventType==='INSERT'&&payload.new&&payload.new.status==='pending'&&!_adminOpen())) _schedulePhotosSync();
         if(payload.eventType==='INSERT') notifyOnInsert('写真','📷')();
         if(payload.eventType==='UPDATE') notifyOnApprove('📷 写真が')(payload);
       })
@@ -7583,14 +7605,23 @@ function renderAlbumAdmin(){
       });
   }catch(e){ console.warn('Realtime初期化失敗、ポーリングに切替:', e); updateRealtimeBadge('CHANNEL_ERROR'); }
 
-  // フォールバック：Realtimeが繋がっていない場合は10秒ポーリング
-  setInterval(async()=>{
-    if(_realtimeOk) return;
-    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadCommentsFromSupabase(true), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
-    checkPeriods();
-    _refreshPublic(); _refreshAdmin();
-    renderAllTeamViews();
-  }, 10000);
+  // 自動更新がつながらないときの代わり。変わりやすいものだけこまめに、ほかは間をあけて取りに行く
+  // （大会当日に人が集中しても通信量が膨らまないように。画面を閉じている間は止める）
+  let _lastFull=Date.now(), _pollN=0;
+  const _loadLive=()=>Promise.all([loadGamesFromSupabase(), loadCommentsFromSupabase(true)]);
+  async function _loadAll(){
+    _lastFull=Date.now();
+    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadCommentsFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
+    checkPeriods(); _refreshPublic(); renderAllTeamViews(); if(_adminOpen()) _refreshAdmin();
+  }
+  async function _pollOnce(){
+    if(_realtimeOk||document.hidden) return; _pollN++;
+    try{
+      if(_pollN%12===0||(_adminOpen()&&_pollN%2===0)) await _loadAll();
+      else{ await _loadLive(); if(_pollN%4===0) await Promise.all([loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadSpeedFromSupabase()]); }
+    }catch(e){ console.warn('定期更新に失敗（次回やり直します）:',e); }
+  }
+  (function loop(){ setTimeout(async()=>{ await _pollOnce(); loop(); },13000+Math.random()*4000); })(); // 全員が同時に取りに行かないよう、間隔を少しずらす
 
   // 【2026/7/17 追加】管理画面を開いている間だけの安全網ポーリング（20秒間隔）。
   // Realtimeが「接続中(🟢)」に見えていても通知が届かないケースが確認されたため、
@@ -7610,19 +7641,15 @@ function renderAlbumAdmin(){
 
   // 画面復帰時（アプリ切り替え・画面ロック解除など）は、ポーリングの最大10秒待ちを待たずに
   // その場で最新データを取り直す。管理画面を開いている場合は管理側の表示も更新する。
-  async function forceRefreshAll(reason){
-    try{
-      await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadCommentsFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
-      checkPeriods();
-      _refreshPublic();
-      renderAllTeamViews();
-      const adminMain=document.getElementById('adminMainView');
-      if(adminMain && adminMain.style.display!=='none'){ _refreshAdmin(); }
-    }catch(e){ console.warn('再取得に失敗:', e); }
+  // 3分以内に全部取ったばかりなら、試合と実況だけにする
+  async function forceRefreshAll(){
+    try{ if(Date.now()-_lastFull>180000||_adminOpen()) await _loadAll(); else await _loadLive(); }catch(e){ console.warn('再取得に失敗:', e); }
   }
+  let _hidAt=0;
   document.addEventListener('visibilitychange', ()=>{
-    if(document.visibilityState!=='visible') return;
-    forceRefreshAll('visibilitychange');
+    if(document.visibilityState!=='visible'){ _hidAt=Date.now(); return; }
+    if(Date.now()-_hidAt<5000&&_realtimeOk) return; // 一瞬の切り替えでは取り直さない
+    forceRefreshAll();
   });
 })();
 
@@ -7931,9 +7958,10 @@ function readWorkbookRows(file){
       return;
     }
     const reader=new FileReader();
-    reader.onload=e=>{
+    reader.onload=async e=>{
       try{
         if(isExcel){
+          if(!await needLib('XLSX')){ reject(new Error('Excelを読む部品を読み込めませんでした。もう一度お試しください。')); return; }
           const wb=XLSX.read(e.target.result,{type:'array'});
           const sheet=wb.Sheets[wb.SheetNames[0]];
           if(!sheet){ reject(new Error('シートが見つかりません。Excelファイルの中身をご確認ください。')); return; }
@@ -10197,7 +10225,8 @@ async function saveSpeedStatus(v){
   if(error){ alert('変更できませんでした。電波とログインを確認して、もう一度お試しください。'); renderSpeedAdmin(); return; }
   SPEED_STATUS=v; renderSpeedAll();
 }
-function downloadSpeedExcel(){
+async function downloadSpeedExcel(){
+  if(!await needLib('XLSX')) return;
   if(!SPEED.length){ alert('記録はまだありません'); return; }
   const nm=r=>r.real_name?r.real_name+'（サイトでは匿名）':r.name, wb=XLSX.utils.book_new(), add=(a,n,w)=>{ const s=XLSX.utils.aoa_to_sheet(a); s['!cols']=w.map(x=>({wch:x})); XLSX.utils.book_append_sheet(wb,s,n); };
   ['pitch','swing'].forEach(k=>add([['学年','順位','名前','チーム',SP_KIND[k]+'（km/h）'],...spGrades().flatMap(g=>speedRank(k,g).map(x=>[spGradeLabel(g),x.rank,nm(x.r),x.r.team||'',x.v]))],SP_KIND[k]+'の順位',[8,6,24,22,14]));
