@@ -48,9 +48,11 @@
   const all=[], G1=(blk,id,round,A,B,at,dur,inn,tie)=>{ let p; do{ p=play(inn,tie); }while((HOST(A)&&tot(p.a)<=tot(p.b))||(HOST(B)&&tot(p.b)<=tot(p.a))); const h=p.a.length+p.b.filter(x=>x!=='×').length; const g={blk,id,round,A,B,at,p,h,step:dur/(Math.max(h,inn*2)+1)*(.74+gr()*.26)}; g.end=at+g.step*h+1; g.winner=p.win?B:A; all.push(g); return g; };
   const GB=[]; for(let i=0;i<5;i++){ const t=AT.slice(i*4,i*4+4), k='da'+i; const x=G1(k,'m1_0','準決勝',t[0],t[1],0,90,6), y=G1(k,'m1_1','準決勝',t[2],t[3],110,90,6), z=G1(k,'m2_0','決勝',x.winner,y.winner,220,90,6); GB.push({id:k,name:'A級 第'+(i+1)+'ブロック',format:'knockout',sort_order:i,x,y,z}); }
   const SL=[[0,160,0,80,160],[0,160,80,240,80]]; // C級3面で組んだ、1-2・2-3・3-4・4-5・5-1の開始
+  // 試合の番号は、始まる順（同じ時刻なら左から）
+  const ORD=SL.map(a=>{ const o=a.map((t,j)=>[t,j]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]), n=[]; o.forEach((x,k)=>{ n[x[1]]=k+1; }); return n; }), hm=t=>Math.floor((570+t)/60)+':'+String((570+t)%60).padStart(2,'0');
   [0,1].forEach(i=>{ const t=CT.slice(i*5,i*5+5), k='dc'+i, z=all.length;
     // 1位が1チームに決まるまで（東岐波のいるパートは東岐波が1位になるまで）作り直す
-    for(;;){ all.length=z; t.forEach((n,j)=>G1(k,'lk_'+j,(j+1)+'試合目',n,t[(j+1)%5],SL[i][j],60,5,true));
+    for(;;){ all.length=z; t.forEach((n,j)=>G1(k,'lk_'+j,ORD[i][j]+'試合目',n,t[(j+1)%5],SL[i][j],60,5,true));
       const st=t.map(n=>{ let q=0; all.slice(z).forEach(g=>{ const d=(tot(g.p.a)-tot(g.p.b))*(g.A===n?1:g.B===n?-1:0); if(g.A===n||g.B===n) q+=(d>0?3:d?0:1)*1000+d; }); return [n,q]; }).sort((x,y)=>y[1]-x[1]);
       if(st[0][1]>st[1][1]&&(!t.some(HOST)||HOST(st[0][0]))) break; } GB.push({id:k,name:'C級 第'+(i+1)+'パート',format:'league',sort_order:5+i,t}); });
   const PH=[['0','試合前',-15],['1','第1試合',36],['2','第2試合',150],['3','決勝',262],['4','タイブレーク',(g=>g?g.at+g.step*12.2:262)(all.find(g=>g.id==='m2_0'&&g.p.tb))],['9','全試合終了',400]], ph=PH.find(x=>x[0]===P.get('g'))||PH[1]; let now=ph[2];
@@ -60,12 +62,12 @@
   function commentsAt(){ return all.filter(g=>now>=g.at).flatMap((g,gi)=>{ const mk=(k,inning,msg)=>({id:'demo_'+g.blk+g.id+'_'+k,game_id:'demo_'+g.blk+g.id,inning,msg,created_at:new Date(Date.UTC(2027,9,10,0,30)+(g.at+g.step*k)*60000).toISOString()}), out=[mk(0,'1回表','試合開始！')];
     const done=now>=g.end, n=done?g.h:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); for(let k=0;k<n;k++){ const s=k%2, i=Math.floor(k/2), v=Number((s?g.p.b:g.p.a)[i])||0, a=SAY[Math.min(v,4)]; out.push(mk(k+1,(i+1)+'回'+(s?'裏':'表'),(v?(s?g.B:g.A)+'、':'')+a[(k*3+gi)%a.length])); }
     if(done) out.push(mk(g.h+.5,'試合終了','ゲームセット！両チームに大きな拍手を')); return out; }); }
-  function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5]}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
+  function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5],no:ORD[b.id==='dc1'?1:0][j],time:hm(SL[b.id==='dc1'?1:0][j])}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
   const clock=()=>{ const m=Math.min(570+Math.floor(now),570+310); return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
   // 大会要綱：役員打合せ（1/23）の資料にある案。決まるまでは見本だけに出す
   const INFO=[['大会名','東岐波クラブ 創立50周年記念大会'],['開催日','2027年10月10日（日）'],['会場','東部グラウンド'],['参加チーム数','A級20・C級10'],['参加費','1チーム 8,000円'],['主催','東岐波少年野球クラブ'],['表彰','ブロック・パートごとに優勝チームへ盾を贈ります'],
     ['当日：7:45〜8:15','受付'],['当日：8:15','監督会議'],['当日：8:30','代表者対決（遠投・塁間走）\n開会式の代わりに行います'],['当日：9:30','始球式・第1試合開始\nスピードコンテストもここから始まります'],['当日：14:30','C級 全試合終了'],['当日：14:40','A級 全試合終了'],['当日：14:50','表彰・片付け'],
-    ['試合時刻A級：準決勝 1','9:30〜11:00'],['試合時刻A級：準決勝 2','11:20〜12:50'],['試合時刻A級：決勝','13:10〜14:40'],['試合時刻C級：1回目','9:30〜10:30'],['試合時刻C級：2回目','10:50〜11:50'],['試合時刻C級：3回目','12:10〜13:10'],['試合時刻C級：4回目','13:30〜14:30'],
+    ['試合時刻A級：準決勝 1','9:30〜11:00'],['試合時刻A級：準決勝 2','11:20〜12:50'],['試合時刻A級：決勝','13:10〜14:40'],['試合時刻C級：第1パート(1)(2) 第2パート(1)','9:30〜10:30'],['試合時刻C級：第1パート(3) 第2パート(2)(3)','10:50〜11:50'],['試合時刻C級：第1パート(4)(5) 第2パート(4)','12:10〜13:10'],['試合時刻C級：第2パート(5)','13:30〜14:30'],
     ['催し：遠投','各チームの代表選手が、投げた距離を競います'],['催し：塁間走','各チームの代表選手が、塁の間を走る速さを競います。遠投とは別の選手でもかまいません'],['催し：始球式','各ブロック・パートの第1試合の前に行います'],['催し：スピードコンテスト','球速とスイングの速さを測ります。それぞれ学年ごとに順位を付け、1位に記念品を贈ります'],
     ['A級ルール：試合方式','4チームのトーナメント（5ブロック）'],['A級ルール：試合時間','90分'],['A級ルール：同点のとき','次の回からタイブレークで決めます。無死一・二塁から始めます'],['A級ルール：コールド','ドカベン香川杯に準じます'],['A級ルール：主審','協議会の審判が担当します'],
     ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差で決めます'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
