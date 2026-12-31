@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=14"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=15"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1619,6 +1619,14 @@ html.uni .sp-face{border-radius:0;border:none;box-shadow:0 0 0 3px var(--nv);} h
 .pop-name{font-family:var(--f-hd);font-size:24px;font-weight:900;line-height:1.4;color:var(--nv);} .pop-contact{margin-top:2px;font-size:15px;font-weight:700;color:#4a5670;}
 .pop-msg{margin:16px 0 4px;padding:0 14px 18px;background:var(--ylb);color:var(--nv);} .pop-msg b{display:inline-block;margin-bottom:12px;padding:3px 14px;background:var(--nv);color:#fff;font-size:13px;font-weight:700;} .pop-msg div{font-size:19px;font-weight:900;line-height:1.7;}
 html.uni .pop .st-link{min-height:54px;border-radius:0;background:var(--pk);font-size:17px;font-weight:900;}
+/* ---------- 実況 ---------- */
+html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;font-weight:700;line-height:22px;white-space:nowrap;}
+.lv-j.new{background:var(--pk) !important;} .lv-j.new,.cm li.new{animation:cmIn .5s ease;} @keyframes cmIn{from{opacity:0;transform:translateY(-8px);}} @media(prefers-reduced-motion:reduce){.lv-j.new,.cm li.new{animation:none;}}
+.cm{margin-top:10px;padding:10px 12px 12px;background:var(--sbp);color:var(--sbd);} .cm-h{display:inline-block;padding:0 10px;background:var(--sbd);color:#fff;font-size:13.5px;line-height:23px;} .cm ol{list-style:none;margin:4px 0 0;padding:0;} .cm li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.16);font-size:16px;font-weight:700;line-height:1.5;} .cm li:last-child{border-bottom:none;} .cm li small{flex:0 0 64px;font-size:13.5px;line-height:1.45;padding-top:2px;} .cm li time{display:block;font-family:var(--f-num);font-weight:500;} .cm li span{flex:1;min-width:0;overflow-wrap:anywhere;} .cm>button{width:100%;min-height:46px;margin-top:6px;border:2px solid var(--sbd);background:#fff;color:var(--sbd);font:700 15px var(--f-body);cursor:pointer;}
+.cma select,.cma textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b9c2d6;border-radius:8px;background:#fff;color:#16264a;font-size:16px;font-family:inherit;} .cma textarea{resize:none;line-height:1.5;} .cma-now{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0;font-size:15px;font-weight:700;color:#16264a;} .cma-now b{padding:2px 10px;background:#11503a;color:#fff;}
+.cma-w{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;} .cma-w button{min-height:42px;padding:0 12px;border:1px solid #b9c2d6;border-radius:8px;background:#fff;color:#16264a;font:700 15px inherit;font-family:inherit;cursor:pointer;} #cmTeams button{background:#e2f0e9;border-color:#7fb59d;} .cma-n{margin:3px 0 8px;text-align:right;font-size:13px;color:#58637c;} #cmStatus{min-height:22px;margin-top:8px;font-size:15px;font-weight:700;color:#11503a;} .cma p{margin:4px 0 12px;font-size:13.5px;line-height:1.7;color:#42506d;} .cma-s{width:100%;min-height:48px;border:2px solid #11503a;border-radius:10px;background:#fff;color:#11503a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;}
+#cmList{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto;} #cmList li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #dfe4ee;font-size:15px;line-height:1.5;color:#16264a;} #cmList li span{flex:1;min-width:0;overflow-wrap:anywhere;} #cmList small{display:block;font-size:12.5px;color:#58637c;} #cmList button{flex:none;min-width:58px;min-height:42px;border:1px solid #c9a0a0;border-radius:8px;background:#fff;color:#a01c1c;font-size:14px;font-family:inherit;cursor:pointer;} #cmList .none{color:#58637c;}
+[data-cheer]{cursor:pointer;} .pop-msg.solo{padding-top:18px;} .pop-from{margin-top:12px;font-size:16px;font-weight:700;color:var(--nv);text-align:right;}
 </style>
 </head>
 <body>
@@ -2386,6 +2394,25 @@ html.uni .pop .st-link{min-height:54px;border-radius:0;background:var(--pk);font
     </div>
     <div class="admin-section" id="gameAdmin">
 
+      <!-- 実況 -->
+      <div class="admin-form-card cma">
+        <div class="admin-form-title">実況を入れる</div>
+        <select id="cmGame" onchange="cmPick()" aria-label="実況する試合"></select>
+        <div id="cmBox" style="display:none;">
+          <div class="cma-now" id="cmNow"></div>
+          <div class="cma-w" id="cmTeams"></div>
+          <div class="cma-w"><button type="button" onclick="cmAdd('ヒット！')">ヒット！</button><button type="button" onclick="cmAdd('二塁打！')">二塁打！</button><button type="button" onclick="cmAdd('三塁打！')">三塁打！</button><button type="button" onclick="cmAdd('ホームラン！')">ホームラン！</button><button type="button" onclick="cmAdd('タイムリー！')">タイムリー！</button><button type="button" onclick="cmAdd('四球')">四球</button><button type="button" onclick="cmAdd('盗塁成功！')">盗塁成功！</button><button type="button" onclick="cmAdd('三振！')">三振！</button><button type="button" onclick="cmAdd('ファインプレー！')">ファインプレー！</button><button type="button" onclick="cmAdd('チェンジ')">チェンジ</button><button type="button" onclick="cmAdd('試合開始！')">試合開始！</button><button type="button" onclick="cmAdd('ゲームセット！')">ゲームセット！</button></div>
+          <textarea id="cmMsg" rows="2" maxlength="60" oninput="cmCount()" placeholder="例：5番、レフト前ヒット！" aria-label="実況の文"></textarea>
+          <div class="cma-n" id="cmLeft">あと60文字</div>
+          <button type="button" class="ubtn" id="cmSend" onclick="sendComment()">実況を出す</button>
+          <div id="cmStatus" role="status"></div>
+          <p>押すとすぐに全員の画面に出ます。回は点数から自動で付くので、攻撃が終わったら先に点数を入れてください。相手チームの選手は、名前ではなく背番号や打順でお願いします。</p>
+          <button type="button" class="cma-s" onclick="cmScore()">この試合の点数を入れる</button>
+          <div class="admin-form-title" style="margin-top:18px;">出した実況</div>
+          <ul id="cmList"></ul>
+        </div>
+      </div>
+
       <!-- 試合追加フォーム -->
       <div class="admin-form-card">
         <div class="admin-form-title" id="gameFormTitle">➕ 試合結果を入力</div>
@@ -3113,6 +3140,69 @@ async function loadGamesFromSupabase(){
     renderLatestScoreboard();
     renderAllTournamentBlocks();
   } catch(e){ console.error('loadGames例外:',e); }
+}
+
+/* ---------- 実況：1行ずつ保存し、届いた1件だけを足す（全件の取り直しはしない） ---------- */
+let COMMENTS=[], _cmOpen=new Set();
+function setComments(list){ COMMENTS=list.sort((a,b)=>a.created_at<b.created_at?-1:a.created_at>b.created_at?1:0); renderLatestScoreboard(); }
+async function loadCommentsFromSupabase(recent){
+  try{
+    const n=recent===true?40:1000, {data,error}=await sb.from('game_comments').select('*').order('created_at',{ascending:false}).limit(n);
+    if(error){ console.error('実況の読み込みエラー:',error.message); return; }
+    const got=data||[], from=got.length>=n?got.reduce((m,c)=>c.created_at<m?c.created_at:m,got[0].created_at):'';
+    setComments((from?COMMENTS.filter(c=>c.created_at<from):[]).concat(got));
+  }catch(e){ console.error('実況の読み込み例外:',e); }
+}
+function onCommentEvent(p){
+  const n=p.new, id=(p.old&&p.old.id)||(n&&n.id); if(!id) return;
+  const rest=COMMENTS.filter(c=>c.id!==id); setComments(p.eventType==='DELETE'?rest:rest.concat(n));
+}
+const gameComments=id=>COMMENTS.filter(c=>c.game_id===id);
+const cmTime=c=>{ const d=new Date(c.created_at); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); };
+const cmFresh=c=>{ const d=Date.now()-new Date(c.created_at); return d>-2000&&d<8000; };
+// 対戦表の画面：新しい順。はじめは3行、押すと全部
+function commentListHtml(g,one){
+  const a=gameComments(g.id).reverse(); if(!a.length) return '';
+  const all=one||_cmOpen.has(g.id), id=esc(g.id);
+  return `<div class="cm"><b class="cm-h">実況</b><ol>${(all?a:a.slice(0,3)).map(c=>`<li class="${cmFresh(c)?'new':''}"><small>${esc(c.inning)}<time>${cmTime(c)}</time></small><span>${esc(c.msg)}</span></li>`).join('')}</ol>${!one&&a.length>3?`<button type="button" data-g="${id}" onclick="toggleComments(this.dataset.g)">${all?'新しい3つだけにする':`実況をすべて見る（${a.length}）`}</button>`:''}</div>`;
+}
+function toggleComments(id){ _cmOpen.has(id)?_cmOpen.delete(id):_cmOpen.add(id); if(currentModalType==='games') renderGamesModalList(); }
+/* 実況の入力（運営者） */
+function cmGame(){ return GAMES.find(g=>g.id===document.getElementById('cmGame').value)||null; }
+function renderCommentAdmin(){
+  const sel=document.getElementById('cmGame'); if(!sel) return;
+  let saved=''; try{ saved=localStorage.getItem('hk_cm_game')||''; }catch(e){}
+  const live=GAMES.filter(g=>g.status==='live'), done=GAMES.filter(g=>g.status!=='live').reverse(), cur=sel.value||saved;
+  const op=g=>{ const b=BLOCKS.find(x=>x.id===g.block_id); return `<option value="${esc(g.id)}">${esc((b?b.name+' ':'')+g.round+'：'+g.teamA+' 対 '+g.teamB)}</option>`; };
+  sel.innerHTML=`<option value="">${GAMES.length?'試合を選んでください':'先に下で試合を登録してください'}</option>`+(live.length?`<optgroup label="試合中">${live.map(op).join('')}</optgroup>`:'')+(done.length?`<optgroup label="終わった試合">${done.map(op).join('')}</optgroup>`:'');
+  sel.value=GAMES.some(g=>g.id===cur)?cur:live.length===1?live[0].id:'';
+  const g=cmGame(), box=document.getElementById('cmBox'); box.style.display=g?'':'none'; if(!g) return;
+  const t=gameSides(g), w=gameNow(g);
+  document.getElementById('cmNow').innerHTML=`<b>${gameInning(g)}</b><span>${t.map(x=>esc(x.name)+' '+x.sum).join('　')}</span>`;
+  document.getElementById('cmTeams').innerHTML=(w&&w.side?[t[1],t[0]]:t).map(x=>`<button type="button" data-w="${esc(x.name)}、" onclick="cmAdd(this.dataset.w)">${esc(x.name)}</button>`).join('');
+  document.getElementById('cmList').innerHTML=gameComments(g.id).reverse().map(c=>`<li><span><small>${esc(c.inning)} ${cmTime(c)}</small>${esc(c.msg)}</span><button type="button" data-c="${esc(c.id)}" onclick="deleteComment(this.dataset.c)">消す</button></li>`).join('')||'<li class="none">まだありません</li>';
+}
+function cmPick(){ try{ localStorage.setItem('hk_cm_game',document.getElementById('cmGame').value); }catch(e){} document.getElementById('cmStatus').textContent=''; renderCommentAdmin(); }
+function cmAdd(w){ const i=document.getElementById('cmMsg'); i.value=(i.value+w).slice(0,60); cmCount(); }
+function cmCount(){ document.getElementById('cmLeft').textContent='あと'+(60-document.getElementById('cmMsg').value.length)+'文字'; }
+function cmScore(){ const g=cmGame(); if(g) setGameFormMode('edit',g); }
+function newUuid(){ const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-'); }
+async function sendComment(){
+  const g=cmGame(), i=document.getElementById('cmMsg'), msg=i.value.replace(/\s+/g,' ').trim(), st=document.getElementById('cmStatus'), btn=document.getElementById('cmSend');
+  if(!g||btn.disabled) return; if(!msg){ st.textContent='ひとこと入れてください。'; return; }
+  btn.disabled=true; st.textContent='送っています…'; let error=null;
+  const row={id:newUuid(),game_id:g.id,inning:gameInning(g),msg};
+  try{ ({error}=await withTimeout(sb.from('game_comments').insert(row),10000)); }catch(e){ error=e; }
+  btn.disabled=false;
+  if(error){ console.error('実況の保存エラー:',error); st.textContent='送れませんでした。文は残っています。電波を確かめて、もう一度押してください。'; return; }
+  i.value=''; cmCount(); st.textContent='出しました。';
+  onCommentEvent({eventType:'INSERT',new:{...row,created_at:new Date().toISOString()}});
+}
+async function deleteComment(id){
+  if(!confirm('この実況を消しますか？')) return;
+  const {error}=await sb.from('game_comments').delete().eq('id',id);
+  if(error){ alert('消せませんでした。もう一度お試しください。'); return; }
+  onCommentEvent({eventType:'DELETE',old:{id}});
 }
 
 async function loadBlocksFromSupabase(){
@@ -4566,7 +4656,7 @@ function animateMeter(){
 const CHEERS=[];
 function _makeCheerCard(c){
   const card=document.createElement('div');
-  card.className='cheer-card';
+  card.className='cheer-card'; card.dataset.cheer=c._id;
   card.innerHTML=`<div class="cheer-to">${msgLabel(c.seqNo)?`<span class="row-no">${msgLabel(c.seqNo)}</span>`:''}<span class="cheer-team">${esc(c.team)}</span><span class="cheer-name">${c.name==='（チーム全体）'?'チームのみんな':esc(c.name)+' さん'}</span></div><div class="cheer-msg">${esc(c.msg)}</div><div class="cheer-from">${esc(c.from)}より</div>`;
   return card;
 }
@@ -4842,7 +4932,7 @@ function renderSupporterMsgs(){
   el.style.display=list.length?'':'none'; const go=document.getElementById('toSupporterMsgs'); if(go) go.style.display=list.length?'':'none';
   if(!list.length){ el.innerHTML=''; return; }
   const row=d=>{ const c=d.type==='sponsor', t=c?tierOf(d):'', body=`${c?`<span class="sm-l">${d.logo?`<img src="${esc(resolveMediaUrl(d.logo))}" alt="" decoding="async" loading="lazy">`:esc(String(d.name).trim().charAt(0).toUpperCase())}</span>`:`<span class="sm-l p">${icon('heart')}</span>`}<span class="sm-n">${t==='special'?'<em>特別協賛</em>':''}${esc(d.name)}</span><span class="sm-m">${msgLines(d.note)}</span>`;
-    return c?`<button type="button" class="sm" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${body}</button>`:`<div class="sm">${body}</div>`; };
+    return c?`<button type="button" class="sm" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${body}</button>`:`<button type="button" class="sm" data-sp="${esc(d.id)}" onclick="openDonorMsg(this.dataset.sp)">${body}</button>`; };
   // 1度に3件ずつ、横に自動で入れ替える（何社に増えてもページの長さは同じ）。特別協賛は最初のまま、ほかは開くたびに始まりを変えて公平にする
   if(_smShift===null) _smShift=Math.random();
   const sp=list.filter(d=>d.type==='sponsor'&&tierOf(d)==='special'), ot=list.filter(d=>!sp.includes(d)), k=Math.floor(_smShift*ot.length), order=list.length>N?[...sp,...ot.slice(k),...ot.slice(0,k)]:list;
@@ -4921,6 +5011,22 @@ function openSponsorModal(id){
   document.getElementById('modalList').innerHTML=spPopHtml(d);
   document.getElementById('modalOverlay').classList.add('open'); document.querySelector('#modalOverlay .modal-box').scrollTop=0;
 }
+// 応援メッセージ・寄付者のひとことを押したときの小窓
+function openPop(title,html){
+  currentModalType=null; document.getElementById('modalTitle').textContent=title; document.getElementById('modalList').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('open'); document.querySelector('#modalOverlay .modal-box').scrollTop=0;
+}
+function openCheer(id){
+  const c=CHEERS.find(x=>x._id===id); if(!c) return;
+  const all=c.name==='（チーム全体）', pl=all?null:TEAMS_ROSTER.flatMap(t=>(t.roster||[]).map(p=>({t:t.name,p}))).find(x=>c.playerId?x.p.id===c.playerId:normalizeForMatch(x.t)===normalizeForMatch(c.team)&&normalizeForMatch(x.p.name)===normalizeForMatch(c.name)), ph=pl&&pl.p.photoUrl;
+  openPop('応援メッセージ',`<div class="pop">${ph?`<div class="pop-pics"><img class="pop-pic" src="${esc(resolveMediaUrl(ph))}" alt="${esc(c.name)}" decoding="async"></div>`:''}<div class="pop-contact">${esc(c.team)}</div><div class="pop-name">${all?'チームのみんなへ':esc(c.name)+' さんへ'}</div><div class="pop-msg solo"><div>${msgLines(c.msg)}</div></div><div class="pop-from">${esc(c.from)}より</div></div>`);
+}
+function openDonorMsg(id){
+  const d=DONORS_EXTRA.find(x=>x.id===id); if(!d) return;
+  openPop('寄付者から',`<div class="pop"><div class="pop-name">${esc(d.name)}</div><div class="pop-msg"><b>応援メッセージ</b><div>${msgLines(d.note)}</div></div></div>`);
+}
+document.addEventListener('click',e=>{ const x=e.target.closest&&e.target.closest('[data-cheer]'); if(x) openCheer(x.dataset.cheer); });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-cheer][role=button]')) openCheer(e.target.dataset.cheer); });
 function onSpBannerTap(){ if(_spCurrentId) openSponsorModal(_spCurrentId); else { switchPageByName('donation'); } }
 function startSpBanner(){
   if(!FEATURES.donation) return;
@@ -5196,6 +5302,8 @@ function openModal(type){
     renderPhotoModalList();
   } else if(type==='games'){
     renderGamesModalList();
+  } else if(type==='game'){
+    renderGameModal();
   } else if(type==='myposts'){
     renderMyPostsModal();
   }
@@ -5270,7 +5378,7 @@ function renderGamesModalList(){
   if(block) html+=block.format==='league'?renderLeagueStandings(block,false):knockoutView(block);
   const order=block?blockMatches(block).map(m=>m.id):[], games=(block?GAMES.filter(g=>g.block_id===block.id):GAMES).slice();
   games.sort((a,b)=>(a.status==='live'?0:1)-(b.status==='live'?0:1)||order.indexOf(a.match_id)-order.indexOf(b.match_id));
-  if(games.length) html+='<h3 class="gm-h">回ごとの得点</h3>'+games.map(gameBoardHtml).join('');
+  if(games.length) html+='<h3 class="gm-h">回ごとの得点</h3>'+games.map(g=>gameBoardHtml(g)).join('');
   else html+='<p class="gm-none">試合が始まると、ここに回ごとの得点が出ます</p>';
   el.innerHTML=html; games.forEach(g=>markGameViewed(g.id));
 }
@@ -6788,6 +6896,7 @@ function renderCheerStar(){
   el.style.display='';
   if(!document.getElementById('page-cheer').classList.contains('on')) return;
   const n=CHEERS.length, c=CHEERS[n-1-(_csIdx%n)];
+  el.dataset.cheer=c._id; el.tabIndex=0; el.setAttribute('role','button');
   el.innerHTML=`<div class="cs-in"><div class="cs-to">${esc(c.team)}${c.name==='（チーム全体）'?'のみんなへ':'　'+esc(c.name)+' さんへ'}</div><p class="cs-msg${c.msg.length>26?' long':''}">${esc(c.msg)}</p><div class="cs-from">${esc(c.from)}より</div></div>`;
   if(n>1) _csTimer=setTimeout(()=>{ _csIdx++; renderCheerStar(); },6000);
 }
@@ -7219,6 +7328,7 @@ function renderAlbumAdmin(){
   await Promise.all([
     cheersReady,
     loadGamesFromSupabase(),
+    loadCommentsFromSupabase(),
     loadBlocksFromSupabase(),
     loadGameTop(),
     loadSettingsFromSupabase(),
@@ -7391,6 +7501,7 @@ function renderAlbumAdmin(){
       })
       .on('postgres_changes',{event:'*',schema:'public',table:'donors'}, _scheduleDonorsSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'games'}, _scheduleGamesSync)
+      .on('postgres_changes',{event:'*',schema:'public',table:'game_comments'}, onCommentEvent)
       .on('postgres_changes',{event:'*',schema:'public',table:'tournament_blocks'}, _scheduleBlocksSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'awards'}, _scheduleAwardsSync)
       .on('postgres_changes',{event:'*',schema:'public',table:'speed_records'}, _scheduleSpeedSync)
@@ -7415,7 +7526,7 @@ function renderAlbumAdmin(){
   // フォールバック：Realtimeが繋がっていない場合は10秒ポーリング
   setInterval(async()=>{
     if(_realtimeOk) return;
-    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
+    await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadCommentsFromSupabase(true), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
     checkPeriods();
     _refreshPublic(); _refreshAdmin();
     renderAllTeamViews();
@@ -7441,7 +7552,7 @@ function renderAlbumAdmin(){
   // その場で最新データを取り直す。管理画面を開いている場合は管理側の表示も更新する。
   async function forceRefreshAll(reason){
     try{
-      await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
+      await Promise.all([loadCheersFromSupabase(), loadPhotosFromSupabase(), loadDonorsFromSupabase(), loadGamesFromSupabase(), loadCommentsFromSupabase(), loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadTeamsFromSupabase(), loadRosterSubmissionsFromSupabase(), loadAwardsFromSupabase(), loadSpeedFromSupabase()]);
       checkPeriods();
       _refreshPublic();
       renderAllTeamViews();
@@ -8608,7 +8719,7 @@ function renderTeamPlayerCards(teamName){
     // 表示は1件のみ。2件以上ある場合はポップアップで全件表示するボタンを出す
     const msgsHtml=myMsgs.length>0
       ?`<div class="player-cheers">
-          <div class="player-cheer-item">${msgLabel(myMsgs[0].seqNo)?`<span class="row-no">${msgLabel(myMsgs[0].seqNo)}</span>`:''}<span class="player-cheer-msg">"${esc(myMsgs[0].msg)}"</span><span class="player-cheer-from">${esc(myMsgs[0].from)}より</span></div>
+          <div class="player-cheer-item" data-cheer="${esc(myMsgs[0]._id)}">${msgLabel(myMsgs[0].seqNo)?`<span class="row-no">${msgLabel(myMsgs[0].seqNo)}</span>`:''}<span class="player-cheer-msg">"${esc(myMsgs[0].msg)}"</span><span class="player-cheer-from">${esc(myMsgs[0].from)}より</span></div>
           ${myMsgs.length>1?`<button type="button" class="player-cheer-more" data-team="${esc(teamName)}" data-player="${esc(p.name)}" data-player-id="${esc(p.id||'')}" onclick="openPlayerCheersModal(this.dataset.team,this.dataset.player,this.dataset.playerId)">💬 応援メッセージ${myMsgs.length}件をすべて見る</button>`:''}
         </div>`
       :'';
@@ -8792,11 +8903,11 @@ function scoreRowHtml(g){
   const b=BLOCKS.find(x=>x.id===g.block_id), live=g.status==='live', up=_scUp[g.id], w=gameNow(g), t=gameSides(g), n=gameCols(g), tb=isTb(g,w?w.inn:n);
   const cols=Array.from({length:n},(_,i)=>i+1), hot=k=>up&&up.k===k&&up.until>Date.now();
   const row=(x,si)=>`<i class="nm${x.win?' win':''}${isHostTeam(x.name)?' host':''}">${esc(x.name)}</i>`+cols.map(c=>{ const v=x.inn[c-1], on=w&&w.side===si&&w.inn===c, u=hot(x.k)&&c===x.inn.length; return `<span class="${on?'now':u?'up':v>0?'pt':''}">${v==null?'':v}</span>`; }).join('')+`<strong class="${x.win?'win':''}${hot(x.k)?' up':''}">${x.sum}</strong>`;
-  const label=`${b?b.name:''} ${g.round} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}`;
-  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" onclick="openGames('${esc(g.block_id||'')}')"><span class="lv-m"><b>${esc(b?blockShort(b):'')}</b><span>${esc(g.round)}</span>${tb?'<span class="tb">タイブレーク</span>':''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
+  const cm=gameComments(g.id).pop(), label=`${b?b.name:''} ${g.round} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}${cm?' 実況 '+cm.msg:''}`;
+  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" data-g="${esc(g.id)}" onclick="openGame(this.dataset.g)"><span class="lv-m"><b>${esc(b?blockShort(b):'')}</b><span>${esc(g.round)}</span>${tb?'<span class="tb">タイブレーク</span>':''}${cm?`<span class="lv-j${cmFresh(cm)?' new':''}">実況</span>`:''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
 }
 function renderLatestScoreboard(){
-  updateTopLayout();
+  updateTopLayout(); if(document.getElementById('adminMainView')?.style.display!=='none') renderCommentAdmin();
   const el=document.getElementById('latestScoreboard'); if(!el) return;
   if(GAMES.length===0){ el.innerHTML=scoreWaitHtml(); _scPrev={}; return; }
   // 点が入った試合は、数秒だけ「+2」のように知らせる
@@ -8816,13 +8927,22 @@ function renderLatestScoreboard(){
     return (live.length?live:gs.slice(-1)).map(scoreRowHtml).join('');
   }).join('')+GAMES.filter(g=>!BLOCKS.some(b=>b.id===g.block_id)).slice(-3).map(scoreRowHtml).join('');
   el.innerHTML=html+(rows?`<div class="lv">${rows}</div>`:scoreWaitHtml());
-  if(currentModalType==='games') renderGamesModalList();
+  if(currentModalType==='games') renderGamesModalList(); else if(currentModalType==='game') renderGameModal();
+}
+// 試合を押したとき：その試合の得点と実況をまとめて見せる（開いている間も自動で変わる）
+let _gmGame='';
+function openGame(id){ _gmGame=id; openModal('game'); document.querySelector('#modalOverlay .modal-box').scrollTop=0; }
+function renderGameModal(){
+  const g=GAMES.find(x=>x.id===_gmGame), el=document.getElementById('modalList'); if(!g){ closeModal(); return; }
+  const b=BLOCKS.find(x=>x.id===g.block_id);
+  document.getElementById('modalTitle').textContent=b?b.name:'試合速報';
+  el.innerHTML=gameBoardHtml(g,true)+`<button type="button" class="more-btn" data-b="${esc(g.block_id||'')}" onclick="openGames(this.dataset.b)">対戦表とほかの試合を見る</button>`; markGameViewed(g.id);
 }
 // 回ごとの得点表
-function gameBoardHtml(g){
+function gameBoardHtml(g,one){
   const t=gameSides(g), n=gameCols(g), w=gameNow(g), live=!!w, cols=Array.from({length:n},(_,i)=>i+1);
   const row=(x,si)=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${cols.map(c=>{ const v=x.inn[c-1]; return `<td class="${w&&w.side===si&&w.inn===c?'now':v>0?'pt':''}">${v==null?'':v}</td>`; }).join('')}<td class="r">${x.sum}</td></tr>`;
-  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}</div>`;
+  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${esc(g.round)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${commentListHtml(g,one)}</div>`;
 }
 // 閲覧用のトーナメント表：下にチーム名（縦書き）、上に優勝。勝ち上がりは赤い太線
 function knockoutView(block){
@@ -9666,6 +9786,7 @@ async function deleteGame(id){
 
 /* -- 管理者画面：試合一覧 -- */
 function renderGameAdmin(){
+  renderCommentAdmin();
   const list=document.getElementById('gameAdminList');
   if(!list) return;
   if(GAMES.length===0){

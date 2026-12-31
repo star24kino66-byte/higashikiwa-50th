@@ -50,6 +50,11 @@
   [0,1].forEach(i=>{ const t=CT.slice(i*5,i*5+5), k='dc'+i; t.forEach((n,j)=>G1(k,'lk_'+j,(j+1)+'試合目',n,t[(j+1)%5],SL[i][j],60,5,true)); GB.push({id:k,name:'C級 第'+(i+1)+'パート',format:'league',sort_order:5+i,t}); });
   const PH=[['1','第1試合',36],['2','第2試合',150],['3','決勝',262],['4','タイブレーク',(g=>g?g.at+g.step*12.2:262)(all.find(g=>g.id==='m2_0'&&g.p.tb))],['9','全試合終了',400]], ph=PH.find(x=>x[0]===P.get('g'))||PH[0]; let now=ph[2];
   function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',tb_from:g.p.tb&&Math.floor(k/2)>=g.p.tb-1?g.p.tb:null,created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
+  // 実況：回ごとの得点に合わせた架空のひとこと
+  const SAY=[['三者凡退。テンポよくチェンジ','ランナーを出すも、0点におさえる','ファインプレーでピンチを切り抜けた！','三振！ナイスピッチング'],['タイムリーヒットで1点！','スクイズ成功！1点が入る','足でかせいで1点！'],['二塁打で2点！','2点タイムリー！ベンチが大盛り上がり'],['打線がつながって3点！','走者一掃の三塁打！3点が入る'],['満塁ホームラン！一気に4点！']];
+  function commentsAt(){ return all.filter(g=>now>=g.at).flatMap((g,gi)=>{ const mk=(k,inning,msg)=>({id:'demo_'+g.blk+g.id+'_'+k,game_id:'demo_'+g.blk+g.id,inning,msg,created_at:new Date(Date.UTC(2027,9,10,0,30)+(g.at+g.step*k)*60000).toISOString()}), out=[mk(0,'1回表','試合開始！')];
+    const done=now>=g.end, n=done?g.h:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); for(let k=0;k<n;k++){ const s=k%2, i=Math.floor(k/2), v=Number((s?g.p.b:g.p.a)[i])||0, a=SAY[Math.min(v,4)]; out.push(mk(k+1,(i+1)+'回'+(s?'裏':'表'),(v?(s?g.B:g.A)+'、':'')+a[(k*3+gi)%a.length])); }
+    if(done) out.push(mk(g.h+.5,'試合終了','ゲームセット！両チームに大きな拍手を')); return out; }); }
   function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5]}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
   const clock=()=>{ const m=Math.min(570+Math.floor(now),570+310); return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
   // 大会要綱：役員打合せ（1/23）の資料にある案。決まるまでは見本だけに出す
@@ -62,7 +67,7 @@
     ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：次の回に入らない時間','調整中'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
   const gscore=[['はると',2410,7,149],['さくら',1980,6,150],['',1720,6,141],['背番号10',1490,5,147],['OBおじさん',1210,5,138],['ゆい',960,4,126],['',740,3,133],['かんとく',520,2,118],['りお',310,1,109]].map((x,i)=>({id:'demo_g'+i,name:x[0],score:x[1],hr:x[2],max_m:x[3],created_at:day(i)}));
   for(let i=0;i<40;i++) gscore.push({id:'demo_h'+i,name:i%4===1?'':'みほん'+(i+1),score:300-i*6,hr:1,max_m:108,created_at:day(i%20)}); // 10位より下も見本で確かめられるように
-  const FAKE={game_scores:gscore,donors,photos,messages,speed_records:speed,games:gamesAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
+  const FAKE={game_scores:gscore,donors,photos,messages,speed_records:speed,games:gamesAt(),game_comments:commentsAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
   // どの順でつないでも最後に結果を返すだけの、読み取り専用の代用品
   function q(result){ const o=new Proxy({},{get(_,k){ if(k==='then') return (a,b)=>Promise.resolve(result).then(a,b); if(k==='catch'||k==='finally') return f=>Promise.resolve(result)[k](f); return ()=>o; }}); return o; }
   window.makeDemoClient=function(real){
@@ -93,7 +98,7 @@
     const b=document.createElement('div'); b.className='demo-bar';
     b.innerHTML='<b>見本</b><span>架空の内容です</span><label>速報<select data-k="g">'+PH.map(x=>'<option value="'+x[0]+'"'+(x===ph?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></label><i class="dm-t" style="font-style:normal" aria-label="見本の中の時刻">'+clock()+'</i>';
     // 実際の約36倍の速さで大会が進む（1秒で36秒分）
-    setInterval(()=>{ if(document.hidden||now>=312) return; now+=1.2; b.querySelector('.dm-t').textContent=clock(); const g=gamesAt(), t=blocksAt(), c=JSON.stringify(g)!==JSON.stringify(FAKE.games), d=JSON.stringify(t)!==JSON.stringify(FAKE.tournament_blocks); FAKE.games=g; FAKE.tournament_blocks=t; if(c&&typeof loadGamesFromSupabase==='function') loadGamesFromSupabase(); if(d) loadBlocksFromSupabase(); },2000);
+    setInterval(()=>{ if(document.hidden||now>=312) return; now+=1.2; b.querySelector('.dm-t').textContent=clock(); const g=gamesAt(), t=blocksAt(), c=JSON.stringify(g)!==JSON.stringify(FAKE.games), d=JSON.stringify(t)!==JSON.stringify(FAKE.tournament_blocks); FAKE.games=g; FAKE.game_comments=commentsAt(); FAKE.tournament_blocks=t; if(c&&typeof loadCommentsFromSupabase==='function') loadCommentsFromSupabase(); if(c&&typeof loadGamesFromSupabase==='function') loadGamesFromSupabase(); if(d) loadBlocksFromSupabase(); },2000);
     b.querySelectorAll('select').forEach(x=>x.onchange=()=>{ P.set(x.dataset.k,x.value); location.search=P.toString(); });
     let k=64; setInterval(()=>{ if(document.hidden||k>=110) return; speed.push(mkSpeed(k++,Date.now())); if(typeof loadSpeedFromSupabase==='function') loadSpeedFromSupabase(); },8000); // 速報が増えていく様子
     const acc=document.getElementById('adminLoginAcc');
