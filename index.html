@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=20"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=21"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -165,7 +165,7 @@ function storagePathFromUrl(url){
 // resolveMediaUrl：DBの値（パス or フルURL）→ 表示用のフルURLに変換。<img src>等は必ずこれを経由する。
 function resolveMediaUrl(value){
   if(!value) return value;
-  if(/^https?:\/\//.test(value)) return value; // 既存データ（フルURL）はそのまま
+  if(/^https?:\/\//.test(value)||(DEMO&&value.startsWith('data:image/'))) return value; // 既存データ（フルURL）はそのまま。見本の絵も
   return storageGetUrl(value); // 新データ（パスのみ）はURLを組み立てる
 }
 // toStoragePath：DBの値（パス or フルURL）→ Storage削除等に使うバケット内パスに変換。
