@@ -125,6 +125,8 @@
   const all=[], G1=(blk,id,round,A,B,at,dur,inn,tie)=>{ let p; do{ p=play(inn,tie); }while((HOST(A)&&tot(p.a)<=tot(p.b))||(HOST(B)&&tot(p.b)<=tot(p.a))); const h=p.a.length+p.b.filter(x=>x!=='×').length; const g={blk,id,round,A,B,at,p,h,step:dur/(Math.max(h,inn*2)+1)*(.74+gr()*.26)}; g.end=at+g.step*h+1; g.winner=p.win?B:A; all.push(g); return g; };
   const GB=[]; for(let i=0;i<5;i++){ const t=AT.slice(i*4,i*4+4), k='da'+i; const x=G1(k,'m1_0','準決勝',t[0],t[1],0,90,6), y=G1(k,'m1_1','準決勝',t[2],t[3],110,90,6), z=G1(k,'m2_0','決勝',x.winner,y.winner,220,90,6); GB.push({id:k,name:'A級 第'+(i+1)+'ブロック',format:'knockout',sort_order:i,x,y,z}); }
   const SL=[[0,160,0,80,160],[0,160,80,240,80]]; // C級3面で組んだ、1-2・2-3・3-4・4-5・5-1の開始
+  // 会場：A級はブロックごとに1面。C級は同じ時刻に重ならないように試合ごとに割り当てる
+  const AP=['No.3-1','No.3-2','No.4-1','No.4-2','No.5-1'], CP=[['No.1','No.1','No.2-1','No.1','No.2-1'],['No.2-2','No.2-2','No.2-1','No.2-2','No.2-2']];
   // 試合の番号は、始まる順（同じ時刻なら左から）
   const ORD=SL.map(a=>{ const o=a.map((t,j)=>[t,j]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]), n=[]; o.forEach((x,k)=>{ n[x[1]]=k+1; }); return n; }), hm=t=>Math.floor((570+t)/60)+':'+String((570+t)%60).padStart(2,'0');
   [0,1].forEach(i=>{ const t=CT.slice(i*5,i*5+5), k='dc'+i, z=all.length;
@@ -139,10 +141,10 @@
   function commentsAt(){ return all.filter(g=>now>=g.at).flatMap((g,gi)=>{ const mk=(k,inning,msg)=>({id:'demo_'+g.blk+g.id+'_'+k,game_id:'demo_'+g.blk+g.id,inning,msg,created_at:new Date(Date.UTC(2027,9,10,0,30)+(g.at+g.step*k)*60000).toISOString()}), out=[mk(0,'1回表','試合開始！')];
     const done=now>=g.end, n=done?g.h:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); for(let k=0;k<n;k++){ const s=k%2, i=Math.floor(k/2), v=Number((s?g.p.b:g.p.a)[i])||0, a=SAY[Math.min(v,4)]; out.push(mk(k+1,(i+1)+'回'+(s?'裏':'表'),(v?(s?g.B:g.A)+'、':'')+a[(k*3+gi)%a.length])); }
     if(done) out.push(mk(g.h+.5,'試合終了','ゲームセット！両チームに大きな拍手を')); return out; }); }
-  function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({id:'lk_'+j,top:n,bottom:b.t[(j+1)%5],no:ORD[b.id==='dc1'?1:0][j],time:hm(SL[b.id==='dc1'?1:0][j])}))}]:[{round:'準決勝',matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
+  function blocksAt(){ return GB.map(b=>({id:b.id,name:b.name,format:b.format,sort_order:b.sort_order,bracket:JSON.stringify(b.t?[{round:'パートリンク',link:true,matches:b.t.map((n,j)=>({place:CP[b.id==='dc1'?1:0][j],id:'lk_'+j,top:n,bottom:b.t[(j+1)%5],no:ORD[b.id==='dc1'?1:0][j],time:hm(SL[b.id==='dc1'?1:0][j])}))}]:[{round:'準決勝',place:AP[b.sort_order],matches:[{id:'m1_0',top:b.x.A,bottom:b.x.B},{id:'m1_1',top:b.y.A,bottom:b.y.B}]},{round:'決勝',matches:[{id:'m2_0',top:now>=b.x.end?b.x.winner:null,bottom:now>=b.y.end?b.y.winner:null}]}])})); }
   const clock=()=>{ const m=Math.min(570+Math.floor(now),570+310); return Math.floor(m/60)+':'+String(m%60).padStart(2,'0'); };
   // 大会要綱：役員打合せ（1/23）の資料にある案。決まるまでは見本だけに出す
-  const INFO=[['大会名','東岐波クラブ 創立50周年記念大会'],['開催日','2027年10月10日（日）'],['会場','東部グラウンド'],['参加チーム数','A級20・C級10'],['参加費','1チーム 8,000円'],['主催','東岐波少年野球クラブ'],['表彰','ブロック・パートごとに優勝チームへ盾を贈ります'],
+  const INFO=[['大会名','東岐波クラブ 創立50周年記念大会'],['開催日','2027年10月10日（日）'],['会場','東部グラウンド'],['グラウンド：A級','No.3-1、No.3-2、No.4-1、No.4-2、No.5-1'],['グラウンド：C級','No.1、No.2-1、No.2-2'],['グラウンド：特設ブース','No.5-2'],['参加チーム数','A級20・C級10'],['参加費','1チーム 8,000円'],['主催','東岐波少年野球クラブ'],['表彰','ブロック・パートごとに優勝チームへ盾を贈ります'],
     ['当日：7:45〜8:15','受付'],['当日：8:15','監督会議'],['当日：8:30','代表者対決（遠投・塁間走）\n開会式の代わりに行います'],['当日：9:30','始球式・第1試合開始\nスピードコンテストもここから始まります'],['当日：14:30','C級 全試合終了'],['当日：14:40','A級 全試合終了'],['当日：14:50','表彰・片付け'],
     ['試合時刻A級：準決勝 1','9:30〜11:00'],['試合時刻A級：準決勝 2','11:20〜12:50'],['試合時刻A級：決勝','13:10〜14:40'],['試合時刻C級：第1パート(1)(2) 第2パート(1)','9:30〜10:30'],['試合時刻C級：第1パート(3) 第2パート(2)(3)','10:50〜11:50'],['試合時刻C級：第1パート(4)(5) 第2パート(4)','12:10〜13:10'],['試合時刻C級：第2パート(5)','13:30〜14:30'],
     ['催し：遠投','各チームの代表選手が、投げた距離を競います'],['催し：塁間走','各チームの代表選手が、塁の間を走る速さを競います。遠投とは別の選手でもかまいません'],['催し：始球式','各ブロック・パートの第1試合の前に行います'],['催し：スピードコンテスト','球速とスイングの速さを測ります。それぞれ学年ごとに順位を付け、1位に記念品を贈ります'],

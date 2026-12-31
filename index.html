@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=23"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=24"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1645,6 +1645,10 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 .sr-view{display:flex;margin:0 0 14px;border-bottom:3px solid var(--sbd);} .sr-view button{flex:1;min-height:46px;border:none;background:none;color:var(--sbd);font:700 16px var(--f-body);cursor:pointer;} .sr-view button.on{background:var(--sbp);box-shadow:inset 0 -5px 0 var(--pk);font-weight:900;}
 .bk-t{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--sbd);font-weight:700;} .bk-t b{flex:none;padding:1px 11px;background:var(--pk);color:#fff;font-size:15px;} #infoBlocks .kv,#latestScoreboard .kv{padding-top:14px;}
 @media(max-width:350px){html.uni .lk-t tbody th{font-size:12px}html.uni .lk-t th,html.uni .lk-t td{padding-left:1px;padding-right:1px}}
+.pl{flex:none;display:inline-block;padding:1px 8px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1.45;white-space:nowrap;letter-spacing:.01em;} .bk-pl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:15px;color:var(--sbd,#16264a);} .bk-pl b{margin-right:3px;font-size:14px;} .bk-pl .pl{font-size:15px;} .gb-h .pl{color:#1a3260;} html.uni .lk>b small.pp{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.35;color:#42506d;letter-spacing:0;} .gdl dd{display:flex;flex-wrap:wrap;gap:6px;} .lmn{flex-wrap:nowrap;} @media(max-width:400px){.lv-m{gap:6px !important;} .lv-m .pl{padding:1px 5px;font-size:12.5px;}}
+.lv-m>*,.gb-h>*{flex:none;white-space:nowrap;} .gb-h{flex-wrap:wrap;row-gap:4px;} .gdl{margin-bottom:26px;}
+@media(max-width:460px){.lv-m.two{flex-wrap:wrap;row-gap:3px;} .lv-m.two em{order:1;} .lv-m.two::after{content:'';flex:0 0 100%;height:0;order:1;} .lv-m.two em~*,.lv-m.two :is(.pl,.tb,.lv-j){order:2;}}
+@media(max-width:360px){.lv-g:not(.champ) .lv-m{flex-wrap:wrap;row-gap:3px;} .lv-m em{order:1;} .lv-g:not(.champ) .lv-m::after{content:'';flex:0 0 100%;height:0;order:1;} .lv-m :is(.pl,.tb,.lv-j){order:2;}}
 </style>
 </head>
 <body>
@@ -8981,11 +8985,12 @@ function infoDayHtml(day,times,events){
 function renderTournamentInfo(items){
   const el=document.getElementById('tournamentInfoBody');
   if(!el) return;
-  const rest=[], tiles=[], rules=[], day=[], times=[], events=[]; let wide='';
+  const rest=[], tiles=[], rules=[], day=[], times=[], events=[], grounds=[]; let wide='';
   items.forEach(it=>{
     const k=String(it.key||''), v=String(it.val==null?'':it.val), head='<div class="if-k"><span aria-hidden="true">'+infoIcon(k)+'</span>'+esc(k)+'</div>';
     const nk=k.normalize('NFKC').replace(/~/g,'〜'), sp=nk.match(/^(当日|催し|試合時刻(.*?))\s*:\s*(.+)$/);
     if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
+    const gd=nk.match(/^グラウンド\s*:\s*(.+)$/); if(gd){ grounds.push([gd[1].trim(),v]); return; }
     const ru=k.normalize('NFKC').match(/^(.*?)ルール\s*[:\/]\s*(.+)$/); if(ru){ rules.push([ru[1].trim()||'共通',ru[2].trim(),v]); return; }
     if(k==='大会名') return; // 大会名はトップとページ上部で分かるため、一覧の最後にまとめる
     if(k==='開催日'){
@@ -8999,7 +9004,7 @@ function renderTournamentInfo(items){
   });
   if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
   const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
-  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+'<div id="infoBlocks" class="sc" style="display:none;"></div>'+infoDayHtml(day,times,events)+infoRulesHtml(rules);
+  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+(grounds.length?'<section class="ru"><div class="sl">グラウンドの割り当て</div><dl class="gdl">'+grounds.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+String(x[1]).split(/[、,]/).map(p=>p.trim()).filter(Boolean).map(placeTag).join('')+'</dd></div>').join('')+'</dl></section>':'')+'<div id="infoBlocks" class="sc" style="display:none;"></div>'+infoDayHtml(day,times,events)+infoRulesHtml(rules);
   renderInfoBlocks(true);
 }
 
@@ -9043,6 +9048,16 @@ function blockClasses(){ return [...new Set(BLOCKS.map(blockClass))].filter(Bool
 function blockRounds(b){ try{ return (typeof b.bracket==='string'?JSON.parse(b.bracket):b.bracket)||[]; }catch(e){ return []; } }
 function blockMatches(b){ return blockRounds(b).flatMap(x=>x.matches||[]); }
 const isLinkBlock=b=>!!(b&&b.format==='league'&&(blockRounds(b)[0]||{}).link);
+// 試合をするグラウンド：試合ごとの指定（m.place）が無ければ、ブロック全体の指定（最初のラウンドの place）
+const blockPlace=b=>String((blockRounds(b)[0]||{}).place||'');
+const matchPlace=(b,m)=>String((m&&m.place)||'')||blockPlace(b);
+const gamePlace=g=>{ const b=BLOCKS.find(x=>x.id===g.block_id); return b?matchPlace(b,blockMatches(b).find(m=>m.id===g.match_id)):''; };
+const placeTag=p=>p?`<span class="pl">${esc(p)}</span>`:'';
+// ブロックの図の上に出す会場。試合ごとに違うときは、使う場所を並べる
+function blockPlaceHtml(b){
+  const a=[...new Set(blockMatches(b).map(m=>matchPlace(b,m)).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'ja',{numeric:true}));
+  return a.length?`<p class="bk-pl"><b>会場</b>${a.map(placeTag).join('')}</p>`:'';
+}
 // 先攻を上にして、名前・得点・回ごとの点を返す
 function gameSides(g){
   const a={k:'a',name:g.teamA,inn:g.scoreA||[],sum:sumInnings(g.scoreA)}, b={k:'b',name:g.teamB,inn:g.scoreB||[],sum:sumInnings(g.scoreB)};
@@ -9079,8 +9094,8 @@ function scoreRowHtml(g){
   const b=BLOCKS.find(x=>x.id===g.block_id), live=g.status==='live', up=_scUp[g.id], w=gameNow(g), t=gameSides(g), n=gameCols(g), tb=isTb(g,w?w.inn:n);
   const cols=Array.from({length:n},(_,i)=>i+1), hot=k=>up&&up.k===k&&up.until>Date.now();
   const row=(x,si)=>`<i class="nm${x.win?' win':''}${isHostTeam(x.name)?' host':''}">${esc(x.name)}</i>`+cols.map(c=>{ const v=x.inn[c-1], on=w&&w.side===si&&w.inn===c, u=hot(x.k)&&c===x.inn.length; return `<span class="${on?'now':u?'up':v>0?'pt':''}">${v==null?'':v}</span>`; }).join('')+`<strong class="${x.win?'win':''}${hot(x.k)?' up':''}">${x.sum}</strong>`;
-  const cm=gameComments(g.id).pop(), label=`${b?b.name:''} ${roundText(g)} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}${cm?' 実況 '+cm.msg:''}`;
-  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" data-g="${esc(g.id)}" onclick="openGame(this.dataset.g)"><span class="lv-m"><b>${esc(b?blockShort(b):'')}</b><span>${roundHtml(g)}</span>${tb?'<span class="tb">タイブレーク</span>':''}${cm?`<span class="lv-j${cmFresh(cm)?' new':''}">実況</span>`:''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
+  const cm=gameComments(g.id).pop(), pl=gamePlace(g), label=`${b?b.name:''} ${roundText(g)}${pl?' 会場'+pl:''} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}${cm?' 実況 '+cm.msg:''}`;
+  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" data-g="${esc(g.id)}" onclick="openGame(this.dataset.g)"><span class="lv-m${tb?' two':''}"><b>${esc(b?blockShort(b):'')}</b><span>${roundHtml(g)}</span>${placeTag(pl)}${tb?'<span class="tb">タイブレーク</span>':''}${cm?`<span class="lv-j${cmFresh(cm)?' new':''}">実況</span>`:''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
 }
 function renderLatestScoreboard(){
   updateTopLayout(); if(document.getElementById('adminMainView')?.style.display!=='none') renderCommentAdmin();
@@ -9127,7 +9142,7 @@ function renderGameModal(){
 function gameBoardHtml(g,one){
   const t=gameSides(g), n=gameCols(g), w=gameNow(g), live=!!w, cols=Array.from({length:n},(_,i)=>i+1);
   const row=(x,si)=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${cols.map(c=>{ const v=x.inn[c-1]; return `<td class="${w&&w.side===si&&w.inn===c?'now':v>0?'pt':''}">${v==null?'':v}</td>`; }).join('')}<td class="r">${x.sum}</td></tr>`;
-  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${roundHtml(g)}</b><em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${commentListHtml(g,one)}</div>`;
+  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${roundHtml(g)}</b>${placeTag(gamePlace(g))}<em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${commentListHtml(g,one)}</div>`;
 }
 // 閲覧用のトーナメント表：下にチーム名（縦書き）、上に優勝。勝ち上がりは赤い太線
 function knockoutView(block){
@@ -9160,10 +9175,17 @@ function roundText(g){ const b=BLOCKS.find(x=>x.id===g.block_id), m=b&&isLinkBlo
 function roundHtml(g){ const b=BLOCKS.find(x=>x.id===g.block_id), m=b&&isLinkBlock(b)&&blockMatches(b).find(x=>x.id===g.match_id); return m?'<span class="rn">'+noHtml(matchNo(b,m),g.status==='live'?'live':'done')+'試合目</span>':esc(g.round); }
 const linkListHtml=b=>'<div class="lk-list">'+matchesByNo(b).map(m=>linkRowHtml(b,m,matchNo(b,m))).join('')+'</div>';
 // 番号と開始時刻の変更（運営者）。番号を変えると、その番号だった試合と入れ替わる
+const cleanPlace=v=>String(v||'').normalize('NFKC').replace(/[\u2010-\u2015\u2212ー]/g,'-').trim().slice(0,16);
+async function saveBlockPlace(blockId,val){
+  const {data,error}=await sb.from('tournament_blocks').select('bracket').eq('id',blockId).single(); if(error||!data){ alert('保存できませんでした。もう一度お試しください。'); return; }
+  const br=typeof data.bracket==='string'?JSON.parse(data.bracket):data.bracket; if(!br||!br[0]) return; br[0].place=cleanPlace(val);
+  const res=await sb.from('tournament_blocks').update({bracket:JSON.stringify(br)}).eq('id',blockId); if(res.error){ alert('保存できませんでした：'+res.error.message); return; }
+  await loadBlocksFromSupabase();
+}
 async function saveLinkMatch(blockId,matchId,key,val){
   const {data,error}=await sb.from('tournament_blocks').select('bracket').eq('id',blockId).single(); if(error||!data){ alert('保存できませんでした。もう一度お試しください。'); return; }
   const br=typeof data.bracket==='string'?JSON.parse(data.bracket):data.bracket, tmp={id:blockId,format:'league',bracket:br}, ms=br[0].matches; ms.forEach(m=>{ m._n=matchNo(tmp,m); }); const me=ms.find(m=>m.id===matchId); if(!me) return;
-  if(key==='no'){ const o=ms.find(m=>m._n===Number(val)); if(o) o._n=me._n; me._n=Number(val); } else me.time=String(val).normalize('NFKC').trim().slice(0,12);
+  if(key==='no'){ const o=ms.find(m=>m._n===Number(val)); if(o) o._n=me._n; me._n=Number(val); } else if(key==='place') me.place=cleanPlace(val); else me.time=String(val).normalize('NFKC').trim().slice(0,12);
   ms.forEach(m=>{ m.no=m._n; delete m._n; });
   const res=await sb.from('tournament_blocks').update({bracket:JSON.stringify(br)}).eq('id',blockId); if(res.error){ alert('保存できませんでした：'+res.error.message); return; }
   await loadBlocksFromSupabase();
@@ -9184,9 +9206,9 @@ function linkRingHtml(block){
 }
 // 1つのブロックの表（大会要綱・試合速報・対戦表の画面で共通）
 function blockFigHtml(b){
-  if(b.format!=='league') return knockoutView(b);
+  if(b.format!=='league') return blockPlaceHtml(b)+knockoutView(b);
   const ring=isLinkBlock(b)?linkRingHtml(b):'', played=blockMatches(b).some(m=>matchResult(b,m).g);
-  return played||!ring?ring+(ring?'<h3 class="gm-h">順位</h3>':'')+renderLeagueStandings(b,false):ring+linkListHtml(b);
+  return blockPlaceHtml(b)+(played||!ring?ring+(ring?'<h3 class="gm-h">順位</h3>':'')+renderLeagueStandings(b,false):ring+linkListHtml(b));
 }
 let _pvBlock='', BLOCKS_TENTATIVE=false;
 function pickBlock(id){ _pvBlock=id; const b=BLOCKS.find(x=>x.id===id); if(b&&blockClass(b)) _scClass=blockClass(b); renderLatestScoreboard(); }
@@ -9210,7 +9232,7 @@ async function saveTentative(on){
 }
 function linkRowHtml(block,m,no){
   const x=matchResult(block,m), c=k=>`<span class="${x.win===k?'win':''}">${esc(m[k]||'未定')}</span>`;
-  return `<div class="lk">${no?noHtml(no,x.live?'live':x.g?'done':''):''}${c('top')}<b class="${x.live?'live':''}">${x.g?`${x.top}<i>－</i>${x.bot}`:(m.time?`<small class="tm">${esc(m.time)}</small>`:'<small>これから</small>')}${x.live?`<em>${gameInning(x.g)}</em>`:''}</b>${c('bottom')}</div>`;
+  return `<div class="lk">${no?noHtml(no,x.live?'live':x.g?'done':''):''}${c('top')}<b class="${x.live?'live':''}">${x.g?`${x.top}<i>－</i>${x.bot}`:(m.time?`<small class="tm">${esc(m.time)}</small>`:'<small>これから</small>')}${x.live?`<em>${gameInning(x.g)}</em>`:''}${m.place?`<small class="pp">${esc(m.place)}</small>`:''}</b>${c('bottom')}</div>`;
 }
 
 /* -- 試合追加 -- */
@@ -9470,7 +9492,7 @@ function renderBlockAdminList(){
       <div style="padding:10px 12px;">
         ${isLeague
           ? `<div style="font-size:11px;color:#888;margin-bottom:6px;">順位は自動で決まります（パートリンクは勝ち点→得失点差→得点の多い順）。すべて同じときは抽選をして、結果を「手動順位」に数字で入れてください</div>${renderLeagueStandings(b, true)}`
-          : `<div style="font-size:11px;color:#888;margin-bottom:6px;">チーム名をタップして直接編集できます</div>${renderBlockTournament(b, true)}`}
+          : `<div style="font-size:11px;color:#888;margin-bottom:6px;">チーム名をタップして直接編集できます</div><label class="lmn" style="margin:0 0 10px;">会場<input type="text" value="${esc(blockPlace(b))}" placeholder="No.3-1" onchange="saveBlockPlace('${esc(b.id)}',this.value)"></label>${renderBlockTournament(b, true)}`}
       </div>
     </div>
   `;}).join('');
@@ -9560,7 +9582,7 @@ function renderLeagueStandings(block, editable){
     const totalA=done?sumInnings(game.scoreA):null;
     const totalB=done?sumInnings(game.scoreB):null;
     const scoreStr=done?`<span class="league-match-score">${totalA} - ${totalB}</span>`:'<span class="league-match-pending">未実施</span>';
-    html+=`<div class="league-match-row"${editable&&link?' style="flex-wrap:wrap;"':''}>${editable&&link?`<label class="lmn">順番<select onchange="saveLinkMatch('${esc(block.id)}','${esc(m.id)}','no',this.value)">${matches.map((_,i)=>`<option${i+1===matchNo(block,m)?' selected':''}>${i+1}</option>`).join('')}</select></label><label class="lmn">開始<input type="text" value="${esc(m.time||'')}" placeholder="9:30" onchange="saveLinkMatch('${esc(block.id)}','${esc(m.id)}','time',this.value)"></label><i style="flex-basis:100%;height:0;"></i>`:''}<span class="league-match-team">${esc(m.top)}</span>${scoreStr}<span class="league-match-team">${esc(m.bottom)}</span></div>`;
+    html+=`<div class="league-match-row"${editable&&link?' style="flex-wrap:wrap;"':''}>${editable&&link?`<label class="lmn">順番<select onchange="saveLinkMatch('${esc(block.id)}','${esc(m.id)}','no',this.value)">${matches.map((_,i)=>`<option${i+1===matchNo(block,m)?' selected':''}>${i+1}</option>`).join('')}</select></label><label class="lmn">開始<input type="text" value="${esc(m.time||'')}" placeholder="9:30" onchange="saveLinkMatch('${esc(block.id)}','${esc(m.id)}','time',this.value)"></label><label class="lmn">会場<input type="text" value="${esc(m.place||'')}" placeholder="No.1" onchange="saveLinkMatch('${esc(block.id)}','${esc(m.id)}','place',this.value)"></label><i style="flex-basis:100%;height:0;"></i>`:''}<span class="league-match-team">${esc(m.top)}</span>${scoreStr}<span class="league-match-team">${esc(m.bottom)}</span></div>`;
   });
   html+='</div>';
   return html;
