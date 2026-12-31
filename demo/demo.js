@@ -126,7 +126,7 @@
   const GB=[]; for(let i=0;i<5;i++){ const t=AT.slice(i*4,i*4+4), k='da'+i; const x=G1(k,'m1_0','準決勝',t[0],t[1],0,90,6), y=G1(k,'m1_1','準決勝',t[2],t[3],110,90,6), z=G1(k,'m2_0','決勝',x.winner,y.winner,220,90,6); GB.push({id:k,name:'A級 第'+(i+1)+'ブロック',format:'knockout',sort_order:i,x,y,z}); }
   const SL=[[0,160,0,80,160],[0,160,80,240,80]]; // C級3面で組んだ、1-2・2-3・3-4・4-5・5-1の開始
   // 会場：A級はブロックごとに1面。C級は同じ時刻に重ならないように試合ごとに割り当てる
-  const AP=['No.3-1','No.3-2','No.4-1','No.4-2','No.5-1'], CP=[['No.1','No.1','No.2-1','No.1','No.2-1'],['No.2-2','No.2-2','No.2-1','No.2-2','No.2-2']];
+  const AP=['No.3-1','No.3-2','No.4-1','No.4-2','No.5-1'], CP=[['No.1','No.2-1','No.2-1','No.1','No.1'],['No.2-2','No.2-2','No.2-1','No.2-2','No.2-2']];
   // 試合の番号は、始まる順（同じ時刻なら左から）
   const ORD=SL.map(a=>{ const o=a.map((t,j)=>[t,j]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]), n=[]; o.forEach((x,k)=>{ n[x[1]]=k+1; }); return n; }), hm=t=>Math.floor((570+t)/60)+':'+String((570+t)%60).padStart(2,'0');
   [0,1].forEach(i=>{ const t=CT.slice(i*5,i*5+5), k='dc'+i, z=all.length;
