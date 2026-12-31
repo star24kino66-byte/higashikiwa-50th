@@ -253,7 +253,7 @@ function updateRealtimeBadge(status){
     el.textContent='🟢 リアルタイム同期中';
     el.style.color='#2a7d2a';
   } else {
-    el.textContent='🟡 通信不安定：10秒ごとに自動更新中';
+    el.textContent='🟡 約15秒ごとに自動更新中';
     el.style.color='#b8860b';
   }
 }
@@ -2210,7 +2210,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
     <div class="admin-header">
       <div class="admin-header-top">
         <div class="admin-title">📋 管理者画面</div>
-        <span id="realtimeBadge" style="font-size:11px;font-weight:bold;">🟡 通信不安定：10秒ごとに自動更新中</span>
+        <span id="realtimeBadge" style="font-size:11px;font-weight:bold;">🟡 約15秒ごとに自動更新中</span>
       </div>
       <div class="admin-header-actions">
         <button class="admin-close" onclick="adminLogout()">🔓 ログアウト</button>
@@ -3152,11 +3152,11 @@ function dbRowToGame(r){
 async function loadGamesFromSupabase(){
   try{
     const {data,error}=await sb.from('games').select('*').order('created_at',{ascending:true});
-    if(error){ console.error('games読み込みエラー:',JSON.stringify(error)); return; }
+    if(error){ console.error('games読み込みエラー:',JSON.stringify(error)); return false; }
     GAMES=(data||[]).map(dbRowToGame);
     renderLatestScoreboard();
     renderAllTournamentBlocks();
-  } catch(e){ console.error('loadGames例外:',e); }
+  } catch(e){ console.error('loadGames例外:',e); return false; }
 }
 
 /* ---------- 実況：1行ずつ保存し、届いた1件だけを足す（全件の取り直しはしない） ---------- */
@@ -3165,10 +3165,21 @@ function setComments(list){ COMMENTS=list.sort((a,b)=>a.created_at<b.created_at?
 async function loadCommentsFromSupabase(recent){
   try{
     const n=recent===true?40:1000, {data,error}=await sb.from('game_comments').select('*').order('created_at',{ascending:false}).limit(n);
-    if(error){ console.error('実況の読み込みエラー:',error.message); return; }
+    if(error){ console.error('実況の読み込みエラー:',error.message); return false; }
     const got=data||[], from=got.length>=n?got.reduce((m,c)=>c.created_at<m?c.created_at:m,got[0].created_at):'';
     setComments((from?COMMENTS.filter(c=>c.created_at<from):[]).concat(got));
-  }catch(e){ console.error('実況の読み込み例外:',e); }
+  }catch(e){ console.error('実況の読み込み例外:',e); return false; }
+}
+// 最後に持っている実況より後の分だけを取って足す（保存の前後が入れ替わっても漏れないよう、少しさかのぼる）
+async function loadNewComments(){
+  if(!COMMENTS.length) return loadCommentsFromSupabase();
+  try{
+    const from=new Date(new Date(COMMENTS[COMMENTS.length-1].created_at).getTime()-20000).toISOString();
+    const {data,error}=await sb.from('game_comments').select('*').gte('created_at',from).order('created_at',{ascending:true});
+    if(error){ console.error('実況の読み込みエラー:',error.message); return false; }
+    const got=data||[], ids=new Set(got.map(c=>c.id)), had=new Set(COMMENTS.map(c=>c.id));
+    if(got.some(c=>!had.has(c.id))) setComments(COMMENTS.filter(c=>!ids.has(c.id)).concat(got));
+  }catch(e){ console.error('実況の読み込み例外:',e); return false; }
 }
 function onCommentEvent(p){
   const n=p.new, id=(p.old&&p.old.id)||(n&&n.id); if(!id) return;
@@ -3224,7 +3235,7 @@ async function deleteComment(id){
 
 async function loadBlocksFromSupabase(){
   const {data,error}=await sb.from('tournament_blocks').select('*').order('sort_order',{ascending:true});
-  if(error){ console.error('blocks読み込みエラー:',JSON.stringify(error)); return; }
+  if(error){ console.error('blocks読み込みエラー:',JSON.stringify(error)); return false; }
   BLOCKS=data||[];
   renderBlockAdminList();
   renderAllTournamentBlocks();
@@ -3237,7 +3248,7 @@ async function loadBlocksFromSupabase(){
 /* ---------- 表彰（MVP・敢闘賞など、商用向けON/OFF＋自由追加機能） ---------- */
 async function loadAwardsFromSupabase(){
   const {data,error}=await sb.from('awards').select('*').order('sort_order',{ascending:true});
-  if(error){ console.error('awards読み込みエラー:',error); return; }
+  if(error){ console.error('awards読み込みエラー:',error); return false; }
   AWARDS=(data||[]).map(a=>({
     ...a,
     winners: (typeof a.winners==='string') ? (JSON.parse(a.winners||'{}')||{}) : (a.winners||{})
@@ -4216,7 +4227,7 @@ const TEAM_PUBLIC_COLS='id,name,manager,coaches,is_host,roster,team_photo_url,so
 async function loadTeamsFromSupabase(){
   const loggedIn=await isLoggedIn();
   const {data,error}=await sb.from('teams').select(loggedIn?'*':TEAM_PUBLIC_COLS).order('sort_order',{ascending:true});
-  if(error){ console.error('teams読み込みエラー:',error); return; }
+  if(error){ console.error('teams読み込みエラー:',error); return false; }
   TEAMS_ROSTER=(data||[]).map(row=>({
     id:row.id,
     name:row.name,
@@ -4675,6 +4686,7 @@ async function loadDonorsFromSupabase(){
     const goalRow=(settings||[]).find(r=>r.key==='goal');
     if(goalRow) DONATION_GOAL=parseInt(goalRow.value,10)||1000000;
   }
+  if(err1||err2) return false;
 }
 function donationTotal(){
   if(DONATION_PUBLIC_TOTAL!==null) return DONATION_PUBLIC_TOTAL;
@@ -5597,7 +5609,7 @@ let bestShots={}; // Supabaseから読み込む（loadSettingsFromSupabaseで取
 async function loadPhotosFromSupabase(){
   try{
     const {data,error}=await sb.from('photos').select('*').order('created_at',{ascending:true});
-    if(error){ console.error('photos読み込みエラー:',error.message||error); return; }
+    if(error){ console.error('photos読み込みエラー:',error.message||error); return false; }
     pendingPhotos=(data||[]).filter(r=>r.status==='pending').map(r=>({
       _id:r.id, seqNo:r.seq_no, cat:r.cat, n:r.title, author:r.author,
       team:r.team, player:r.player,
@@ -5614,21 +5626,21 @@ async function loadPhotosFromSupabase(){
       l:r.likes||0,
       submittedAt:r.created_at
     }));
-  } catch(e){ console.error('loadPhotos例外:',e); }
+  } catch(e){ console.error('loadPhotos例外:',e); return false; }
 }
 
 // Supabaseからメッセージを全件読み込んでpendingCheers・approvedCheersExtraに反映
 async function loadCheersFromSupabase(){
   try{
     const {data,error}=await sb.from('messages').select('*').order('created_at',{ascending:true});
-    if(error){ console.error('Supabase読み込みエラー詳細:', error.message||error); return; }
+    if(error){ console.error('Supabase読み込みエラー詳細:', error.message||error); return false; }
     pendingCheers=(data||[]).filter(r=>r['status']==='pending').map(r=>({
       _id:r.id, seqNo:r.seq_no, team:r['team'], name:r['name'], from:r['from_label'], msg:r['msg'], submittedAt:r['created_at'], playerId:r['player_id']||null
     }));
     approvedCheersExtra=(data||[]).filter(r=>r['status']==='approved').map(r=>({
       _id:r.id, seqNo:r.seq_no, team:r['team'], name:r['name'], from:r['from_label'], msg:r['msg'], submittedAt:r['created_at'], playerId:r['player_id']||null
     }));
-  } catch(e){ console.error('loadCheers例外:',e); }
+  } catch(e){ console.error('loadCheers例外:',e); return false; }
 }
 
 // 承認済み写真をPH（表示用データ）に反映する
@@ -7391,6 +7403,9 @@ function renderAlbumAdmin(){
    ============================================================ */
 // Supabaseから初期データを読み込んでから描画
 (async()=>{
+  // 「何が変わったか」の番号を、中身より先に読む（読めなくても続ける。その場合は最初の自動更新で取り直す）
+  let _marks=null;
+  try{ const {data}=await withTimeout(sb.from('sync_marks').select('topic,v'),2500); if(data&&data.length) _marks=Object.fromEntries(data.map(r=>[r.topic,Number(r.v)])); }catch(e){}
   // 応援メッセージは他の重いデータ（写真・アルバム等）の取得完了を待たず、
   // 取得でき次第すぐに流れ始めるよう先行して読み込み・描画する
   const cheersReady=loadCheersFromSupabase().then(()=>{
@@ -7460,7 +7475,7 @@ function renderAlbumAdmin(){
   const REALTIME_MAX_WAIT_MS=4000;  // 連投が続いても最大この時間で強制的に同期する
   function _makeBurstSync(fn){
     let timer=null, firstAt=0;
-    return function(){
+    const run=function(){
       const now=Date.now();
       if(!firstAt) firstAt=now;
       if(timer) clearTimeout(timer);
@@ -7471,14 +7486,15 @@ function renderAlbumAdmin(){
         try{ await fn(); }catch(e){ console.error('Realtime同期エラー:',e); }
       }, delay);
     };
+    run.now=fn; return run;
   }
   const _scheduleMessagesSync=_makeBurstSync(async()=>{
-    await loadCheersFromSupabase(); mergeApproved(); rebuildCheerRows(); renderAdminCounts(); renderAdminAll();
+    if(await loadCheersFromSupabase()===false) return false; mergeApproved(); rebuildCheerRows(); renderAdminCounts(); renderAdminAll();
     if(_plCurrentTeam) renderTeamPlayerCards(_plCurrentTeam);
     if(currentModalType==='cheer') renderCheerModalList(true);
   });
   const _schedulePhotosSync=_makeBurstSync(async()=>{
-    await loadPhotosFromSupabase(); _refreshPublic(); renderAdminCounts(); renderAdminAll();
+    if(await loadPhotosFromSupabase()===false) return false; _refreshPublic(); renderAdminCounts(); renderAdminAll();
   });
   const _adminOpen=()=>{ const a=document.getElementById('adminMainView'); return !!a&&a.style.display!=='none'; };
   const _likesRedraw=_makeBurstSync(async()=>{ mergeApprovedPhotos(); rp(ct); updateDashboard(); if(currentModalType==='photo') renderPhotoModalList(true); });
@@ -7488,22 +7504,22 @@ function renderAlbumAdmin(){
     if(a.l!==(n.likes||0)){ a.l=Math.max(a.l,n.likes||0); _likesRedraw(); } return true;
   }
   const _scheduleDonorsSync=_makeBurstSync(async()=>{
-    await loadDonorsFromSupabase(); rebuildDonorRows(); rebuildSponsorRow(); animateMeter(); renderDonationAdmin(); updateDashboard();
+    if(await loadDonorsFromSupabase()===false) return false; rebuildDonorRows(); rebuildSponsorRow(); animateMeter(); renderDonationAdmin(); updateDashboard();
   });
   // 試合結果（games）：他端末のスコア入力・確定を観客画面のスコアボードに反映
   const _scheduleGamesSync=_makeBurstSync(async()=>{
-    await loadGamesFromSupabase();
+    if(await loadGamesFromSupabase()===false) return false;
     const adminMain=document.getElementById('adminMainView');
     if(adminMain && adminMain.style.display!=='none'){ renderGameAdmin(); }
   });
   // トーナメント表（tournament_blocks）：他端末の対戦表更新・勝者繰り上げを反映
   const _scheduleBlocksSync=_makeBurstSync(async()=>{
-    await loadBlocksFromSupabase();
+    return await loadBlocksFromSupabase();
   });
   // 表彰（awards）：他端末でのMVP・敢闘賞等の追加・編集・選出を反映
-  const _scheduleSpeedSync=_makeBurstSync(async()=>{ await loadSpeedFromSupabase(); });
+  const _scheduleSpeedSync=_makeBurstSync(async()=>{ return await loadSpeedFromSupabase(); });
   const _scheduleAwardsSync=_makeBurstSync(async()=>{
-    await loadAwardsFromSupabase();
+    return await loadAwardsFromSupabase();
   });
   // settings（テーマ・大会要綱・選手名簿・期間設定など多岐にわたる共有設定）
   // 【2026/7/17 修正】以前は各描画を素直に順番に呼んでいたため、途中の1つが例外を投げると
@@ -7516,7 +7532,7 @@ function renderAlbumAdmin(){
     try{ fn(); }catch(e){ console.error('描画エラー['+label+']（他の更新は継続します）:', e); }
   }
   const _scheduleSettingsSync=_makeBurstSync(async()=>{
-    await loadSettingsFromSupabase();
+    if(await loadSettingsFromSupabase()===false) return false;
     _safeRender('期間判定', ()=>checkPeriods());
     _safeRender('スピードコンテスト', ()=>renderSpeedAll());
     _safeRender('大会要綱', ()=>renderTournamentInfo(getDisplayTournamentInfo()));
@@ -7528,7 +7544,7 @@ function renderAlbumAdmin(){
   });
   // teams（選手名簿・チーム定義）：1チーム=1行のため、他チームの並行編集を巻き込まない
   const _scheduleTeamsSync=_makeBurstSync(async()=>{
-    await loadTeamsFromSupabase();
+    if(await loadTeamsFromSupabase()===false) return false;
     _safeRender('チーム関連表示', ()=>renderAllTeamViews());
     // 表彰の表示はチーム名簿（選手写真・チーム一覧）に依存するため、名簿更新時にも描画し直す
     _safeRender('表彰表示', ()=>renderMvpAwards());
@@ -7567,8 +7583,15 @@ function renderAlbumAdmin(){
     };
   }
 
+  // つなぎっぱなしにするのは、ログインしている運営者の画面だけ。
+  // 来場者は約15秒ごとに「何が変わったか」だけを聞き、変わったものだけ取りに行く（無料プランの同時接続200台を使い切らないため）
+  let _ch=null;
+  function _setRealtime(on){
+    if(!on){ const c=_ch; _ch=null; _realtimeOk=false; if(c){ try{ Promise.resolve(sb.removeChannel(c)).catch(()=>{}); }catch(e){} } return; }
+    if(_ch) return;
   try{
-    sb.channel('realtime-all')
+    const ch=_ch=sb.channel('realtime-all');
+    ch
       .on('postgres_changes',{event:'*',schema:'public',table:'messages'}, payload=>{
         // 承認待ちの投稿は来場者の画面には出ないので、一覧を取り直すのは運営者の画面だけ
         if(!(payload.eventType==='INSERT'&&payload.new&&payload.new.status==='pending'&&!_adminOpen())) _scheduleMessagesSync();
@@ -7599,13 +7622,48 @@ function renderAlbumAdmin(){
         _scheduleSettingsSync();
       })
       .subscribe(status=>{
+        if(_ch!==ch) return; // ログアウトしたあとに届いた知らせ
         _realtimeOk=(status==='SUBSCRIBED');
+        if(_realtimeOk) _syncMarks(true); // つながるまでの間に変わった分を取りこぼさない
         console.log('Realtime:',status);
         updateRealtimeBadge(status);
       });
   }catch(e){ console.warn('Realtime初期化失敗、ポーリングに切替:', e); updateRealtimeBadge('CHANNEL_ERROR'); }
+  }
 
-  // 自動更新がつながらないときの代わり。変わりやすいものだけこまめに、ほかは間をあけて取りに行く
+  /* 変わったかどうかの番号（sync_marks）を読み、前と違うものだけ取り直す */
+  const _pageOn=id=>{ const e=document.getElementById('page-'+id); return !!e&&e.classList.contains('on'); };
+  const _syncAt={};
+  async function _readMarks(){
+    try{
+      const {data,error}=await withTimeout(sb.from('sync_marks').select('topic,v'),10000);
+      if(error||!data||!data.length) return null;
+      return Object.fromEntries(data.map(r=>[r.topic,Number(r.v)]));
+    }catch(e){ return null; }
+  }
+  const _syncJobs={
+    settings:_scheduleSettingsSync.now, blocks:_scheduleBlocksSync.now, games:_scheduleGamesSync.now,
+    comments_del:()=>loadCommentsFromSupabase(), comments:()=>loadNewComments(),
+    speed:_scheduleSpeedSync.now, awards:_scheduleAwardsSync.now, teams:_scheduleTeamsSync.now, donors:_scheduleDonorsSync.now,
+    photos:async()=>{ const n=approvedPhotosExtra.length, r=await _schedulePhotosSync.now(); if(r!==false&&approvedPhotosExtra.length>n) showToast('📷 写真が公開されました！',false); return r; },
+    messages:async()=>{ const n=approvedCheersExtra.length, r=await _scheduleMessagesSync.now(); if(r!==false&&approvedCheersExtra.length>n) showToast('💬 応援メッセージが公開されました！',false); return r; }
+  };
+  // 写真・応援・名簿などは量が多いので、そのページを見ている人は約45秒、ほかの人は3分に1回までにする
+  const _syncGap={ photos:'photo', messages:'cheer', teams:'players', speed:'speed', donors:'donation' };
+  let _syncing=null;
+  function _syncMarks(all){ return _syncing||(_syncing=_syncMarksRun(all).finally(()=>{ _syncing=null; })); }
+  async function _syncMarksRun(all){
+    const m=await _readMarks(); if(!m) return false;
+    if(!_marks) _marks={}; // はじめの番号が読めなかったときは、全部を取り直しの対象にする
+    for(const t of Object.keys(_syncJobs)){
+      if(m[t]===undefined||m[t]===_marks[t]) continue;
+      if(!all&&_syncGap[t]&&Date.now()-(_syncAt[t]||0)<(_pageOn(_syncGap[t])?40000:180000)) continue; // 番号は進めず、次の機会に取る
+      try{ if(await _syncJobs[t]()!==false){ _marks[t]=m[t]; _syncAt[t]=Date.now(); } }catch(e){ console.warn('更新に失敗（次回やり直します）:',t,e); }
+    }
+    return true;
+  }
+
+  // 番号も読めないときの代わり。変わりやすいものだけこまめに、ほかは間をあけて取りに行く
   // （大会当日に人が集中しても通信量が膨らまないように。画面を閉じている間は止める）
   let _lastFull=Date.now(), _pollN=0;
   const _loadLive=()=>Promise.all([loadGamesFromSupabase(), loadCommentsFromSupabase(true)]);
@@ -7615,13 +7673,17 @@ function renderAlbumAdmin(){
     checkPeriods(); _refreshPublic(); renderAllTeamViews(); if(_adminOpen()) _refreshAdmin();
   }
   async function _pollOnce(){
-    if(_realtimeOk||document.hidden) return; _pollN++;
+    if(_realtimeOk||document.hidden||DEMO) return; _pollN++;
     try{
+      if(!(_adminOpen()&&_pollN%2===0)&&await _syncMarks()) return;
       if(_pollN%12===0||(_adminOpen()&&_pollN%2===0)) await _loadAll();
       else{ await _loadLive(); if(_pollN%4===0) await Promise.all([loadBlocksFromSupabase(), loadSettingsFromSupabase(), loadSpeedFromSupabase()]); }
     }catch(e){ console.warn('定期更新に失敗（次回やり直します）:',e); }
   }
-  (function loop(){ setTimeout(async()=>{ await _pollOnce(); loop(); },13000+Math.random()*4000); })(); // 全員が同時に取りに行かないよう、間隔を少しずらす
+  // ログイン・ログアウトに合わせて切り替える（別のタブでの操作や、期限切れも含む）
+  _setRealtime(await isLoggedIn());
+  try{ sb.auth.onAuthStateChange((ev,ses)=>{ setTimeout(()=>_setRealtime(!!ses),0); }); }catch(e){ console.warn('ログイン状態の監視に失敗:',e); }
+  (function loop(){ setTimeout(async()=>{ try{ await _pollOnce(); }catch(e){} loop(); },13000+Math.random()*4000); })(); // 全員が同時に取りに行かないよう、間隔を少しずらす
 
   // 【2026/7/17 追加】管理画面を開いている間だけの安全網ポーリング（20秒間隔）。
   // Realtimeが「接続中(🟢)」に見えていても通知が届かないケースが確認されたため、
@@ -7641,14 +7703,14 @@ function renderAlbumAdmin(){
 
   // 画面復帰時（アプリ切り替え・画面ロック解除など）は、ポーリングの最大10秒待ちを待たずに
   // その場で最新データを取り直す。管理画面を開いている場合は管理側の表示も更新する。
-  // 3分以内に全部取ったばかりなら、試合と実況だけにする
   async function forceRefreshAll(){
-    try{ if(Date.now()-_lastFull>180000||_adminOpen()) await _loadAll(); else await _loadLive(); }catch(e){ console.warn('再取得に失敗:', e); }
+    if(DEMO) return;
+    try{ if(_adminOpen()) await _loadAll(); else if(await _syncMarks()) return; else if(Date.now()-_lastFull>180000) await _loadAll(); else await _loadLive(); }catch(e){ console.warn('再取得に失敗:', e); }
   }
   let _hidAt=0;
   document.addEventListener('visibilitychange', ()=>{
     if(document.visibilityState!=='visible'){ _hidAt=Date.now(); return; }
-    if(Date.now()-_hidAt<5000&&_realtimeOk) return; // 一瞬の切り替えでは取り直さない
+    if(Date.now()-_hidAt<5000) return; // 一瞬の切り替えでは取り直さない
     forceRefreshAll();
   });
 })();
@@ -7708,7 +7770,7 @@ let PERIODS={cheer:{start:'',end:''},photo:{start:'',end:''}};
 
 async function loadSettingsFromSupabase(){
   const {data,error}=await sb.from('settings').select('*');
-  if(error){ console.error('settings読み込みエラー:',error); return; }
+  if(error){ console.error('settings読み込みエラー:',error); return false; }
   (data||[]).forEach(row=>{
     if(row.key==='cheer_start') PERIODS.cheer.start=row.value||'';
     if(row.key==='cheer_end')   PERIODS.cheer.end  =row.value||'';
@@ -10052,11 +10114,11 @@ function spQueue(){ return loadLS(spQueueKey(),[])||[]; }
 async function loadSpeedFromSupabase(){
   try{
     const {data,error}=await sb.from('speed_records').select(await isLoggedIn()?'*':'id,person_key,name,team,grade,pitch,swing,created_at').order('created_at',{ascending:true});
-    if(error){ console.error('speed_records読み込みエラー:',error.message||error); return; }
+    if(error){ console.error('speed_records読み込みエラー:',error.message||error); return false; }
     const ids=new Set((data||[]).map(r=>r.id));
     SPEED=(data||[]).concat(spQueue().filter(r=>!ids.has(r.id)));
     renderSpeedAll();
-  }catch(e){ console.error('loadSpeed例外:',e); }
+  }catch(e){ console.error('loadSpeed例外:',e); return false; }
 }
 // 種目・学年ごとの順位表（grade を省くと全員）
 function speedRank(kind,grade){
