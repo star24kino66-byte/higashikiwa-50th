@@ -1608,6 +1608,17 @@ html.uni .gb :is(th,td){border-color:var(--sb);} html.uni .gb thead th.now{backg
 html.uni .sp-top{min-height:104px;padding:12px 14px 14px;} html.uni .sp-top .sp-logo{width:104px;height:74px;} html.uni .sp-top .sp-logo.mono{width:74px;height:74px;font-size:38px;} html.uni .sp-top .sp-face{width:68px;height:68px;}
 html.uni .sp-top .sp-fixed-name{font-size:25px;line-height:1.3;} html.uni .sp-top .sp-fixed-msg{font-size:15px;line-height:1.45;}
 @media(max-width:350px){html.uni .sp-top .sp-logo{width:84px;height:62px;} html.uni .sp-top .sp-logo.mono{width:64px;height:64px;} html.uni .sp-top .sp-face{width:54px;height:54px;} html.uni .sp-top .sp-fixed-name{font-size:21px;}}
+/* 企業の写真は四角で大きく（人もお店も切れにくい） */
+html.uni .sp-face{border-radius:0;border:none;box-shadow:0 0 0 3px var(--nv);} html.uni .sp-top .sp-logo{width:92px;} html.uni .sp-top .sp-face{width:76px;height:76px;} html.uni .sp-top .sp-in>.sp-face:first-child{width:82px;height:78px;} html.uni .sp-top .sp-logo.mono{width:74px;}
+#spStage .st-body[role=button]{cursor:pointer;}
+@media(max-width:350px){html.uni .sp-top .sp-logo{width:74px;height:60px;} html.uni .sp-top .sp-logo.mono{width:60px;height:60px;} html.uni .sp-top .sp-face{width:60px;height:60px;} html.uni .sp-top .sp-in>.sp-face:first-child{width:66px;height:66px;}}
+/* 企業を押したときの小窓 */
+.pop{text-align:center;} .pop-pics{display:flex;justify-content:center;align-items:stretch;gap:10px;margin:4px 0 14px;} .pop-pics>*{flex:0 0 auto;box-shadow:0 0 0 3px var(--nv);} .pop-pics{padding:3px;}
+.pop-logo{display:flex;align-items:center;justify-content:center;width:100%;height:150px;padding:14px;background:#fff;} .pop-logo img{max-width:100%;max-height:100%;object-fit:contain;} .pop-pic{width:min(260px,100%);aspect-ratio:1;object-fit:cover;background:#fff;}
+.pop-pics.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .pop-pics.two>*{width:100%;height:auto;min-width:0;aspect-ratio:1;box-sizing:border-box;} .pop-pics .sp-logo.mono{width:120px;height:120px;border-radius:0;background:var(--nv);color:var(--yl);font-size:60px;}
+.pop-name{font-family:var(--f-hd);font-size:24px;font-weight:900;line-height:1.4;color:var(--nv);} .pop-contact{margin-top:2px;font-size:15px;font-weight:700;color:#4a5670;}
+.pop-msg{margin:16px 0 4px;padding:0 14px 18px;background:var(--ylb);color:var(--nv);} .pop-msg b{display:inline-block;margin-bottom:12px;padding:3px 14px;background:var(--nv);color:#fff;font-size:13px;font-weight:700;} .pop-msg div{font-size:19px;font-weight:900;line-height:1.7;}
+html.uni .pop .st-link{min-height:54px;border-radius:0;background:var(--pk);font-size:17px;font-weight:900;}
 </style>
 </head>
 <body>
@@ -2280,8 +2291,8 @@ html.uni .sp-top .sp-fixed-name{font-size:25px;line-height:1.3;} html.uni .sp-to
           <div class="admin-form-row"><input type="text" id="donorContactInput" placeholder="担当者名（任意）例：店長 山田 太郎" maxlength="40" style="flex:1;"></div>
           <div class="admin-form-row"><input type="url" id="donorLinkInput" placeholder="ホームページ（任意）https://…" style="flex:1;"></div>
           <div class="im-row"><span class="im-prev" id="donorLogoPrev">ロゴ</span><label class="im-btn">企業ロゴを選ぶ<input type="file" accept="image/*" hidden onchange="pickSponsorImage('logo',this)"></label><button type="button" class="im-del" onclick="clearSponsorImage('logo')">外す</button></div>
-          <div class="im-row"><span class="im-prev" id="donorPhotoPrev">写真</span><label class="im-btn">担当者の写真を選ぶ<input type="file" accept="image/*" hidden onchange="pickSponsorImage('photo',this)"></label><button type="button" class="im-del" onclick="clearSponsorImage('photo')">外す</button></div>
-          <p style="font-size:13px;color:#5c667e;line-height:1.6;margin:0 0 8px;">写真は、ご本人にサイト掲載の了解をいただいてから登録してください。</p>
+          <div class="im-row"><span class="im-prev" id="donorPhotoPrev">写真</span><label class="im-btn">写真を選ぶ（担当者・お店など）<input type="file" accept="image/*" hidden onchange="pickSponsorImage('photo',this)"></label><button type="button" class="im-del" onclick="clearSponsorImage('photo')">外す</button></div>
+          <p style="font-size:13px;color:#5c667e;line-height:1.6;margin:0 0 8px;">ロゴと写真は、両方でも、どちらか一つでも載せられます。<br>人が写る写真は、ご本人にサイト掲載の了解をいただいてから登録してください。</p>
         </div>
         <button class="ubtn" id="donorSubmitBtn" onclick="addDonor()">登録する</button>
         <button class="btn-reject" id="donorCancelBtn" onclick="cancelEditDonor()" style="display:none;width:100%;margin-top:8px;padding:10px;font-size:14px;">修正をやめる</button>
@@ -4896,12 +4907,19 @@ function spDetailHtml(d){
     <div class="st-main">${d.photo?spFaceHtml(d):(d.logo?'':spLogoHtml(d))}<div><div class="st-name">${esc(d.name)}</div>${d.contact?`<div class="st-contact">${esc(d.contact)}</div>`:''}<div class="st-msg">${msgLines(d.note||'東岐波クラブの子どもたちを応援しています。')}</div></div></div>
     ${spLink(d)?`<a class="st-link" href="${esc(spLink(d))}" target="_blank" rel="noopener noreferrer">ホームページを見る</a>`:''}`;
 }
+function spPopHtml(d){
+  const logo=d.logo?`<div class="pop-logo"><img src="${esc(resolveMediaUrl(d.logo))}" alt="${esc(d.name)} ロゴ" decoding="async"></div>`:'', pic=d.photo?`<img class="pop-pic" src="${esc(resolveMediaUrl(d.photo))}" alt="${esc(d.contact||d.name)}" decoding="async">`:'';
+  return `<div class="pop"><div class="pop-pics${logo&&pic?' two':''}">${logo}${pic}${logo||pic?'':spLogoHtml(d)}</div>
+    <div class="pop-name">${esc(d.name)}</div>${d.contact?`<div class="pop-contact">${esc(d.contact)}</div>`:''}
+    <div class="pop-msg"><b>応援メッセージ</b><div>${msgLines(d.note||'東岐波クラブの子どもたちを応援しています。')}</div></div>
+    ${spLink(d)?`<a class="st-link" href="${esc(spLink(d))}" target="_blank" rel="noopener noreferrer">ホームページを見る</a>`:''}</div>`;
+}
 function openSponsorModal(id){
   const d=DONORS_EXTRA.find(x=>x.id===id); if(!d) return;
   currentModalType=null;
   document.getElementById('modalTitle').textContent=TIER_LABEL[tierOf(d)];
-  document.getElementById('modalList').innerHTML=spDetailHtml(d);
-  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalList').innerHTML=spPopHtml(d);
+  document.getElementById('modalOverlay').classList.add('open'); document.querySelector('#modalOverlay .modal-box').scrollTop=0;
 }
 function onSpBannerTap(){ if(_spCurrentId) openSponsorModal(_spCurrentId); else { switchPageByName('donation'); } }
 function startSpBanner(){
@@ -4951,7 +4969,7 @@ function renderSpStage(sponsors){
   const stage=document.getElementById('spStage'), n=sponsors.length, tiles=n>=5;
   stage.style.display='';
   const item=d=>`<button type="button" class="st-item" data-sp="${esc(d.id)}" onclick="openSponsorModal(this.dataset.sp)">${d.logo?spLogoHtml(d):(spFaceHtml(d)||spLogoHtml(d))}<span class="st-txt"><b>${esc(d.name)}</b><span>${msgLines(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${d.logo&&!tiles?spFaceHtml(d):''}</button>`;
-  stage.innerHTML=`<div class="sl">特別協賛${n>1?`<span class="st-num">全<b>${n}</b>社</span>`:''}</div><p class="st-thx"><span class="bl">この大会を支えてくださるみなさまに、</span><span class="bl">心より感謝申し上げます。</span></p><div class="st-card">${n===1?`<div class="st-body">${spDetailHtml(sponsors[0])}</div>`
+  stage.innerHTML=`<div class="sl">特別協賛${n>1?`<span class="st-num">全<b>${n}</b>社</span>`:''}</div><p class="st-thx"><span class="bl">この大会を支えてくださるみなさまに、</span><span class="bl">心より感謝申し上げます。</span></p><div class="st-card">${n===1?`<div class="st-body" role="button" tabindex="0" data-sp="${esc(sponsors[0].id)}" onclick="if(!event.target.closest('a')) openSponsorModal(this.dataset.sp)" onkeydown="if(event.key==='Enter'&&!event.target.closest('a')) openSponsorModal(this.dataset.sp)">${spDetailHtml(sponsors[0])}</div>`
     :tiles?pagerHtml(sponsors.map(item),6,'st-list tiles'):`<div class="st-list">${sponsors.map(item).join('')}</div>`}</div>`;
   startPager(stage);
 }
@@ -4967,7 +4985,7 @@ function renderCoStage(){
   const k=n>8?Math.floor(_coShift*n):0, order=[...list.slice(k),...list.slice(0,k)];
   // 最後のページが8社に満たないときは、最初の企業を続けて入れて空きを作らない
   const filled=n>8?[...order,...order.slice(0,(8-n%8)%8)]:order;
-  el.innerHTML=`<div class="sl">協賛<span class="st-num">全<b>${n}</b>社</span></div><p class="st-thx">ご協賛ありがとうございます。</p>${pagerHtml(filled.map(coTile),8,'co-grid')}${n>8?'<button type="button" class="co-all" onclick="switchPageByName(\'donation\')">すべての協賛企業を見る</button>':''}`;
+  el.innerHTML=`<div class="sl">協賛<span class="st-num">全<b>${n}</b>社</span></div><p class="st-thx">押すと、応援メッセージが見られます。</p>${pagerHtml(filled.map(coTile),8,'co-grid')}${n>8?'<button type="button" class="co-all" onclick="switchPageByName(\'donation\')">すべての協賛企業を見る</button>':''}`;
   startPager(el);
 }
 // 何枚かのページに分け、横に送れる枠を作る（1ページに収まれば、ただの一覧）
@@ -5018,7 +5036,7 @@ function runSpMarquee(el,loop,wait=1500){
 function showSpSlide(sponsors){
   const top=document.getElementById('spTopBanner'), n=sponsors.length, k=_spIdx%n, d=sponsors[k];
   _spCurrentId=d.id;
-  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${spFaceHtml(d)}</span>${n>1?`<span class="sp-prog"></span>`:''}`;
+  top.innerHTML=`<span class="sp-in${n>1?' roll-in':''}">${spLogoHtml(d)||spFaceHtml(d)}<span class="sp-fixed-body"><span class="sp-line"><span class="sp-fixed-badge">特別協賛</span>${n>1?`<span class="sp-count"><b>${k+1}</b> / ${n}社</span>`:''}</span><span class="sp-fixed-name">${esc(d.name)}</span><span class="sp-fixed-msg">${esc(d.note||'東岐波クラブの子どもたちを応援しています。')}</span></span>${d.logo?spFaceHtml(d):''}</span>${n>1?`<span class="sp-prog"></span>`:''}`;
   _syncSpTopHeight();
   if(_spTimer) clearTimeout(_spTimer);
   const name=top.querySelector('.sp-fixed-name'), msg=top.querySelector('.sp-fixed-msg'), run=(loop,wait)=>Math.max(runSpMarquee(name,loop,wait),runSpMarquee(msg,loop,wait));
