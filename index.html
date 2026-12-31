@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=18"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=19"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1643,6 +1643,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 .no{flex:none;display:inline-block;width:24px;height:24px;box-sizing:border-box;border:2px solid #aeb8cc;border-radius:50% !important;background:#fff;color:#42506d;font:700 14px/20px var(--f-num);text-align:center;text-decoration:none;} .no.done{border-color:#d61f77;} .no.live{border-color:#d61f77;background:#d61f77;color:#fff;} .no+.no{margin-left:3px;} .rn{display:inline-flex;align-items:center;gap:4px;} .rn .no{margin:0;} .tt2 .no{width:21px;height:21px;margin:0 1px;font-size:12.5px;line-height:17px;vertical-align:1px;} .lk>b small.tm{font-family:var(--f-num) !important;font-size:19px !important;font-weight:500;color:#42506d;} html.uni .lk{padding:10px 0;} html.uni .lk>b{flex-basis:92px;font-size:28px;letter-spacing:.02em;} html.uni .lk>b i{margin:0 5px;font-size:15px;color:#8a94ab;} html.uni .lk>b em{letter-spacing:0;} html.uni .lk>b small{display:block;line-height:1.5;letter-spacing:0;} html.uni .lk>span{font-size:15px;} html.uni .lk .win{font-weight:900;}
 .sr-view{display:flex;margin:0 0 14px;border-bottom:3px solid var(--sbd);} .sr-view button{flex:1;min-height:46px;border:none;background:none;color:var(--sbd);font:700 16px var(--f-body);cursor:pointer;} .sr-view button.on{background:var(--sbp);box-shadow:inset 0 -5px 0 var(--pk);font-weight:900;}
 .bk-t{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--sbd);font-weight:700;} .bk-t b{flex:none;padding:1px 11px;background:var(--pk);color:#fff;font-size:15px;} #infoBlocks .kv,#latestScoreboard .kv{padding-top:14px;}
+@media(max-width:350px){html.uni .lk-t tbody th{font-size:12px}html.uni .lk-t th,html.uni .lk-t td{padding-left:1px;padding-right:1px}}
 </style>
 </head>
 <body>
@@ -9445,7 +9446,7 @@ function renderBlockAdminList(){
       </div>
       <div style="padding:10px 12px;">
         ${isLeague
-          ? `<div style="font-size:11px;color:#888;margin-bottom:6px;">順位は自動で決まります（パートリンクは勝ち点→得失点差）。どちらも同じときは「手動順位」に数字を入れると確定できます</div>${renderLeagueStandings(b, true)}`
+          ? `<div style="font-size:11px;color:#888;margin-bottom:6px;">順位は自動で決まります（パートリンクは勝ち点→得失点差→得点の多い順）。すべて同じときは「手動順位」に数字を入れると確定できます</div>${renderLeagueStandings(b, true)}`
           : `<div style="font-size:11px;color:#888;margin-bottom:6px;">チーム名をタップして直接編集できます</div>${renderBlockTournament(b, true)}`}
       </div>
     </div>
@@ -9479,14 +9480,15 @@ function computeLeagueStandings(block){
   });
   const list=order.map(t=>stats[t]), link=!!roundObj.link;
   list.forEach(x=>{ x.pts=x.win*3+x.draw; }); // 勝ち3点・引き分け1点・負け0点
-  // 自動順：勝数の多い順→得失点差の多い順
-  list.sort((a,b)=>(link?b.pts-a.pts:b.win-a.win)||((b.rs-b.ra)-(a.rs-a.ra)));
+  // 自動順：勝数の多い順→得失点差の多い順。パートリンクは勝ち点→得失点差→得点の多い順
+  // （得失点差と得点が同じなら失点も必ず同じになるため、失点での比較は要らない）
+  list.sort((a,b)=>(link?b.pts-a.pts:b.win-a.win)||((b.rs-b.ra)-(a.rs-a.ra))||(link?b.rs-a.rs:0));
   // 手動順位が設定されているチームはそれを優先。未設定チームは自動順のまま後ろに続く。
   list.forEach((row,autoIdx)=>{ row._sortKey=(manualRanks[row.team]!=null&&manualRanks[row.team]!=='')?Number(manualRanks[row.team]):(9000+autoIdx); });
   list.sort((a,b)=>a._sortKey-b._sortKey);
   list.forEach((row,i)=>{ row.rank=i+1; row.manualRank=manualRanks[row.team]!=null?manualRanks[row.team]:'';
-    // パートリンクは勝ち点→得失点差の順。両方とも同じときだけ同じ順位で出す（手動順位を入れると確定）
-    if(link&&i>0&&row.manualRank===''&&list[i-1].manualRank===''&&list[i-1].pts===row.pts&&list[i-1].rs-list[i-1].ra===row.rs-row.ra) row.rank=list[i-1].rank; });
+    // パートリンクは、勝ち点・得失点差・得点がすべて同じときだけ同じ順位で出す（手動順位を入れると確定）
+    if(link&&i>0&&row.manualRank===''&&list[i-1].manualRank===''&&list[i-1].pts===row.pts&&list[i-1].rs-list[i-1].ra===row.rs-row.ra&&list[i-1].rs===row.rs) row.rank=list[i-1].rank; });
   return list;
 }
 
@@ -9509,7 +9511,7 @@ function renderLeagueStandings(block, editable){
   const standings=computeLeagueStandings(block), link=isLinkBlock(block);
   if(!editable){
     const any=standings.some(x=>x.played);
-    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th></tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td></tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。勝ち点が同じときは得失点差で決めます。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3>${link?linkListHtml(block):`<div class="lk-list">${blockMatches(block).map(m=>linkRowHtml(block,m)).join('')}</div>`}`;
+    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th>${link?'<th>得点</th>':''}</tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td>${link?`<td>${x.rs}</td>`:''}</tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。勝ち点が同じときは、得失点差、得点の多い順で決めます。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3>${link?linkListHtml(block):`<div class="lk-list">${blockMatches(block).map(m=>linkRowHtml(block,m)).join('')}</div>`}`;
   }
   const bracket=typeof block.bracket==='string'?JSON.parse(block.bracket):block.bracket;
   const matches=(bracket[0]&&bracket[0].matches)||[];
