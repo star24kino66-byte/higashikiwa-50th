@@ -177,19 +177,20 @@ function toStoragePath(value){
 // 2026/7/16〜：サムネイル画像の読み込み失敗時に、少し間を空けて自動で再読み込みする。
 // 投稿直後（R2への書き込みが完了した直後）に承認画面等で即座にサムネイルを表示しようとすると、
 // ごく短い伝播ラグに当たって「壊れた画像」に見えることがあるため、その一時的な失敗を吸収する。
-// <img onerror="imgRetry(this)">として使う。最大3回、間隔を空けてリトライし、それでも
+// <img onerror="imgRetry(this)">として使う。最大4回、間隔を空けてリトライし、それでも
 // 失敗する場合は諦めて壊れたアイコンのまま（＝一時的な問題ではなく実体が無い等の可能性）。
+// 2026/12/31〜：大会当日に見る人が集中すると、写真の置き場が一時的に断ることがある（429）。
+// 全員が同時に取り直さないよう、待ち時間をばらつかせて4回まで取り直す。
 function imgRetry(el){
-  const n=parseInt(el.dataset.retryN||'0',10);
-  const delays=[600,1500,3000];
-  if(n>=delays.length) return;
+  const bare=u=>String(u||'').replace(/[?&]_retry=\d+$/,''), base=bare(el.src);
+  if(el.dataset.origSrc!==base){ el.dataset.origSrc=base; el.dataset.retryN='0'; } // 別の写真に替わったら数え直す
+  const n=parseInt(el.dataset.retryN||'0',10), wait=[[600,1000],[2000,3000],[6000,8000],[20000,20000]][n];
+  if(!wait) return;
   el.dataset.retryN=String(n+1);
-  if(!el.dataset.origSrc) el.dataset.origSrc=el.src;
-  const base=el.dataset.origSrc;
-  setTimeout(()=>{
-    el.src=base+(base.indexOf('?')>-1?'&':'?')+'_retry='+Date.now();
-  }, delays[n]);
+  setTimeout(()=>{ if(bare(el.src)===base) el.src=base+(base.indexOf('?')>-1?'&':'?')+'_retry='+Date.now(); }, wait[0]+Math.random()*wait[1]);
 }
+// ロゴ・選手・協賛の写真など、すべての画像に同じ取り直しを効かせる
+document.addEventListener('error',e=>{ const t=e.target; if(t&&t.tagName==='IMG'&&!t.getAttribute('onerror')&&String(t.src).startsWith(STORAGE_PUBLIC_URL+'/')) imgRetry(t); },true);
 // 2026/7/16〜：画像はWebP優先で保存（対応ブラウザではJPEGよりファイルサイズを削減）。
 // canvasからBlobを生成する箇所は必ずこれを経由する。WebPエンコード非対応のブラウザでは
 // canvas.toBlob(...,'image/webp',...)が黙ってPNG等にフォールバックすることがあるため、
@@ -4876,7 +4877,7 @@ function renderBest9Grid(){
     card.className='best9-pub-card'+(isDummy?'':' has-photo');
     const photoThumbSrc=isDummy?null:((photo.thumbSmall&&(photo.thumbSmall.startsWith('data:')||photo.thumbSmall.startsWith('http')))?photo.thumbSmall:photo.thumb);
     const imgHtml=(photoThumbSrc&&(photoThumbSrc.startsWith('data:')||photoThumbSrc.startsWith('http')))
-      ?`<img src="${photoThumbSrc}" data-full="${photo.thumb||''}" class="best9-pub-img clickable-photo" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      ?`<img src="${photoThumbSrc}" data-full="${photo.thumb||''}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
       :`<div class="best9-pub-emoji">📷</div>`;
     // 賞名が長い場合（例：ベストショット賞）はバッジのフォントを一段小さくして1行に収める
     const badgeLongCls=(catName&&catName.length>=7)?' badge-long':'';
@@ -4907,7 +4908,7 @@ function renderBest9Grid(){
     card.className='best9-pub-card best9-like-card'+(isDummy?'':' has-photo');
     const pThumbSrc=isDummy?null:((p.thumbSmall&&(p.thumbSmall.startsWith('data:')||p.thumbSmall.startsWith('http')))?p.thumbSmall:p.thumb);
     const imgHtml=(pThumbSrc&&(pThumbSrc.startsWith('data:')||pThumbSrc.startsWith('http')))
-      ?`<img src="${pThumbSrc}" data-full="${p.thumb||''}" class="best9-pub-img clickable-photo" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      ?`<img src="${pThumbSrc}" data-full="${p.thumb||''}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
       :`<div class="best9-pub-emoji">📷</div>`;
     const titleHtml=isDummy?'投稿をお待ちしています！':(p.n||'');
     const catHtml=isDummy?'':(catLabel[p.cat]||p.team||'')+((!isDummy&&p.player&&p.player!=='（チーム全体）')?'・'+p.player:'');
@@ -5540,7 +5541,7 @@ function renderPhotoModalList(keepPage){
     const bestBadge=p.isBest?`<div class="best-badge">🏆 ${esc(catLabel[p.cat]||p.cat)} 受賞</div>`:'';
     const modalThumbSrc=(p.thumbSmall&&(p.thumbSmall.startsWith('data:')||p.thumbSmall.startsWith('http')))?p.thumbSmall:p.e;
     const imgHtml=(modalThumbSrc&&(modalThumbSrc.startsWith('data:')||modalThumbSrc.startsWith('http')))
-      ?`<img src="${modalThumbSrc}" data-full="${p.thumb||p.e||''}" class="photo-modal-card-img clickable-photo" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      ?`<img src="${modalThumbSrc}" data-full="${p.thumb||p.e||''}" class="photo-modal-card-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
       :`<div class="photo-modal-card-emoji">${p.e||'📷'}</div>`;
     html+=`<div class="photo-modal-card${p.isBest?' is-best':''}">
       ${bestBadge}
