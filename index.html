@@ -3164,7 +3164,7 @@ const cmFresh=c=>{ const d=Date.now()-new Date(c.created_at); return d>-2000&&d<
 function commentListHtml(g,one){
   const a=gameComments(g.id).reverse(); if(!a.length) return '';
   const all=one||_cmOpen.has(g.id), id=esc(g.id);
-  return `<div class="cm"><b class="cm-h">実況</b><ol>${(all?a:a.slice(0,3)).map(c=>`<li class="${cmFresh(c)?'new':''}"><small>${esc(c.inning)}<time>${cmTime(c)}</time></small><span>${esc(c.msg)}</span></li>`).join('')}</ol>${!one&&a.length>3?`<button type="button" data-g="${id}" onclick="toggleComments(this.dataset.g)">${all?'新しい3つだけにする':`実況をすべて見る（${a.length}）`}</button>`:''}</div>`;
+  return `<div class="cm"><b class="cm-h">実況</b><ol>${(all?a:a.slice(0,3)).map(c=>`<li data-cm="${esc(c.id)}" class="${cmFresh(c)?'new':''}"><small>${esc(c.inning)}<time>${cmTime(c)}</time></small><span>${esc(c.msg)}</span></li>`).join('')}</ol>${!one&&a.length>3?`<button type="button" data-g="${id}" onclick="toggleComments(this.dataset.g)">${all?'新しい3つだけにする':`実況をすべて見る（${a.length}）`}</button>`:''}</div>`;
 }
 function toggleComments(id){ _cmOpen.has(id)?_cmOpen.delete(id):_cmOpen.add(id); if(currentModalType==='games') renderGamesModalList(); }
 /* 実況の入力（運営者） */
@@ -5362,7 +5362,9 @@ async function deleteMyPost(id){
 }
 let _gmBlock=null;
 // 対戦表と試合結果の窓を開く（ブロックを省くと、いま見ている級の先頭）
+let _gmOrder=null; // 開いたときの試合の並び。開いている間は入れ替えない
 function openGames(blockId){
+  _gmOrder=null;
   const list=BLOCKS.filter(b=>!_scClass||blockClass(b)===_scClass);
   _gmBlock=blockId||(list[0]||BLOCKS[0]||{}).id||null; openModal('games');
   const box=document.querySelector('#modalOverlay .modal-box'); if(box) box.scrollTop=0;
@@ -5378,9 +5380,12 @@ function renderGamesModalList(){
   if(block) html+=block.format==='league'?renderLeagueStandings(block,false):knockoutView(block);
   const order=block?blockMatches(block).map(m=>m.id):[], games=(block?GAMES.filter(g=>g.block_id===block.id):GAMES).slice();
   games.sort((a,b)=>(a.status==='live'?0:1)-(b.status==='live'?0:1)||order.indexOf(a.match_id)-order.indexOf(b.match_id));
+  if(_gmOrder){ const at=g=>{ const i=_gmOrder.indexOf(g.id); return i<0?999:i; }; games.sort((a,b)=>at(a)-at(b)); }
+  _gmOrder=games.map(g=>g.id);
+  const keep=keepScroll();
   if(games.length) html+='<h3 class="gm-h">回ごとの得点</h3>'+games.map(g=>gameBoardHtml(g)).join('');
   else html+='<p class="gm-none">試合が始まると、ここに回ごとの得点が出ます</p>';
-  el.innerHTML=html; games.forEach(g=>markGameViewed(g.id));
+  el.innerHTML=html; keep(); games.forEach(g=>markGameViewed(g.id));
 }
 
 let _modalPhotoCatFilter=''; // ''=すべての賞をまとめて表示
@@ -8931,12 +8936,18 @@ function renderLatestScoreboard(){
 }
 // 試合を押したとき：その試合の得点と実況をまとめて見せる（開いている間も自動で変わる）
 let _gmGame='';
-function openGame(id){ _gmGame=id; openModal('game'); document.querySelector('#modalOverlay .modal-box').scrollTop=0; }
+// 下のほうを読んでいる途中で実況が増えても、読んでいた行が動かないようにする
+function keepScroll(){
+  const box=document.querySelector('#modalOverlay .modal-box'), top=box.getBoundingClientRect().top, vis=[...box.querySelectorAll('[data-cm]')].find(x=>x.getBoundingClientRect().top>=top+60), id=vis&&vis.dataset.cm, y=vis&&vis.getBoundingClientRect().top, t=box.scrollTop;
+  return ()=>{ if(t<=0) return; box.scrollTop=t; if(!id) return; const n=[...box.querySelectorAll('[data-cm]')].find(x=>x.dataset.cm===id); if(n) box.scrollTop+=n.getBoundingClientRect().top-y; };
+}
+function openGame(id){ _gmGame=id;  openModal('game'); document.querySelector('#modalOverlay .modal-box').scrollTop=0; }
 function renderGameModal(){
   const g=GAMES.find(x=>x.id===_gmGame), el=document.getElementById('modalList'); if(!g){ closeModal(); return; }
   const b=BLOCKS.find(x=>x.id===g.block_id);
   document.getElementById('modalTitle').textContent=b?b.name:'試合速報';
-  el.innerHTML=gameBoardHtml(g,true)+`<button type="button" class="more-btn" data-b="${esc(g.block_id||'')}" onclick="openGames(this.dataset.b)">対戦表とほかの試合を見る</button>`; markGameViewed(g.id);
+  const keep=keepScroll();
+  el.innerHTML=gameBoardHtml(g,true)+`<button type="button" class="more-btn" data-b="${esc(g.block_id||'')}" onclick="openGames(this.dataset.b)">対戦表とほかの試合を見る</button>`; keep(); markGameViewed(g.id);
 }
 // 回ごとの得点表
 function gameBoardHtml(g,one){
