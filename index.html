@@ -9004,7 +9004,7 @@ function linkRingHtml(block){
 function blockFigHtml(b){
   if(b.format!=='league') return knockoutView(b);
   const ring=isLinkBlock(b)?linkRingHtml(b):'', played=blockMatches(b).some(m=>matchResult(b,m).g);
-  return played||!ring?renderLeagueStandings(b,false)+(ring?'<h3 class="gm-h">組み合わせ</h3>'+ring:''):ring+'<div class="lk-list">'+blockMatches(b).map((m,i)=>linkRowHtml(b,m,i+1)).join('')+'</div>';
+  return played||!ring?ring+(ring?'<h3 class="gm-h">順位</h3>':'')+renderLeagueStandings(b,false):ring+'<div class="lk-list">'+blockMatches(b).map((m,i)=>linkRowHtml(b,m,i+1)).join('')+'</div>';
 }
 let _pvBlock='', BLOCKS_TENTATIVE=false;
 function pickBlock(id){ _pvBlock=id; const b=BLOCKS.find(x=>x.id===id); if(b&&blockClass(b)) _scClass=blockClass(b); renderLatestScoreboard(); }
