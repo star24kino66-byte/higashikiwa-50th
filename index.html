@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=21"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=23"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -4218,6 +4218,15 @@ async function saveTeamsRoster(teams){
   }
   TEAMS_ROSTER=teams;
 }
+// 1回の取得は1000件までなので、超えた分は続きを取りに行く（件数が増えても、新しいものが抜けないように）
+async function selectAll(make){
+  let all=[];
+  for(let i=0;i<20;i++){
+    const {data,error}=await make().range(i*1000,i*1000+999); if(error) return {data:null,error};
+    all=all.concat(data||[]); if((data||[]).length<1000) break;
+  }
+  return {data:all,error:null};
+}
 // 管理者としてログイン中か（一般の人には見せない列を読み込むかどうかの判定に使う）
 async function isLoggedIn(){
   try{ const {data}=await sb.auth.getSession(); return !!(data&&data.session); }catch(e){ return false; }
@@ -5609,7 +5618,7 @@ let bestShots={}; // Supabaseから読み込む（loadSettingsFromSupabaseで取
 // Supabaseから写真を全件読み込んでpendingPhotos・approvedPhotosExtraに反映
 async function loadPhotosFromSupabase(){
   try{
-    const {data,error}=await sb.from('photos').select('*').order('created_at',{ascending:true});
+    const {data,error}=await selectAll(()=>sb.from('photos').select('id,seq_no,cat,title,author,team,player,status,image_url,thumb_url,likes,created_at').order('created_at',{ascending:true}).order('id',{ascending:true}));
     if(error){ console.error('photos読み込みエラー:',error.message||error); return false; }
     pendingPhotos=(data||[]).filter(r=>r.status==='pending').map(r=>({
       _id:r.id, seqNo:r.seq_no, cat:r.cat, n:r.title, author:r.author,
@@ -5633,7 +5642,7 @@ async function loadPhotosFromSupabase(){
 // Supabaseからメッセージを全件読み込んでpendingCheers・approvedCheersExtraに反映
 async function loadCheersFromSupabase(){
   try{
-    const {data,error}=await sb.from('messages').select('*').order('created_at',{ascending:true});
+    const {data,error}=await selectAll(()=>sb.from('messages').select('id,seq_no,team,name,from_label,msg,status,created_at,player_id').order('created_at',{ascending:true}).order('id',{ascending:true}));
     if(error){ console.error('Supabase読み込みエラー詳細:', error.message||error); return false; }
     pendingCheers=(data||[]).filter(r=>r['status']==='pending').map(r=>({
       _id:r.id, seqNo:r.seq_no, team:r['team'], name:r['name'], from:r['from_label'], msg:r['msg'], submittedAt:r['created_at'], playerId:r['player_id']||null
@@ -6984,10 +6993,18 @@ function renderCheerStar(){
   el.innerHTML=`<div class="cs-in"><div class="cs-to">${esc(c.team)}${c.name==='（チーム全体）'?'のみんなへ':'　'+esc(c.name)+' さんへ'}</div><p class="cs-msg${c.msg.length>26?' long':''}">${esc(c.msg)}</p><div class="cs-from">${esc(c.from)}より</div></div>`;
   if(n>1) _csTimer=setTimeout(()=>{ _csIdx++; renderCheerStar(); },6000);
 }
+// 流れるカードは60件まで：新しい20件と、開くたびに変わる40件（件数が増えてもスマホが重くならないように）
+const _flowKey=new Map();
+function flowCheers(){
+  if(CHEERS.length<=60) return CHEERS;
+  const key=c=>{ if(!_flowKey.has(c._id)) _flowKey.set(c._id,Math.random()); return _flowKey.get(c._id); };
+  const old=CHEERS.slice(0,-20).sort((a,b)=>key(a)-key(b)).slice(0,40), on=new Set(old.concat(CHEERS.slice(-20)));
+  return CHEERS.filter(c=>on.has(c)).sort((a,b)=>key(a)-key(b));
+}
 function rebuildCheerRows(force){
   // 並び順が取得タイミングで多少ゆらいでも「中身が同じなら再描画しない」ようにするため、
   // idを一度ソートしてから signature を作る（表示順自体はCHEERSの並びをそのまま使う）
-  const sig=CHEERS.map(c=>c._id).slice().sort().join(',');
+  const flow=flowCheers(), sig=flow.map(c=>c._id).slice().sort().join(',');
   const none=CHEERS.length===0;
   document.getElementById('cheerEmpty').style.display=none?'':'none';
   document.getElementById('cheerMoreBtn').style.display=none?'none':'';
@@ -7000,7 +7017,7 @@ function rebuildCheerRows(force){
   document.getElementById('cheerRowB').innerHTML='';
   document.getElementById('cheerRowC').innerHTML='';
   const cA=[],cB=[],cC=[];
-  CHEERS.forEach((c,i)=>{(i%3===0?cA:i%3===1?cB:cC).push(c);});
+  flow.forEach((c,i)=>{(i%3===0?cA:i%3===1?cB:cC).push(c);});
   buildCheerCol('cheerRowA',cA);
   buildCheerCol('cheerRowB',cB);
   buildCheerCol('cheerRowC',cC);
@@ -7649,16 +7666,20 @@ function renderAlbumAdmin(){
     photos:async()=>{ const n=approvedPhotosExtra.length, r=await _schedulePhotosSync.now(); if(r!==false&&approvedPhotosExtra.length>n) showToast('📷 写真が公開されました！',false); return r; },
     messages:async()=>{ const n=approvedCheersExtra.length, r=await _scheduleMessagesSync.now(); if(r!==false&&approvedCheersExtra.length>n) showToast('💬 応援メッセージが公開されました！',false); return r; }
   };
-  // 写真・応援・名簿などは量が多いので、そのページを見ている人は約45秒、ほかの人は3分に1回までにする
-  const _syncGap={ photos:'photo', messages:'cheer', teams:'players', speed:'speed', donors:'donation' };
-  let _syncing=null;
+  // 写真・応援・名簿などは量が多いので、変わっても取り直すのは、そのページを見ている人だけ（右の数字はミリ秒。その間に1回まで）。
+  // ほかの人は15分に1回まで。ページを開いたときは、すぐに最新を確かめる
+  const _syncGap={ photos:[['photo'],55000], messages:[['cheer','players'],55000], teams:[['players'],55000], speed:[['speed'],25000], donors:[['donation'],55000] };
+  const _tooSoon=t=>{ const g=_syncGap[t]; return !!g&&Date.now()-(_syncAt[t]||_startAt)<(g[0].some(_pageOn)?(_syncAt[t]?g[1]:0):900000); };
+  const _startAt=Date.now();
+  let _syncing=null, _pageT=0;
+  window.syncOnPage=()=>{ if(_realtimeOk||DEMO) return; clearTimeout(_pageT); _pageT=setTimeout(()=>{ if(Object.values(_syncGap).some(g=>g[0].some(_pageOn))) _syncMarks(); },400); };
   function _syncMarks(all){ return _syncing||(_syncing=_syncMarksRun(all).finally(()=>{ _syncing=null; })); }
   async function _syncMarksRun(all){
     const m=await _readMarks(); if(!m) return false;
     if(!_marks) _marks={}; // はじめの番号が読めなかったときは、全部を取り直しの対象にする
     for(const t of Object.keys(_syncJobs)){
       if(m[t]===undefined||m[t]===_marks[t]) continue;
-      if(!all&&_syncGap[t]&&Date.now()-(_syncAt[t]||0)<(_pageOn(_syncGap[t])?40000:180000)) continue; // 番号は進めず、次の機会に取る
+      if(!all&&_tooSoon(t)) continue; // 番号は進めず、次の機会に取る
       try{ if(await _syncJobs[t]()!==false){ _marks[t]=m[t]; _syncAt[t]=Date.now(); } }catch(e){ console.warn('更新に失敗（次回やり直します）:',t,e); }
     }
     return true;
@@ -7740,6 +7761,7 @@ function switchPage(btn,pageId){
   (btn||document.querySelector('.page-nav-btn')).classList.add('on');
   document.querySelectorAll('.page-view').forEach(v=>v.classList.remove('on'));
   document.getElementById('page-'+pageId).classList.add('on');
+  if(window.syncOnPage) syncOnPage(); // 開いたページの中身を最新にする
   window.scrollTo(0,0); // 前のページで下へ送った位置を引き継がず、必ず先頭から見せる
   // 寄付金ページに切り替えたらメーター同期
   if(pageId==='donation') syncDonationPage();
@@ -10115,7 +10137,7 @@ const spQueueKey=()=>'hk_speedQueue_'+siteKey();
 function spQueue(){ return loadLS(spQueueKey(),[])||[]; }
 async function loadSpeedFromSupabase(){
   try{
-    const {data,error}=await sb.from('speed_records').select(await isLoggedIn()?'*':'id,person_key,name,team,grade,pitch,swing,created_at').order('created_at',{ascending:true});
+    const {data,error}=await (async cols=>selectAll(()=>sb.from('speed_records').select(cols).order('created_at',{ascending:true}).order('id',{ascending:true})))(await isLoggedIn()?'*':'id,person_key,name,team,grade,pitch,swing,created_at');
     if(error){ console.error('speed_records読み込みエラー:',error.message||error); return false; }
     const ids=new Set((data||[]).map(r=>r.id));
     SPEED=(data||[]).concat(spQueue().filter(r=>!ids.has(r.id)));

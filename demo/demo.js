@@ -34,7 +34,7 @@
      9:30からの経過分 now を進めると、その時点の途中経過になる */
   const AT=['東岐波クラブA','あかつきクラブ','いなほ少年団','うみかぜ野球クラブ','えがおクラブ','おおぞら少年団','かがやき野球クラブ','きぼうクラブ','くろしお少年団','こだま野球クラブ','さざなみクラブ','しらかば少年団','すばる野球クラブ','せせらぎクラブ','たいよう少年団','つばさ野球クラブ','ときわクラブ','なぎさ少年団','にじいろ野球クラブ','はやてクラブ'];
   const CT=['東岐波クラブC','ひかり少年団','ふたばクラブ','ほしぞら少年団','まつかぜクラブ','みはらし少年団','むさしクラブ','やまびこ少年団','ゆうやけクラブ','わかば少年団'];
-  /* ===== 本番くらいの量の見本：30チーム・選手約430人・応援160件・写真300枚・スピード200件 =====
+  /* ===== 本番くらいの量の見本：30チーム・選手約430人・応援500件・写真300枚・スピード200件 =====
      選手の絵、集合写真、投稿写真は、ここで部品を組み合わせて描く（画像ファイルは増やさない） */
   const NAMES='はると ひなた そうた さくら ゆうと あおい れん ひまり みなと つむぎ だいち りん かいと こはる いつき すみれ けんた ほのか しょうま めい たける かえで そら ゆい こうき ひかり あさひ なお りく いろは まさと すず はやて みお つばさ ことね だいき みらい ゆうま あかり じん ふうか しんや ちなつ こたろう わかな たくみ のぞみ'.split(' ');
   const DREAM='プロ野球選手 メジャーリーガー 消防士 パティシエ 学校の先生 お医者さん 大工さん ユーチューバー 電車の運転士 獣医さん 警察官 甲子園に出る ゲームを作る人 パイロット 野球のコーチ 看護師さん'.split(' ');
@@ -93,17 +93,21 @@
   const at=(d,m)=>new Date(Date.UTC(2027,9,10-d,0,0)+m*60000).toISOString(); // 大会のd日前
   // 応援メッセージ
   const FROM='お母さん お父さん おばあちゃん おじいちゃん 保護者一同 コーチ お姉ちゃん 弟より OBより 近所のファン 担任の先生 応援団'.split(' ');
-  const MSG_T=['練習の成果を、思いきり出しておいで！','遠くからでも、心はベンチにいるよ。','最後のアウトまで、何が起きるかわからない！','声が出ているチームは強い。いつもの声で！','東岐波クラブ50周年、招待ありがとうございます！','暑い日の練習を乗りこえたみんななら大丈夫。','勝っても負けても、胸を張って帰っておいで。','全員野球で、一つでも多く勝とう！','仲間のミスは、みんなで取り返そう。','あいさつも全力！かっこいいチームです。','お弁当を作って待っています。','一球一球を大切に。','笑顔で始めて、笑顔で終わろう。','新しい友だちも、たくさん作ってきてね。','いつも通り、楽しんだもの勝ち！','グラウンドのみんなは、町の宝です。','くつひもをしめて、さあ行こう！','元気なプレーに、いつも励まされています。'];
-  const MSG_P=['はじめてのヒット、今でも覚えているよ。今日も一本！','毎朝の素振り、ちゃんと見ていたよ。','あせらず、自分のスイングで！','どんな打球も、最後まであきらめないで。','大きな声、応援席まで届いています。','ケガをしてもどってきた姿に、感動しました。','背番号がよく似合っているよ！','三振してもいい。思いきり振っておいで。','守備のうまさは、チームでいちばん！','がんばりやさんのあなたが、ほこりです。','帰ったら、好きなものを作るね。','いつも道具をかたづけてくれて、ありがとう。','足の速さで、かき回してやれ！','キャッチボールの相手、いつでもするぞ。'];
+// 前半と後半を組み合わせて、同じ文が並ばないようにする
+  const MSG=[['練習の成果を、思いきり出しておいで。|遠くからでも、心はベンチにいるよ。|勝っても負けても、胸を張って。|声が出ているチームは強い！|暑い日の練習を乗りこえたね。|50周年の大会、おめでとうございます。|あいさつも全力、かっこいいチームです。|グラウンドのみんなは、町の宝です。|招待ありがとうございます。|いよいよ本番だね。|朝早くからの準備、おつかれさま。|みんなの元気に、いつも励まされています。|毎週の試合、楽しみに見ています。|新しいユニフォーム、似合っているよ。|最後のアウトまで、わからない！|今日の空は、みんなのためにあるよ。'.split('|'),'一球一球を大切に。|全員野球でいこう！|笑顔で始めて、笑顔で終わろう。|仲間のミスは、みんなで取り返そう。|いつも通り、楽しんだもの勝ち！|お弁当を作って待っています。|くつひもをしめて、さあ行こう！|新しい友だちも作ってきてね。|ケガにだけは気をつけて。|応援席から、大きな声を送ります。|一つでも多く勝とう！|水分もわすれずに。|思い出に残る一日にしよう。|ベンチの声も、立派な戦力だよ。'.split('|')],['はじめてのヒット、今でも覚えているよ。|毎朝の素振り、ちゃんと見ていたよ。|背番号がよく似合っているよ！|大きな声、応援席まで届いています。|ケガからもどってきた姿に、感動しました。|守備のうまさは、チームでいちばん！|がんばりやさんのあなたが、ほこりです。|いつも道具をかたづけてくれて、ありがとう。|キャッチボール、上手になったね。|足の速さは、チームの武器だよ。|小さい子にやさしい姿、見ていました。|くやし涙の分だけ、強くなったね。|バットを振る音が、変わってきたよ。|家でもボールをはなさないね。|仲間を思う気持ちが、すてきです。'.split('|'),'今日も一本たのむよ！|自分のスイングで！|最後まであきらめないで。|三振してもいい、思いきり振っておいで。|帰ったら、好きなものを作るね。|楽しんでおいで。|ずっと応援しているよ。|深呼吸して、いつも通りに。|かき回してやれ！|笑った顔がいちばんだよ。|次の一球に集中！|自信を持って、いってらっしゃい。|ホームで待ってるよ。'.split('|')]];
   let mn=messages.length; messages.forEach((m,i)=>{ m.created_at=at(20-i,i*37); });
-  const addMsg=(t,p,i)=>messages.push({id:'demo_m'+mn,seq_no:++mn,team:t.name,name:p?p.name:ALL,msg:(p?MSG_P:MSG_T)[(p?i*5+3:i*7)%(p?MSG_P:MSG_T).length],from_label:FROM[(i*5+(p?0:4))%FROM.length],status:'approved',player_id:p?p.id:null,created_at:at(Math.max(0,10-Math.floor(i/16)),i*53%720)});
-  { const q=[]; TEAMS.forEach((t,ti)=>{ const n=ti<2?19:4; for(let i=0;i<n;i++) q.push([t,ti!==1&&i%2?t.roster[(i*3)%t.roster.length]:null]); }); for(let i=0;i<q.length;i++){ const x=q[(i*37)%q.length]; addMsg(x[0],x[1],i); } }
+  let kp=0, kt=0;
+  const addMsg=(t,p,i)=>messages.push({id:'demo_m'+mn,seq_no:++mn,team:t.name,name:p?p.name:ALL,msg:(([a,b],k)=>a[k%a.length]+b[(k+Math.floor(k/a.length/b.length))%b.length])(MSG[p?1:0],p?kp++:kt++),from_label:FROM[(i*5+(p?0:4))%FROM.length],status:'approved',player_id:p?p.id:null,created_at:at(Math.max(0,12-Math.floor(i/38)),i*53%720)});
+  { const q=[]; TEAMS.forEach((t,ti)=>{ const n=ti<2?56:14; for(let i=0;i<n;i++) q.push([t,ti!==1&&i%2?t.roster[(i*3)%t.roster.length]:null]); }); for(let i=0;messages.length<500;i++){ const x=q[(i*37)%q.length]; addMsg(x[0],x[1],i); } }
   // 写真コンテスト
   photos.forEach((p,i)=>{ p.created_at=at(12-i,i*47%600); });
   { const q=[]; TEAMS.forEach((t,ti)=>{ const n=ti<2?24:ti%7===0?10:ti%2?9:8; for(let i=0;i<n;i++) q.push([t,ti]); }); const ck=Object.keys(KIND);
     for(let i=0;photos.length<300;i++){ const [t,ti]=q[(i*101)%q.length], cat=ck[(i*5+ti)%6], [sc,title]=KIND[cat][(i+ti*2)%KIND[cat].length], one=['bat','pitch','fly','run','mud','smile','rice'].includes(sc), p=one&&ti!==1?t.roster[(i*7+ti)%t.roster.length]:null, h=i*17+ti*5, n=p?Number(p.num):h%18+1, c=COL[ti%COL.length];
       const u=svg(600,600,bg(600,600,sc==='mud'?[2,0][h%2]:[0,0,1,2,0,3][h%6],h)+SC[sc](c,h,n)), id=photos.length;
       photos.push({id:'demo_p'+id,seq_no:id+1,cat,title,author:['お母さん','お父さん','保護者','カメラ係','おじいちゃん','マネージャー'][h%6],team:t.name,player:p?p.name:ALL,status:'approved',image_url:u,thumb_url:u,likes:(h*7)%34,created_at:at(i<120?Math.floor(9-i/14):0,(i*41)%330)}); } }
+  // 協賛・協力の一部には、お店の人の写真も付ける
+  const shop=h=>{ const sk=SKIN[h%4], hr=['#2a1c14','#55504c','#8a8a8a','#3b2618'][h%4], cl=['#1c3f94','#12664f','#b3261e','#4b2a8c','#e07a00','#37474f'][h%6], lady=h%2; return svg(300,300,`<rect width="300" height="300" fill="${['#cfe6fb','#ffe3ef','#fff2c9','#dcf3e4'][h%4]}"/>${lady?`<path d="M86 130Q80 40 150 40T214 130V214H86Z" fill="${hr}"/>`:''}<path d="M40 300Q46 214 150 210T260 300Z" fill="${cl}"/><path d="M126 190H174V222Q150 244 126 222Z" fill="${sk}"/><ellipse cx="150" cy="138" rx="54" ry="62" fill="${sk}"/><path d="M94 128Q92 62 150 60T206 128Q190 ${lady?92:104} 150 ${lady?98:92}T94 128Z" fill="${hr}"/><circle cx="130" cy="142" r="5"/><circle cx="170" cy="142" r="5"/>${h%3===0?'<g fill="none" stroke="#333" stroke-width="4"><circle cx="130" cy="142" r="16"/><circle cx="170" cy="142" r="16"/><path d="M146 142h8"/></g>':''}<path d="M130 168Q150 188 170 168" stroke="#8a2f22" stroke-width="5" fill="none" stroke-linecap="round"/>${h%4<2?`<path d="M104 240H196V300H104Z" fill="#fff" opacity=".9"/>`:''}`); };
+  donors.forEach((d,i)=>{ if(d.type==='sponsor'&&!d.photo_url&&!d.id.startsWith('demo_s')&&i%2===0){ d.photo_url=shop(i); d.contact=['店長','代表','スタッフ一同','オーナー'][i%4]+(i%4===2?'':' '+SEI[(i*3)%SEI.length]); } });
   // スピードコンテスト：学年が上がるほど速くなる。はじめは200件、開いている間に少しずつ増える
   const spWait=[]; { const pool=TEAMS.flatMap((t,ti)=>ti===1?[]:t.roster.map(p=>[t.name,p])); for(let i=0;i<240;i++) spWait.push(pool[(i*173+11)%pool.length]); }
   let vn=0; const addSpeed=t=>{ const [team,p]=spWait.shift(), g=parseInt(p.grade,10), b=rnd()+rnd(); speed.push({id:'demo_v'+vn++,person_key:p.id,name:p.name,team,grade:g,pitch:Math.round(36+g*8.5+b*11),swing:Math.round(43+g*9+b*12),created_at:new Date(t).toISOString()}); };
