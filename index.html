@@ -23,7 +23,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=15"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=16"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1627,6 +1627,12 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 .cma-w{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;} .cma-w button{min-height:42px;padding:0 12px;border:1px solid #b9c2d6;border-radius:8px;background:#fff;color:#16264a;font:700 15px inherit;font-family:inherit;cursor:pointer;} #cmTeams button{background:#e2f0e9;border-color:#7fb59d;} .cma-n{margin:3px 0 8px;text-align:right;font-size:13px;color:#58637c;} #cmStatus{min-height:22px;margin-top:8px;font-size:15px;font-weight:700;color:#11503a;} .cma p{margin:4px 0 12px;font-size:13.5px;line-height:1.7;color:#42506d;} .cma-s{width:100%;min-height:48px;border:2px solid #11503a;border-radius:10px;background:#fff;color:#11503a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;}
 #cmList{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto;} #cmList li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #dfe4ee;font-size:15px;line-height:1.5;color:#16264a;} #cmList li span{flex:1;min-width:0;overflow-wrap:anywhere;} #cmList small{display:block;font-size:12.5px;color:#58637c;} #cmList button{flex:none;min-width:58px;min-height:42px;border:1px solid #c9a0a0;border-radius:8px;background:#fff;color:#a01c1c;font-size:14px;font-family:inherit;cursor:pointer;} #cmList .none{color:#58637c;}
 [data-cheer]{cursor:pointer;} .pop-msg.solo{padding-top:18px;} .pop-from{margin-top:12px;font-size:16px;font-weight:700;color:var(--nv);text-align:right;}
+/* ---------- 組み合わせ（大会要綱・試合速報） ---------- */
+.rg{position:relative;max-width:420px;margin:6px auto 0;} .rg svg{display:block;width:100%;height:auto;} .rg line{stroke:var(--sbd);stroke-width:3;} .rg line.live{stroke:var(--pk);stroke-width:5;} .rg circle{fill:#fff;stroke:var(--sbd);stroke-width:3;} .rg text{font-family:var(--f-num);font-size:17px;font-weight:700;fill:var(--sbd);} .rg .done circle{fill:var(--sbd);} .rg .done text{fill:#fff;} .rg .live circle{fill:var(--pk);stroke:var(--pk);} .rg .live text{fill:#fff;}
+.rg span{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:33%;padding:6px 5px;border:3px solid var(--sbd);background:#fff;color:var(--sbd);font-size:14.5px;font-weight:700;line-height:1.3;text-align:center;overflow-wrap:anywhere;} .rg .host{background:var(--sbd);color:#fff;}
+.lk s{flex:0 0 24px;height:24px;border-radius:50%;background:var(--sbd);color:#fff;font:700 14px/24px var(--f-num);text-align:center;text-decoration:none;}
+.sr-view{display:flex;margin:0 0 14px;border-bottom:3px solid var(--sbd);} .sr-view button{flex:1;min-height:46px;border:none;background:none;color:var(--sbd);font:700 16px var(--f-body);cursor:pointer;} .sr-view button.on{background:var(--sbp);box-shadow:inset 0 -5px 0 var(--pk);font-weight:900;}
+.bk-t{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--sbd);font-weight:700;} .bk-t b{flex:none;padding:1px 11px;background:var(--pk);color:#fff;font-size:15px;} #infoBlocks .kv,#latestScoreboard .kv{padding-top:14px;}
 </style>
 </head>
 <body>
@@ -1691,7 +1697,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
   <div class="sl">試合速報・結果</div>
   <div id="latestScoreboard"></div>
   <div id="mvpAwardsSection" style="display:none;"></div>
-  <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openGames()">対戦表と全試合の結果を見る</button>
+  <button class="more-btn" id="gamesMoreBtn" style="display:none;" onclick="openGames()">全試合の結果を見る</button>
 </div>
 
 <!-- 特別協賛（大きな枠） -->
@@ -2313,6 +2319,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 
     <!-- トーナメント・リーグ戦設定 -->
     <div class="admin-section" id="tournamentAdmin">
+      <label class="admin-form-card" style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#16264a;line-height:1.5;"><input type="checkbox" id="tentativeChk" onchange="saveTentative(this.checked)" style="width:24px;height:24px;flex:none;">組み合わせに「仮」の印を付ける（決まったら外してください）</label>
       <div class="admin-form-card">
         <div class="admin-form-title">➕ ブロック作成</div>
         <div class="admin-form-row">
@@ -5377,7 +5384,7 @@ function renderGamesModalList(){
   let html='';
   if(cls.length>1) html+='<div class="sr-kind" role="group" aria-label="級">'+cls.map(c=>`<button type="button" class="${c===cur?'on':''}" aria-pressed="${c===cur}" onclick="openGames('${esc((BLOCKS.find(b=>blockClass(b)===c)||{}).id||'')}')">${esc(c)}</button>`).join('')+'</div>';
   if(same.length>1) html+='<div class="gm-tabs" role="group" aria-label="ブロック">'+same.map(b=>`<button type="button" class="${b===block?'on':''}" aria-pressed="${b===block}" onclick="openGames('${esc(b.id)}')">${esc(blockShort(b))}${GAMES.some(g=>g.block_id===b.id&&g.status==='live')?'<i aria-label="試合中"></i>':''}</button>`).join('')+'</div>';
-  if(block) html+=block.format==='league'?renderLeagueStandings(block,false):knockoutView(block);
+  if(block) html+=blockFigHtml(block);
   const order=block?blockMatches(block).map(m=>m.id):[], games=(block?GAMES.filter(g=>g.block_id===block.id):GAMES).slice();
   games.sort((a,b)=>(a.status==='live'?0:1)-(b.status==='live'?0:1)||order.indexOf(a.match_id)-order.indexOf(b.match_id));
   if(_gmOrder){ const at=g=>{ const i=_gmOrder.indexOf(g.id); return i<0?999:i; }; games.sort((a,b)=>at(a)-at(b)); }
@@ -7674,6 +7681,7 @@ async function loadSettingsFromSupabase(){
     if(row.key==='site_theme' && row.value){
       SITE_THEME=row.value;
     }
+    if(row.key==='blocks_tentative'){ const v=row.value==='true', c=document.getElementById('tentativeChk'); if(c) c.checked=v; if(v!==BLOCKS_TENTATIVE){ BLOCKS_TENTATIVE=v; renderLatestScoreboard(); } }
     if(row.key==='awards_enabled'){
       AWARDS_ENABLED=row.value==='true';
     }
@@ -8829,7 +8837,8 @@ function renderTournamentInfo(items){
   });
   if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
   const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
-  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+infoDayHtml(day,times,events)+infoRulesHtml(rules);
+  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+'<div id="infoBlocks" class="sc" style="display:none;"></div>'+infoDayHtml(day,times,events)+infoRulesHtml(rules);
+  renderInfoBlocks(true);
 }
 
 /* ---------- 対戦チームアコーディオン ---------- */
@@ -8865,7 +8874,7 @@ function scoreWaitHtml(){
 /* ---------- 試合速報（トップ）と対戦表 ----------
    ブロック名の先頭が「A級」「C級」なら級ごとに切り替えて表示する。
    回の表示は「終わった攻撃の点だけ入力する」前提で、先攻・後攻の入力数から決める */
-let _scClass='', _scPrev={}, _scUp={}, _scTimer=0;
+let _scView='live', _scClass='', _scPrev={}, _scUp={}, _scTimer=0;
 function blockClass(b){ const m=String(b&&b.name||'').normalize('NFKC').match(/^\s*([^\s級]{1,6}級)/); return m?m[1]:''; }
 function blockShort(b){ const n=String(b&&b.name||'').normalize('NFKC'), c=blockClass(b); return n.trim().slice(c.length).trim()||n; }
 function blockClasses(){ return [...new Set(BLOCKS.map(blockClass))].filter(Boolean); }
@@ -8914,17 +8923,20 @@ function scoreRowHtml(g){
 function renderLatestScoreboard(){
   updateTopLayout(); if(document.getElementById('adminMainView')?.style.display!=='none') renderCommentAdmin();
   const el=document.getElementById('latestScoreboard'); if(!el) return;
-  if(GAMES.length===0){ el.innerHTML=scoreWaitHtml(); _scPrev={}; return; }
+  const cls=blockClasses(); if(!cls.includes(_scClass)) _scClass=cls[0]||'';
+  renderInfoBlocks();
+  if(GAMES.length===0){ el.innerHTML=scoreWaitHtml()+(BLOCKS.length?'<h3 class="gm-h">組み合わせ</h3>'+blockPanelHtml(true):''); _scPrev={}; return; }
   // 点が入った試合は、数秒だけ「+2」のように知らせる
   const now=Date.now(); let fresh=false;
   GAMES.forEach(g=>{ const a=sumInnings(g.scoreA), b=sumInnings(g.scoreB), o=_scPrev[g.id];
     if(o&&(a>o.a||b>o.b)){ const k=a>o.a?'a':'b'; _scUp[g.id]={k,n:k==='a'?a-o.a:b-o.b,until:now+7000}; fresh=true; }
     _scPrev[g.id]={a,b}; });
   if(fresh){ clearTimeout(_scTimer); _scTimer=setTimeout(renderLatestScoreboard,7100); }
-  const cls=blockClasses(); if(!cls.includes(_scClass)) _scClass=cls[0]||'';
   const nLive=c=>GAMES.filter(g=>g.status==='live'&&(!c||blockClass(BLOCKS.find(b=>b.id===g.block_id))===c)).length;
   let html='';
   if(cls.length>1) html+='<div class="sr-kind" role="group" aria-label="級">'+cls.map(c=>`<button type="button" class="${c===_scClass?'on':''}" aria-pressed="${c===_scClass}" onclick="_scClass='${esc(c)}';renderLatestScoreboard();">${esc(c)}${nLive(c)?`<small class="lv-n">${nLive(c)}試合中</small>`:''}</button>`).join('')+'</div>';
+  if(BLOCKS.length) html+='<div class="sr-view" role="group" aria-label="表示">'+[['live','いまの試合'],['table','対戦表']].map(([k,t])=>`<button type="button" class="${_scView===k?'on':''}" aria-pressed="${_scView===k}" onclick="_scView='${k}';renderLatestScoreboard()">${t}</button>`).join('')+'</div>';
+  if(BLOCKS.length&&_scView==='table'){ el.innerHTML=html+blockPanelHtml(false); if(currentModalType==='games') renderGamesModalList(); else if(currentModalType==='game') renderGameModal(); return; }
   // ブロックごとに：優勝決定 → 試合中 → 最後に終わった試合、の順で1つを選ぶ
   const rows=BLOCKS.filter(b=>cls.length<2||blockClass(b)===_scClass||!blockClass(b)).map(b=>{
     const gs=GAMES.filter(g=>g.block_id===b.id), live=gs.filter(g=>g.status==='live'), c=!live.length&&blockChampion(b);
@@ -8973,9 +8985,45 @@ function knockoutView(block){
   if(third){ const m=third.matches[0]; html+='<h3 class="gm-h">3位決定戦</h3><div class="lk-list">'+linkRowHtml(block,m)+'</div>'; }
   return html;
 }
-function linkRowHtml(block,m){
+/* パートリンクの図：チームを輪に並べ、線でつながった相手と試合をする。丸の数字は何試合目か */
+function linkRingHtml(block){
+  const ms=blockMatches(block), t=ms.map(m=>m.top), n=t.length; if(n<3||n>6) return '';
+  const W=340, H=n>4?330:300, cx=W/2, cy=H/2, p=t.map((_,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*(n===4?118:112),cy+Math.sin(a)*(H/2-38)]; });
+  let line='', num='';
+  ms.forEach((m,i)=>{ const a=p[i], b=p[(i+1)%n], x=matchResult(block,m), st=x.live?'live':x.g?'done':'', q=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    line+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${st}"/>`;
+    num+=`<g class="${st}"><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="15"/><text x="${q[0].toFixed(1)}" y="${(q[1]+6).toFixed(1)}" text-anchor="middle">${i+1}</text></g>`; });
+  return `<div class="rg" role="img" aria-label="${esc(block.name)}の対戦：${esc(ms.map((m,i)=>(i+1)+'試合目 '+m.top+' 対 '+m.bottom).join('、'))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${line}${num}</svg>${t.map((x,i)=>`<span class="${isHostTeam(x)?'host':''}" style="left:${(p[i][0]/W*100).toFixed(1)}%;top:${(p[i][1]/H*100).toFixed(1)}%">${esc(x||'未定')}</span>`).join('')}</div><p class="lk-n">線でつながった相手と試合をします。丸の数字は、何試合目かです。</p>`;
+}
+// 1つのブロックの表（大会要綱・試合速報・対戦表の画面で共通）
+function blockFigHtml(b){
+  if(b.format!=='league') return knockoutView(b);
+  const ring=isLinkBlock(b)?linkRingHtml(b):'', played=blockMatches(b).some(m=>matchResult(b,m).g);
+  return played||!ring?renderLeagueStandings(b,false)+(ring?'<h3 class="gm-h">組み合わせ</h3>'+ring:''):ring+'<div class="lk-list">'+blockMatches(b).map((m,i)=>linkRowHtml(b,m,i+1)).join('')+'</div>';
+}
+let _pvBlock='', BLOCKS_TENTATIVE=false;
+function pickBlock(id){ _pvBlock=id; const b=BLOCKS.find(x=>x.id===id); if(b&&blockClass(b)) _scClass=blockClass(b); renderLatestScoreboard(); }
+// ブロックの切り替え＋表。withClass=級の切り替えも付ける（大会要綱）
+function blockPanelHtml(withClass){
+  const cls=blockClasses(), same=BLOCKS.filter(b=>cls.length<2||blockClass(b)===_scClass||!blockClass(b)), b=same.find(x=>x.id===_pvBlock)||same[0]; if(!b) return '';
+  const bt=(id,on,t)=>`<button type="button" class="${on?'on':''}" aria-pressed="${!!on}" data-b="${esc(id)}" onclick="pickBlock(this.dataset.b)">${t}</button>`;
+  return (withClass&&cls.length>1?'<div class="sr-kind" role="group" aria-label="級">'+cls.map(c=>bt(BLOCKS.find(x=>blockClass(x)===c).id,c===_scClass,esc(c))).join('')+'</div>':'')
+    +(BLOCKS_TENTATIVE?'<p class="bk-t"><b>仮</b>決まりしだい差し替えます。</p>':'')
+    +(same.length>1?'<div class="gm-tabs" role="group" aria-label="ブロック">'+same.map(x=>bt(x.id,x===b,esc(blockShort(x))+(GAMES.some(g=>g.block_id===x.id&&g.status==='live')?'<i aria-label="試合中"></i>':''))).join('')+'</div>':'')+blockFigHtml(b);
+}
+let _ibSig='';
+function renderInfoBlocks(force){
+  const el=document.getElementById('infoBlocks'); if(!el) return;
+  const h=BLOCKS.length?'<div class="sl">組み合わせ</div>'+blockPanelHtml(true):''; if(h===_ibSig&&!force) return; _ibSig=h; el.innerHTML=h; el.style.display=h?'':'none';
+}
+async function saveTentative(on){
+  const {error}=await sb.from('settings').upsert({key:'blocks_tentative',value:on?'true':'false'},{onConflict:'key'});
+  if(error){ alert('保存できませんでした。もう一度お試しください。'); document.getElementById('tentativeChk').checked=!on; return; }
+  BLOCKS_TENTATIVE=on; renderLatestScoreboard();
+}
+function linkRowHtml(block,m,no){
   const x=matchResult(block,m), c=k=>`<span class="${x.win===k?'win':''}">${esc(m[k]||'未定')}</span>`;
-  return `<div class="lk">${c('top')}<b class="${x.live?'live':''}">${x.g?`${x.top}<i>－</i>${x.bot}`:'<small>これから</small>'}${x.live?`<em>${gameInning(x.g)}</em>`:''}</b>${c('bottom')}</div>`;
+  return `<div class="lk">${no?`<s>${no}</s>`:''}${c('top')}<b class="${x.live?'live':''}">${x.g?`${x.top}<i>－</i>${x.bot}`:'<small>これから</small>'}${x.live?`<em>${gameInning(x.g)}</em>`:''}</b>${c('bottom')}</div>`;
 }
 
 /* -- 試合追加 -- */
@@ -9298,7 +9346,7 @@ function renderLeagueStandings(block, editable){
   const standings=computeLeagueStandings(block), link=isLinkBlock(block);
   if(!editable){
     const any=standings.some(x=>x.played);
-    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th></tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td></tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。勝ち点が同じときは得失点差で決めます。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3><div class="lk-list">${blockMatches(block).map(m=>linkRowHtml(block,m)).join('')}</div>`;
+    return `<table class="lk-t"><thead><tr><th>順位</th><th>チーム</th>${link?'<th>勝ち点</th>':''}<th>勝-敗-分</th><th>得失点</th></tr></thead><tbody>${standings.map(x=>`<tr class="${any&&x.rank===1?'top':''}"><td>${any?x.rank:'-'}</td><th scope="row" class="${isHostTeam(x.team)?'host':''}">${esc(x.team)}</th>${link?`<td class="p">${x.pts}</td>`:''}<td>${x.win}-${x.lose}-${x.draw}</td><td>${x.rs-x.ra>0?'+':''}${x.rs-x.ra}</td></tr>`).join('')}</tbody></table>${link?'<p class="lk-n">勝ち3点、引き分け1点、負け0点。勝ち点が同じときは得失点差で決めます。終わった試合だけを数えています。</p>':''}<h3 class="gm-h">対戦と結果</h3><div class="lk-list">${blockMatches(block).map((m,i)=>linkRowHtml(block,m,link?i+1:0)).join('')}</div>`;
   }
   const bracket=typeof block.bracket==='string'?JSON.parse(block.bracket):block.bracket;
   const matches=(bracket[0]&&bracket[0].matches)||[];
