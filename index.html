@@ -10043,7 +10043,7 @@ function speedRank(kind,grade){
 const spOpen=()=>SPEED_STATUS!=='before'&&SPEED.length>0;
 function spRow(x,max){
   const fresh=SPEED_STATUS==='live'&&Date.now()-new Date(x.r.created_at)<180000;
-  return `<li class="sr${x.rank<=3?' r'+x.rank:''}"><span class="sr-rank">${x.rank}</span><span class="sr-who"><b>${esc(x.r.name)}${fresh?'<em>NEW</em>':''}</b><small>${esc(x.r.team||'')}${x.tie?`<span class="sr-t">${new Date(x.r.created_at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})} に記録</span>`:''}</small><i style="width:${Math.max(6,Math.round(x.v/max*100))}%"></i></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`;
+  return `<li class="sr${x.rank<=3?' r'+x.rank:''}"><span class="sr-rank">${x.rank}</span><span class="sr-who"><b>${esc(x.r.name)}${fresh?'<em>NEW</em>':''}</b><small>${esc(x.r.team||'')}${x.tie?`<span class="sr-t">${new Date(x.r.created_at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})} に記録</span>`:''}</small></span><span class="sr-v">${spNum(x.v)}<small>km/h</small></span></li>`;
 }
 function spTabs(){ return `<div class="sr-kind" role="group" aria-label="種目">${Object.entries(SP_KIND).map(([k,l])=>`<button type="button" class="${k===_spKind?'on':''}" aria-pressed="${k===_spKind}" onclick="setSpeedKind('${k}')">${l}</button>`).join('')}</div>`; }
 function setSpeedKind(k){ _spKind=k; renderSpeedAll(); }
