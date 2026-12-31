@@ -3829,11 +3829,9 @@ const BG=(()=>{
     cx.setTransform(scale,0,0,scale,0,0); cx.save(); if(S.shake>.4) cx.translate(rnd(-1,1)*S.shake,rnd(-1,1)*S.shake);
     stadium(); pitcher();
     const b=S.ball;
-    // ストライクゾーンと、球が来る場所の目印（はじめは最初から見え、4球目からは近づいてから、7球目からは出ない）
+    // ストライクゾーンだけを見せる（来る場所の目印は出さない）。枠が黄色くなったら、もうすぐ来る合図
     if(S.mode==='play'&&b&&!b.done){ const p=(clock-b.t0)/b.dur, on=p>.86;
-      cx.fillStyle='rgba(8,18,45,.28)'; cx.fillRect(ZX-ZW-18,ZY-ZH-18,ZW*2+36,ZH*2+36); cx.strokeStyle=on?'#ffd95a':'rgba(255,255,255,.75)'; cx.lineWidth=on?4:2; cx.strokeRect(ZX-ZW-18,ZY-ZH-18,ZW*2+36,ZH*2+36);
-      const al=S.n<4?1:S.n<7?cl((p-.35)/.2,0,1):0;
-      if(al>0){ cx.globalAlpha=al; cx.strokeStyle='#ffd95a'; cx.lineWidth=3; cx.beginPath(); cx.arc(b.x,b.y,20,0,7); cx.stroke(); if(p>0&&p<1){ cx.globalAlpha=al*(.25+.6*p); cx.lineWidth=2.5; cx.beginPath(); cx.arc(b.x,b.y,20+58*(1-p),0,7); cx.stroke(); } cx.globalAlpha=1; } }
+      cx.fillStyle='rgba(8,18,45,.28)'; cx.fillRect(ZX-ZW-18,ZY-ZH-18,ZW*2+36,ZH*2+36); cx.strokeStyle=on?'#ffd95a':'rgba(255,255,255,.75)'; cx.lineWidth=on?4:2; cx.strokeRect(ZX-ZW-18,ZY-ZH-18,ZW*2+36,ZH*2+36); }
     batter();
     if(b&&!S.fly){ const p=(clock-b.t0)/b.dur; if(p>=0&&p<1.22&&!(b.done&&!b.swung)){ let al=1; if(b.t.ghost) al=p<.32?1:p<.45?1-(p-.32)/.13:p<.74?0.05:p<.84?(p-.74)/.1:1; cx.globalAlpha=al; for(let i=4;i>0;i--){ const q=ballAt(p-i*.028); if(p-i*.028>0){ cx.globalAlpha=al*.16; circ(q.x,q.y,q.r*(1-i*.1),b.gold?'#ffd95a':b.k==='fa'?'#ff7a3c':'#fff'); } } cx.globalAlpha=al; const q=ballAt(p); if(b.gold){ cx.shadowColor='#ffd95a'; cx.shadowBlur=18; } drawBall(q.x,q.y,q.r,b.gold); cx.shadowBlur=0; cx.globalAlpha=1; }
       if(!b.done&&clock-(b.t0+b.dur)>175){ b.done=true; settle('miss',0,999); } }
