@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=29"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=30"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -2495,6 +2495,10 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
           <div style="font-size:14px;color:#33405c;padding:6px 0;flex:1;">タイブレーク</div>
           <select id="gTb" style="flex:2;font-size:16px;padding:8px;border:1px solid #ddd;border-radius:8px;"><option value="">なし</option><option value="2">2回から</option><option value="3">3回から</option><option value="4">4回から</option><option value="5">5回から</option><option value="6">6回から</option><option value="7">7回から</option><option value="8">8回から</option><option value="9">9回から</option><option value="10">10回から</option></select>
         </div>
+        <div class="admin-form-row" id="gLotRow" style="display:none;">
+          <div style="font-size:14px;color:#33405c;padding:6px 0;flex:1;">抽選で勝ったチーム</div>
+          <select id="gLot" onfocus="nameLotOptions()" onpointerdown="nameLotOptions()" style="flex:2;min-width:0;font-size:16px;padding:8px;border:1px solid #ddd;border-radius:8px;"><option value="">なし</option><option value="A">A</option><option value="B">B</option></select>
+        </div>
         <p style="font-size:13.5px;line-height:1.7;color:#42506d;margin:0 0 10px;">攻撃が終わった回だけ数字を入れてください（0点は「0」、まだの回は空欄）。速報の「3回裏」などは、ここから自動で決まります。</p>
         <div class="admin-form-row">
           <input type="text" id="gNote" placeholder="ハイライトコメント（任意）" style="flex:1;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:8px;">
@@ -3153,7 +3157,8 @@ function dbRowToGame(r){
     match_id: r.match_id||null,
     first_bat: r.first_bat||'A',
     status: r.status||'live',
-    tb: Number(r.tb_from)||0 // タイブレークが始まった回（なければ0）
+    tb: Number(r.tb_from)||0, // タイブレークが始まった回（なければ0）
+    lot: r.lot||'' // 同点で抽選になったときに勝ったチーム（A・B。なければ空）
   };
 }
 
@@ -4492,7 +4497,7 @@ async function downloadInfoTemplate(){
     ['試合の流れ：1','試合開始の10分前に、オーダー表を交換'],
     ['催し：遠投','チームの代表選手で競います'],
     ['A級ルール：試合時間','90分'],
-    ['A級ルール：同点のとき','タイブレーク（無死一・二塁から）'],
+    ['A級ルール：同点のとき','タイブレークを2回まで。それでも同点なら抽選'],
     ['C級ルール：試合時間','60分'],
     ['共通ルール：塁審','試合をしているチーム同士で担当'],
   ];
@@ -9068,10 +9073,13 @@ function blockPlaceHtml(b){
   const a=[...new Set(blockMatches(b).map(m=>matchPlace(b,m)).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'ja',{numeric:true}));
   return a.length?`<p class="bk-pl"><b>会場</b>${a.map(placeTag).join('')}</p>`:'';
 }
+// 終わった試合の勝ち（A・B）。同点は、抽選の結果があればそれで決まる。なければ空
+function gameWinner(g){ if(g.status!=='done') return ''; const a=sumInnings(g.scoreA), b=sumInnings(g.scoreB); return a>b?'A':b>a?'B':g.lot||''; }
+const isLot=g=>!!(g.lot&&g.status==='done'&&sumInnings(g.scoreA)===sumInnings(g.scoreB));
 // 先攻を上にして、名前・得点・回ごとの点を返す
 function gameSides(g){
   const a={k:'a',name:g.teamA,inn:g.scoreA||[],sum:sumInnings(g.scoreA)}, b={k:'b',name:g.teamB,inn:g.scoreB||[],sum:sumInnings(g.scoreB)};
-  const x=g.first_bat==='B'?[b,a]:[a,b]; x[0].win=g.status==='done'&&x[0].sum>x[1].sum; x[1].win=g.status==='done'&&x[1].sum>x[0].sum; return x;
+  const x=g.first_bat==='B'?[b,a]:[a,b]; const w=gameWinner(g); x.forEach(t=>{ t.win=!!w&&w===t.k.toUpperCase(); }); return x;
 }
 // いま攻撃中の側（0=先攻,1=後攻）と回。終わった試合は null
 function gameNow(g){
@@ -9086,8 +9094,9 @@ const isHostTeam=n=>!!SITE_TEAM_NAME&&String(n||'').startsWith(SITE_TEAM_NAME);
 // 1試合の勝者と敗者（同点・試合中は null）
 function matchResult(block,m){
   const g=GAMES.find(x=>x.block_id===block.id&&x.match_id===m.id)||null; if(!g) return {g:null};
-  const a=sumInnings(g.scoreA), b=sumInnings(g.scoreB), top=g.teamB===m.top&&g.teamA!==m.top?b:a, bot=top===b&&g.teamA!==m.top?a:b;
-  return {g,top,bot,live:g.status==='live',win:g.status==='done'&&top!==bot?(top>bot?'top':'bottom'):null};
+  const a=sumInnings(g.scoreA), b=sumInnings(g.scoreB), top=g.teamB===m.top&&g.teamA!==m.top?b:a, bot=g.teamB===m.top&&g.teamA!==m.top?a:b;
+  const w=gameWinner(g), flip=g.teamB===m.top&&g.teamA!==m.top;
+  return {g,top,bot,live:g.status==='live',win:w?((w==='A')!==flip?'top':'bottom'):null};
 }
 // ブロックの優勝が決まっていれば {name,sub} を返す。パートリンクで1位が並んだときは {tie:true}
 function blockChampion(b){
@@ -9098,14 +9107,14 @@ function blockChampion(b){
   }
   const rs=blockRounds(b).filter(x=>!x.isPlacement), m=rs.length&&rs[rs.length-1].matches[0]; if(!m) return null;
   const x=matchResult(b,m); if(!x.win) return null;
-  return {name:m[x.win],sub:`決勝　${Math.max(x.top,x.bot)} 対 ${Math.min(x.top,x.bot)}　${m[x.win==='top'?'bottom':'top']}${x.g.tb?'（タイブレーク）':''}`};
+  return {name:m[x.win],sub:`決勝　${Math.max(x.top,x.bot)} 対 ${Math.min(x.top,x.bot)}　${m[x.win==='top'?'bottom':'top']}${isLot(x.g)?'（抽選）':x.g.tb?'（タイブレーク）':''}`};
 }
 function scoreRowHtml(g){
   const b=BLOCKS.find(x=>x.id===g.block_id), live=g.status==='live', up=_scUp[g.id], w=gameNow(g), t=gameSides(g), n=gameCols(g), tb=isTb(g,w?w.inn:n);
   const cols=Array.from({length:n},(_,i)=>i+1), hot=k=>up&&up.k===k&&up.until>Date.now();
   const row=(x,si)=>`<i class="nm${x.win?' win':''}${isHostTeam(x.name)?' host':''}">${esc(x.name)}</i>`+cols.map(c=>{ const v=x.inn[c-1], on=w&&w.side===si&&w.inn===c, u=hot(x.k)&&c===x.inn.length; return `<span class="${on?'now':u?'up':v>0?'pt':''}">${v==null?'':v}</span>`; }).join('')+`<strong class="${x.win?'win':''}${hot(x.k)?' up':''}">${x.sum}</strong>`;
   const cm=gameComments(g.id).pop(), pl=gamePlace(g), label=`${b?b.name:''} ${roundText(g)}${pl?' 会場'+pl:''} ${gameInning(g)} ${t.map(x=>x.name+' '+x.sum+'点').join('、')}${cm?' 実況 '+cm.msg:''}`;
-  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" data-g="${esc(g.id)}" onclick="openGame(this.dataset.g)"><span class="lv-m${tb?' two':''}"><b>${esc(b?blockShort(b):'')}</b><span>${roundHtml(g)}</span>${placeTag(pl)}${tb?'<span class="tb">タイブレーク</span>':''}${cm?`<span class="lv-j${cmFresh(cm)?' new':''}">実況</span>`:''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
+  return `<button type="button" class="lv-g${live?' live':''}" aria-label="${esc(label)}" data-g="${esc(g.id)}" onclick="openGame(this.dataset.g)"><span class="lv-m${tb?' two':''}"><b>${esc(b?blockShort(b):'')}</b><span>${roundHtml(g)}</span>${placeTag(pl)}${isLot(g)?'<span class="tb">抽選</span>':tb?'<span class="tb">タイブレーク</span>':''}${cm?`<span class="lv-j${cmFresh(cm)?' new':''}">実況</span>`:''}<em>${gameInning(g)}</em></span><span class="lv-b" style="--n:${n};--c:${n<7?23:n<9?19:16}px"><i></i>${cols.map(c=>`<small class="${w&&w.inn===c?'now':''}">${c}</small>`).join('')}<small>計</small>${t.map(row).join('')}</span></button>`;
 }
 function renderLatestScoreboard(){
   updateTopLayout(); if(document.getElementById('adminMainView')?.style.display!=='none') renderCommentAdmin();
@@ -9152,7 +9161,7 @@ function renderGameModal(){
 function gameBoardHtml(g,one){
   const t=gameSides(g), n=gameCols(g), w=gameNow(g), live=!!w, cols=Array.from({length:n},(_,i)=>i+1);
   const row=(x,si)=>`<tr class="${x.win?'win':''}"><th scope="row">${esc(x.name)}</th>${cols.map(c=>{ const v=x.inn[c-1]; return `<td class="${w&&w.side===si&&w.inn===c?'now':v>0?'pt':''}">${v==null?'':v}</td>`; }).join('')}<td class="r">${x.sum}</td></tr>`;
-  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${roundHtml(g)}</b>${placeTag(gamePlace(g))}<em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${commentListHtml(g,one)}</div>`;
+  return `<div class="gb${live?' live':''}"><div class="gb-h"><b>${roundHtml(g)}</b>${placeTag(gamePlace(g))}<em>${gameInning(g)}</em>${g.date?`<span>${esc(g.date.replace(/^\d+年/,''))}</span>`:''}</div><div class="gb-s"><table><thead><tr><th></th>${cols.map(c=>`<th class="${w&&w.inn===c?'now':''}">${c}</th>`).join('')}<th>計</th></tr></thead><tbody>${t.map(row).join('')}</tbody></table></div>${g.tb?`<p>${g.tb}回からタイブレーク（無死一・二塁から）</p>`:''}${isLot(g)?`<p>同点のため、抽選で${esc(t.find(x=>x.win).name)}の勝ち</p>`:''}${g.note?`<p>${esc(g.note)}</p>`:''}${commentListHtml(g,one)}</div>`;
 }
 // 閲覧用のトーナメント表：下にチーム名（縦書き）、上に優勝。勝ち上がりは赤い太線
 function knockoutView(block){
@@ -9309,6 +9318,7 @@ function setGameFormMode(mode, g=null){
     // （先に設定すると再構築で上書きされてしまうため）
     document.getElementById('gRound').value=g.round||'1回戦';
     document.getElementById('gTb').value=g.tb?String(g.tb):'';
+    nameLotOptions(); document.getElementById('gLot').value=g.lot||'';
     _editingGameId=g.id;
     // フォームまでスクロール
     document.getElementById('gameFormTitle').scrollIntoView({behavior:'smooth',block:'start'});
@@ -9320,7 +9330,7 @@ function setGameFormMode(mode, g=null){
       document.getElementById(id).value='';
     });
     renderInningInputs(6,[],[]);
-    document.getElementById('gTb').value='';
+    document.getElementById('gTb').value=''; document.getElementById('gLot').value='';
     document.getElementById('gDate').value='';
     _editingGameId=null;
     const dupEl=document.getElementById('gMatchDupNotice');
@@ -9328,6 +9338,8 @@ function setGameFormMode(mode, g=null){
   }
 }
 
+// 抽選の欄に、入力中のチーム名を出す
+function nameLotOptions(){ const o=document.getElementById('gLot').options; o[1].textContent='A　'+(document.getElementById('gTeamA').value.trim()||'チームA'); o[2].textContent='B　'+(document.getElementById('gTeamB').value.trim()||'チームB'); }
 function cancelEditGame(){
   setGameFormMode('new');
   document.getElementById('gameAddStatus').textContent='';
@@ -9349,12 +9361,16 @@ async function addGame(){
   // 後ろの空欄は「まだの回」として保存しない。途中の空欄は0点とみなす
   const tidy=t=>{ const v=collectInningValues(t).map(x=>parseInningCell(String(x).normalize('NFKC'))); while(v.length&&v[v.length-1]==='') v.pop(); return v.map(x=>x===''?0:x); };
   const scoreA=tidy('A'), scoreB=tidy('B');
+  let lot=null;
   if(status==='done'){
     const F=firstBat==='B'?scoreB:scoreA, S=firstBat==='B'?scoreA:scoreB;
     if(S.length===F.length-1&&sumInnings(S)>sumInnings(F)) S.push('×'); // 後攻がリードして最終回の裏がないとき
     if(!F.length||F.length!==S.length){ alert('「試合終了」にするには、両チームの点数を同じ回まで入れてください。\n0点の回は「0」を入れてください。'); return; }
     const kb=BLOCKS.find(b=>b.id===blockId);
-    if(kb&&kb.format!=='league'&&sumInnings(F)===sumInnings(S)){ alert('同点のままでは終了にできません。\n「タイブレーク」の始まった回を選び、続きの回の点数を入れてください。'); return; }
+    if(kb&&kb.format!=='league'&&sumInnings(F)===sumInnings(S)){
+      lot=document.getElementById('gLot').value||null;
+      if(!lot){ alert('同点のままでは終了にできません。\n・続けるとき：「タイブレーク」の始まった回を選び、続きの回の点数を入れてください（2回まで）。\n・それでも同点のとき：「抽選で勝ったチーム」を選んでください。'); return; }
+    }
   }
   let dateLabel=dateRaw;
   if(dateRaw){ const d=new Date(dateRaw); dateLabel=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'; }
@@ -9370,7 +9386,7 @@ async function addGame(){
     score_a:scoreA.join(','), score_b:scoreB.join(','),
     note, block_id:blockId||null, match_id:matchId||null,
     first_bat:firstBat, status:status,
-    tb_from:Number(document.getElementById('gTb').value)||null
+    tb_from:Number(document.getElementById('gTb').value)||null, lot
   };
 
   try{
@@ -9384,7 +9400,7 @@ async function addGame(){
       document.getElementById('gameAddStatus').textContent='✅ 登録しました';
     }
     if(status==='done'&&blockId&&matchId){
-      await autoAdvanceWinner(blockId,matchId,teamA,teamB,scoreA,scoreB);
+      await autoAdvanceWinner(blockId,matchId,teamA,teamB,scoreA,scoreB,lot);
     }
     await loadGamesFromSupabase();
     await loadBlocksFromSupabase();
@@ -9611,8 +9627,7 @@ function renderBlockTournament(block, editable=false){
     const game=blockGames.find(g=>g.match_id===m.id);
     const totalA=game&&game.scoreA.length?sumInnings(game.scoreA):null;
     const totalB=game&&game.scoreB.length?sumInnings(game.scoreB):null;
-    const end=game&&game.status==='done', aWon=end&&totalA!==null&&totalB!==null&&totalA>totalB;
-    const bWon=end&&totalA!==null&&totalB!==null&&totalB>totalA;
+    const w=game&&totalA!==null&&totalB!==null?gameWinner(game):'', aWon=w==='A', bWon=w==='B';
     return {totalA,totalB,aWon,bWon,game};
   }
 
@@ -9932,7 +9947,7 @@ function onBlockChange(){
   const blockId=document.getElementById('gBlock').value;
   const matchSel=document.getElementById('gMatch');
   const firstBatRow=document.getElementById('firstBatRow');
-  { const b=BLOCKS.find(x=>x.id===blockId); document.getElementById('gTbRow').style.display=b&&b.format!=='league'?'flex':'none'; document.getElementById('gTb').value=''; } // タイブレークはトーナメントだけ
+  { const b=BLOCKS.find(x=>x.id===blockId); document.getElementById('gTbRow').style.display=document.getElementById('gLotRow').style.display=b&&b.format!=='league'?'flex':'none'; document.getElementById('gTb').value=''; document.getElementById('gLot').value=''; } // タイブレークはトーナメントだけ
   const roundSel=document.getElementById('gRound');
   matchSel.innerHTML='<option value="">対戦カードを選択</option>';
   firstBatRow.style.display='none';
@@ -10016,13 +10031,12 @@ function renderAllTournamentBlocks(){
   `;}).join('');
 }
 
-async function autoAdvanceWinner(blockId,matchId,teamA,teamB,scoreA,scoreB){
+async function autoAdvanceWinner(blockId,matchId,teamA,teamB,scoreA,scoreB,lot){
   try{
     const totalA=sumInnings(scoreA);
     const totalB=sumInnings(scoreB);
-    if(totalA===totalB) return;
-    const winner=totalA>totalB?teamA:teamB;
-    const loser=totalA>totalB?teamB:teamA;
+    if(totalA===totalB&&!lot) return;
+    const aWin=totalA===totalB?lot==='A':totalA>totalB, winner=aWin?teamA:teamB, loser=aWin?teamB:teamA;
     // キャッシュ済みBLOCKSではなく、更新直前にSupabaseから最新のbracketを取得する
     // （他端末が直前にブラケットを編集していた場合の上書き事故を減らすため）
     const {data:blockRow,error:fetchErr}=await sb.from('tournament_blocks').select('bracket').eq('id',blockId).single();

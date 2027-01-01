@@ -119,8 +119,9 @@
   function play(inn,tie){
     const a=[],b=[]; let note='', tb=0;
     for(let i=1;i<20;i++){ const go=()=>tb?[0,1,1,2,2,3][Math.floor(gr()*6)]:runs(); a.push(go()); if(i>=inn&&tot(b)>tot(a)){ b.push('×'); break; } b.push(go());
-      const d=Math.abs(tot(a)-tot(b)); if((i===3&&d>=10)||(i===4&&d>=7)){ note=i+'回コールド'; break; } if(i>=inn&&(tie||d>0))break; if(i>=inn&&!tb) tb=i+1; }
-    return {a,b,note,tb,win:tot(a)>=tot(b)?0:1};
+      const d=Math.abs(tot(a)-tot(b)); if((i===3&&d>=10)||(i===4&&d>=7)){ note=i+'回コールド'; break; } if(i>=inn&&(tie||d>0))break; if(tb&&i>=tb+1) break; if(i>=inn&&!tb) tb=i+1; } // タイブレークは2回まで
+    const even=!tie&&tot(a)===tot(b), lot=even?(gr()<.5?'A':'B'):null; // それでも同点なら抽選
+    return {a,b,note,tb,lot,win:even?(lot==='A'?0:1):tot(a)>=tot(b)?0:1};
   }
   const all=[], G1=(blk,id,round,A,B,at,dur,inn,tie)=>{ let p; do{ p=play(inn,tie); }while((HOST(A)&&tot(p.a)<=tot(p.b))||(HOST(B)&&tot(p.b)<=tot(p.a))); const h=p.a.length+p.b.filter(x=>x!=='×').length; const g={blk,id,round,A,B,at,p,h,step:dur/(Math.max(h,inn*2)+1)*(.74+gr()*.26)}; g.end=at+g.step*h+1; g.winner=p.win?B:A; all.push(g); return g; };
   const GB=[]; for(let i=0;i<5;i++){ const t=AT.slice(i*4,i*4+4), k='da'+i; const x=G1(k,'m1_0','準決勝',t[0],t[1],0,90,6), y=G1(k,'m1_1','準決勝',t[2],t[3],110,90,6), z=G1(k,'m2_0','決勝',x.winner,y.winner,220,90,6); GB.push({id:k,name:'A級 第'+(i+1)+'ブロック',format:'knockout',sort_order:i,x,y,z}); }
@@ -135,7 +136,7 @@
       const st=t.map(n=>{ let q=0; all.slice(z).forEach(g=>{ const d=(tot(g.p.a)-tot(g.p.b))*(g.A===n?1:g.B===n?-1:0); if(g.A===n||g.B===n) q+=(d>0?3:d?0:1)*1000+d; }); return [n,q]; }).sort((x,y)=>y[1]-x[1]);
       if(st[0][1]>st[1][1]&&(!t.some(HOST)||HOST(st[0][0]))) break; } GB.push({id:k,name:'C級 第'+(i+1)+'パート',format:'league',sort_order:5+i,t}); });
   const PH=[['0','試合前',-15],['1','第1試合',36],['2','第2試合',150],['3','決勝',262],['4','タイブレーク',(g=>g?g.at+g.step*12.2:262)(all.find(g=>g.id==='m2_0'&&g.p.tb))],['9','全試合終了',400]], ph=PH.find(x=>x[0]===P.get('g'))||PH[1]; let now=ph[2];
-  function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',tb_from:g.p.tb&&Math.floor(k/2)>=g.p.tb-1?g.p.tb:null,created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
+  function gamesAt(){ return all.filter(g=>now>=g.at).sort((x,y)=>x.at-y.at).map(g=>{ const done=now>=g.end, k=done?99:Math.min(g.h-1,Math.floor((now-g.at)/g.step)); return {id:'demo_'+g.blk+g.id,block_id:g.blk,match_id:g.id,round:g.round,date:'2027年10月10日',team_a:g.A,team_b:g.B,first_bat:'A',status:done?'done':'live',score_a:g.p.a.slice(0,done?99:Math.ceil(k/2)).join(','),score_b:g.p.b.slice(0,done?99:Math.floor(k/2)).join(','),note:done?g.p.note:'',lot:done?g.p.lot:null,tb_from:g.p.tb&&Math.floor(k/2)>=g.p.tb-1?g.p.tb:null,created_at:new Date(Date.UTC(2027,9,10,0,30+g.at)).toISOString()}; }); }
   // 実況：回ごとの得点に合わせた架空のひとこと
   const SAY=[['三者凡退。テンポよくチェンジ','ランナーを出すも、0点におさえる','ファインプレーでピンチを切り抜けた！','三振！ナイスピッチング'],['タイムリーヒットで1点！','スクイズ成功！1点が入る','足でかせいで1点！'],['二塁打で2点！','2点タイムリー！ベンチが大盛り上がり'],['打線がつながって3点！','走者一掃の三塁打！3点が入る'],['満塁ホームラン！一気に4点！']];
   function commentsAt(){ return all.filter(g=>now>=g.at).flatMap((g,gi)=>{ const mk=(k,inning,msg)=>({id:'demo_'+g.blk+g.id+'_'+k,game_id:'demo_'+g.blk+g.id,inning,msg,created_at:new Date(Date.UTC(2027,9,10,0,30)+(g.at+g.step*k)*60000).toISOString()}), out=[mk(0,'1回表','試合開始！')];
@@ -149,9 +150,9 @@
     ['試合時刻A級：準決勝 1','9:30〜11:00'],['試合時刻A級：準決勝 2','11:20〜12:50'],['試合時刻A級：決勝','13:10〜14:40'],['試合時刻C級：第1パート(1) 第2パート(1)','9:30〜10:30'],['試合時刻C級：第1パート(2)','10:10〜11:10'],['試合時刻C級：第2パート(2)','10:50〜11:50'],['試合時刻C級：第1パート(3) 第2パート(3)','11:30〜12:30'],['試合時刻C級：第1パート(4)','12:10〜13:10'],['試合時刻C級：第2パート(4)','12:50〜13:50'],['試合時刻C級：第1パート(5) 第2パート(5)','13:30〜14:30'],
     ['試合の流れ：1','前の試合が終わったら、ベンチへ入る\n試合と試合の間は20分です'],['試合の流れ：2','試合開始の10分前に、オーダー表を交換\n試合の前に3部用意してください（自チーム、相手チーム、グラウンドキーパー控え）。先攻・後攻もここで決めます'],['試合の流れ：3','整列、あいさつ、試合開始\nA級は90分、C級は60分です'],['試合の流れ：4','試合が終わったら整列、あいさつ\nそのあと、両チームでグラウンドを整備します'],['試合の流れ：5','本部への得点の報告はいりません\n会場の係が、このサイトの試合速報に載せます'],
     ['催し：遠投','各チームの代表選手が、投げた距離を競います'],['催し：塁間走','各チームの代表選手が、塁の間を走る速さを競います。遠投とは別の選手でもかまいません'],['催し：始球式','各ブロック・パートの第1試合の前に行います'],['催し：スピードコンテスト','球速とスイングの速さを測ります。それぞれ学年ごとに順位を付け、1位に記念品を贈ります'],
-    ['A級ルール：試合方式','4チームのトーナメント（5ブロック）'],['A級ルール：試合時間','90分'],['A級ルール：同点のとき','次の回からタイブレークで決めます。無死一・二塁から始めます'],['A級ルール：コールド','ドカベン香川杯に準じます'],['A級ルール：主審','協議会の審判が担当します'],
-    ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分'],['C級ルール：同点のとき','引き分けです'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差、得点の多い順で決めます。すべて同じときは抽選です'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
-    ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：次の回に入らない時間','調整中'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
+    ['A級ルール：試合方式','4チームのトーナメント（5ブロック）'],['A級ルール：試合時間','90分。90分を超えて新しい回には入りません'],['A級ルール：同点のとき','90分で同点のときは、タイブレークを2回まで行います（無死一・二塁から）。それでも同点なら抽選で決めます'],['A級ルール：コールド','ドカベン香川杯に準じます'],['A級ルール：主審','協議会の審判が担当します'],
+    ['C級ルール：試合方式','5チームのパートリンク（2パート）。隣同士で対戦し、どのチームも2試合できます'],['C級ルール：試合時間','60分。60分を超えて新しい回には入りません'],['C級ルール：同点のとき','引き分けです'],['C級ルール：勝ち点','勝ち3点、引き分け1点、負け0点'],['C級ルール：順位','勝ち点の多い順。同じときは得失点差、得点の多い順で決めます。すべて同じときは抽選です'],['C級ルール：コールド','3回10点差、4回7点差'],['C級ルール：主審','東岐波クラブが担当します'],
+    ['共通ルール：塁審','試合をしているチーム同士で担当します'],['共通ルール：投球数の上限','調整中']].map(x=>({key:x[0],val:x[1]}));
   const gscore=[['はると',2410,7,149],['さくら',1980,6,150],['',1720,6,141],['背番号10',1490,5,147],['OBおじさん',1210,5,138],['ゆい',960,4,126],['',740,3,133],['かんとく',520,2,118],['りお',310,1,109]].map((x,i)=>({id:'demo_g'+i,name:x[0],score:x[1],hr:x[2],max_m:x[3],created_at:day(i)}));
   for(let i=0;i<91;i++) gscore.push({id:'demo_h'+i,name:i%4===1?'':'みほん'+(i+1),score:300-i*2,hr:1,max_m:108,created_at:day(i%20)}); // 10位より下も見本で確かめられるように
   const FAKE={donation_settings:[{key:'goal',value:'1500000'}],game_scores:gscore,donors,photos,messages,speed_records:speed,games:gamesAt(),game_comments:commentsAt(),tournament_blocks:blocksAt(),awards:[]}, NO={message:'見本の画面なので保存されません'};
