@@ -17,11 +17,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Oswald:wght@500;700&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Oswald:wght@500;700&family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=33"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=34"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -39,12 +39,14 @@ function siteKey(){
 }
 
 /* ---------- エラーログ自動収集（商品改良・サポート対応用） ---------- */
+// 名簿入力リンクの鍵（?roster=…）は、記録に残さない
+function hideKey(t){ return String(t||'').replace(/([?&]roster=)[^&#\s'")]+/gi,'$1***'); }
 function logErrorToSupabase(message, stack, source){
   try{
     sb.from('error_logs').insert({
-      message: String(message||'').slice(0,500),
-      stack: String(stack||'').slice(0,2000),
-      url: location.href,
+      message: hideKey(message).slice(0,500),
+      stack: hideKey(stack).slice(0,2000),
+      url: hideKey(location.href).slice(0,500),
       user_agent: navigator.userAgent,
       source: source||'error'
     }).then(()=>{}).catch(()=>{});
@@ -224,7 +226,6 @@ async function needLib(name){
   return true;
 }
 function withTimeout(promiseLike, ms=8000){
-  ms = ms || 8000;
   return new Promise((resolve,reject)=>{
     let done=false;
     const timer=setTimeout(()=>{
@@ -3545,6 +3546,7 @@ function applyThemeToDOM(themeId){
   if(!THEME_LIST.some(t=>t.id===themeId)) themeId=''; // なくなったテーマを選んでいた端末は標準に戻す
   if(themeId && themeId!=='classic'){
     document.documentElement.setAttribute('data-theme', themeId);
+    if(themeId==='minecraft'&&!document.getElementById('pixFont')){ const l=document.createElement('link'); l.id='pixFont'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap'; document.head.appendChild(l); } // ドット絵の書体は、このテーマのときだけ読む
   }else{
     document.documentElement.removeAttribute('data-theme');
   }
@@ -4510,7 +4512,7 @@ async function downloadInfoTemplate(){
     ['A級ルール：試合時間','90分'],
     ['A級ルール：同点のとき','タイブレークを2回まで。それでも同点なら抽選'],
     ['C級ルール：試合時間','60分'],
-    ['共通ルール：使用するボール','KENKO BALL'],
+    ['共通ルール：使用するボール','KENKO BALL J号'],
   ];
   const ws=XLSX.utils.aoa_to_sheet(aoa);
   const wb=XLSX.utils.book_new();
@@ -4900,14 +4902,14 @@ function renderBest9Grid(){
     card.className='best9-pub-card'+(isDummy?'':' has-photo');
     const photoThumbSrc=isDummy?null:((photo.thumbSmall&&(photo.thumbSmall.startsWith('data:')||photo.thumbSmall.startsWith('http')))?photo.thumbSmall:photo.thumb);
     const imgHtml=(photoThumbSrc&&(photoThumbSrc.startsWith('data:')||photoThumbSrc.startsWith('http')))
-      ?`<img src="${photoThumbSrc}" data-full="${photo.thumb||''}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      ?`<img src="${esc(photoThumbSrc)}" data-full="${esc(photo.thumb||'')}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
       :`<div class="best9-pub-emoji">📷</div>`;
     // 賞名が長い場合（例：ベストショット賞）はバッジのフォントを一段小さくして1行に収める
     const badgeLongCls=(catName&&catName.length>=7)?' badge-long':'';
-    const titleHtml=isDummy?'投稿をお待ちしています！':(photo.n||'');
-    const teamHtml=isDummy?'':(photo.team||'')+((photo.player&&photo.player!=='（チーム全体）')?'・'+photo.player:'');
+    const titleHtml=isDummy?'投稿をお待ちしています！':esc(photo.n||'');
+    const teamHtml=isDummy?'':esc((photo.team||'')+((photo.player&&photo.player!=='（チーム全体）')?'・'+photo.player:''));
     card.innerHTML=`
-      <div class="best9-pub-badge${badgeLongCls}">${catName}</div>
+      <div class="best9-pub-badge${badgeLongCls}">${esc(catName)}</div>
       ${imgHtml}
       ${(!isDummy&&photoLabel(photo.seqNo))?`<div class="best9-pub-no"><span class="row-no">${photoLabel(photo.seqNo)}</span></div>`:''}
       <div class="best9-pub-title${isDummy?' wait-msg':''}">${titleHtml}</div>
@@ -4931,10 +4933,10 @@ function renderBest9Grid(){
     card.className='best9-pub-card best9-like-card'+(isDummy?'':' has-photo');
     const pThumbSrc=isDummy?null:((p.thumbSmall&&(p.thumbSmall.startsWith('data:')||p.thumbSmall.startsWith('http')))?p.thumbSmall:p.thumb);
     const imgHtml=(pThumbSrc&&(pThumbSrc.startsWith('data:')||pThumbSrc.startsWith('http')))
-      ?`<img src="${pThumbSrc}" data-full="${p.thumb||''}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      ?`<img src="${esc(pThumbSrc)}" data-full="${esc(p.thumb||'')}" class="best9-pub-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
       :`<div class="best9-pub-emoji">📷</div>`;
-    const titleHtml=isDummy?'投稿をお待ちしています！':(p.n||'');
-    const catHtml=isDummy?'':(catLabel[p.cat]||p.team||'')+((!isDummy&&p.player&&p.player!=='（チーム全体）')?'・'+p.player:'');
+    const titleHtml=isDummy?'投稿をお待ちしています！':esc(p.n||'');
+    const catHtml=isDummy?'':esc((catLabel[p.cat]||p.team||'')+((p.player&&p.player!=='（チーム全体）')?'・'+p.player:''));
     card.innerHTML=`
       <div class="best9-pub-badge like-badge"><b>${i+1}</b>位${isDummy?'':'<span class="like-num">'+icon('thumb')+(p.l||0)+'</span>'}</div>
       ${imgHtml}
@@ -5564,8 +5566,8 @@ function renderPhotoModalList(keepPage){
     const bestBadge=p.isBest?`<div class="best-badge">🏆 ${esc(catLabel[p.cat]||p.cat)} 受賞</div>`:'';
     const modalThumbSrc=(p.thumbSmall&&(p.thumbSmall.startsWith('data:')||p.thumbSmall.startsWith('http')))?p.thumbSmall:p.e;
     const imgHtml=(modalThumbSrc&&(modalThumbSrc.startsWith('data:')||modalThumbSrc.startsWith('http')))
-      ?`<img src="${modalThumbSrc}" data-full="${p.thumb||p.e||''}" class="photo-modal-card-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
-      :`<div class="photo-modal-card-emoji">${p.e||'📷'}</div>`;
+      ?`<img src="${esc(modalThumbSrc)}" data-full="${esc(p.thumb||p.e||'')}" class="photo-modal-card-img clickable-photo" loading="lazy" decoding="async" onclick="openLightbox(this.dataset.full||this.src)" onerror="imgRetry(this)">`
+      :`<div class="photo-modal-card-emoji">${esc(p.e||'📷')}</div>`;
     html+=`<div class="photo-modal-card${p.isBest?' is-best':''}">
       ${bestBadge}
       ${imgHtml}
@@ -5722,9 +5724,9 @@ function mergeApproved(){
 // 絵文字かURL（base64またはhttps）かを判定して適切なHTMLを返す（クリックで拡大対応）
 function thumbHtml(e, size='24px'){
   if(e && (e.startsWith('data:') || e.startsWith('http'))){
-    return `<img src="${e}" class="clickable-photo" style="width:${size};height:${size};object-fit:cover;border-radius:4px;vertical-align:middle;" onclick="openLightbox(this.src)">`;
+    return `<img src="${esc(e)}" class="clickable-photo" style="width:${size};height:${size};object-fit:cover;border-radius:4px;vertical-align:middle;" onclick="openLightbox(this.src)">`;
   }
-  return `<span style="font-size:${size};">${e||'📷'}</span>`;
+  return `<span style="font-size:${size};">${esc(e||'📷')}</span>`;
 }
 
 function openLightbox(src){
@@ -7428,14 +7430,14 @@ function renderAlbumAdmin(){
     row.className='donor-table-row';
     row.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;';
     row.innerHTML=`
-      <img src="${p.image_url}" style="width:60px;height:45px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+      <img src="${esc(p.image_url)}" style="width:60px;height:45px;object-fit:cover;border-radius:6px;flex-shrink:0;">
       <div style="flex:1;">
-        <div style="font-size:13px;font-weight:700;">${p.title||''}</div>
-        <div style="font-size:11px;color:#888;">${p.caption||''}</div>
+        <div style="font-size:13px;font-weight:700;">${esc(p.title||'')}</div>
+        <div style="font-size:11px;color:#888;">${esc(p.caption||'')}</div>
         ${p.created_at?`<div style="font-size:10px;color:#aaa;margin-top:2px;">${new Date(p.created_at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 登録</div>`:''}
       </div>
       <span style="font-size:11px;color:#aaa;">${i+1}枚目</span>
-      <button class="dr-del" onclick="deleteAlbumPhoto('${p.id}')" title="削除">✕</button>`;
+      <button class="dr-del" onclick="deleteAlbumPhoto('${esc(p.id)}')" title="削除">✕</button>`;
     list.appendChild(row);
   });
 }
@@ -9648,12 +9650,12 @@ function renderBlockTournament(block, editable=false){
     const display=name||(editable?'':'—');
     if(editable){
       return `<div class="bt-cell${wonClass}">
-        <input class="bt-edit-input" value="${name||''}" placeholder="チーム名"
+        <input class="bt-edit-input" value="${esc(name||'')}" placeholder="チーム名"
           onchange="inlineBracketEdit('${blockId}','${roundName}',${matchIdx},'${side}',this.value)">
         ${scoreStr}
       </div>`;
     }
-    return `<div class="bt-cell${wonClass}">${display}${scoreStr}</div>`;
+    return `<div class="bt-cell${wonClass}">${esc(display)}${scoreStr}</div>`;
   }
 
   // ---- PC横型：SVGコネクタ方式 ----
@@ -9713,10 +9715,10 @@ function renderBlockTournament(block, editable=false){
         const nameA=m.top||'—', nameB=m.bottom||'—';
         if(editable){
           pcHtml+=`<div style="position:absolute;top:${top}px;left:0;width:${COL_W}px;">
-            <div class="bt-cell${wonA}"><input class="bt-edit-input" value="${m.top||''}" placeholder="チーム名"
+            <div class="bt-cell${wonA}"><input class="bt-edit-input" value="${esc(m.top||'')}" placeholder="チーム名"
               onchange="inlineBracketEdit('${block.id}','${r.round}',${mi},'top',this.value)"></div>
             <div class="bt-vs"></div>
-            <div class="bt-cell${wonB}"><input class="bt-edit-input" value="${m.bottom||''}" placeholder="チーム名"
+            <div class="bt-cell${wonB}"><input class="bt-edit-input" value="${esc(m.bottom||'')}" placeholder="チーム名"
               onchange="inlineBracketEdit('${block.id}','${r.round}',${mi},'bottom',this.value)"></div>
           </div>`;
         } else {
@@ -9840,7 +9842,7 @@ function renderBlockTournament(block, editable=false){
       <div class="bt-col-matches" style="position:relative;height:${maxH}px;">
         <div style="position:absolute;top:${fMidY}px;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:flex-start;">
           ${winner
-            ? `<div class="bt-champion">🏆<br>${winner}</div>`
+            ? `<div class="bt-champion">🏆<br>${esc(winner)}</div>`
             : `<div class="bt-cell bt-empty" style="font-size:11px;text-align:center;justify-content:center;">優勝待ち</div>`
           }
         </div>
@@ -9947,7 +9949,7 @@ function populateBlockSelect(){
   if(!sel) return;
   const cur=sel.value;
   sel.innerHTML='<option value="">ブロックを選択</option>'+
-    BLOCKS.map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+    BLOCKS.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
   if(cur) sel.value=cur;
 }
 
@@ -10009,8 +10011,8 @@ function onMatchChange(){
   document.getElementById('gRound').value=isLeague?`${matchNo(block,m)}試合目`:round;
   const firstBatSel=document.getElementById('gFirstBat');
   firstBatSel.innerHTML=
-    `<option value="A">${m.top||'チームA（上）'}（先攻）</option>`+
-    `<option value="B">${m.bottom||'チームB（下）'}（先攻）</option>`;
+    `<option value="A">${esc(m.top||'チームA（上）')}（先攻）</option>`+
+    `<option value="B">${esc(m.bottom||'チームB（下）')}（先攻）</option>`;
   firstBatRow.style.display='flex';
   // 選択した対戦カードに既に結果が登録されている場合、その場で気づけるよう案内する。
   // （別の試合の枠を誤って選ぶと、勝ち上がりが上書きされて表が壊れるため）
@@ -10108,19 +10110,19 @@ function renderGameAdmin(){
     row.innerHTML=`
       <div class="pending-card-header">
         <span class="pending-tag">${esc(roundText(g))}</span>
-        <span style="font-size:10px;color:#aaa;">${g.date}</span>
+        <span style="font-size:10px;color:#aaa;">${esc(g.date)}</span>
         ${g.status==='live'?'<span style="background:#d63384;color:#fff;font-size:10px;padding:1px 7px;border-radius:99px;">📡 速報中</span>':'<span style="background:#28a745;color:#fff;font-size:10px;padding:1px 7px;border-radius:99px;">🏁 試合終了</span>'}
         ${isEditing?'<span style="font-size:10px;color:#1a3260;font-weight:700;">編集中</span>':''}
       </div>
       <div class="pending-info" style="font-size:14px;font-weight:700;margin:.3rem 0;">
-        ${g.teamA} <span style="color:#1a3260;">${totalA}</span>
+        ${esc(g.teamA)} <span style="color:#1a3260;">${totalA}</span>
         <span style="color:#aaa;font-weight:400;font-size:12px;"> vs </span>
-        <span style="color:#1a3260;">${totalB}</span> ${g.teamB}
+        <span style="color:#1a3260;">${totalB}</span> ${esc(g.teamB)}
       </div>
       ${g.scoreA.length?`<div style="font-size:11px;color:#888;margin-top:2px;">
-        ${g.teamA}：${g.scoreA.join('-')}　${g.teamB}：${g.scoreB.join('-')}
+        ${esc(g.teamA)}：${g.scoreA.join('-')}　${esc(g.teamB)}：${g.scoreB.join('-')}
       </div>`:'<div style="font-size:11px;color:#bbb;margin-top:2px;">スコア未登録（途中経過待ち）</div>'}
-      ${g.note?`<div style="font-size:12px;color:#666;margin-top:3px;">${g.note}</div>`:''}
+      ${g.note?`<div style="font-size:12px;color:#666;margin-top:3px;">${esc(g.note)}</div>`:''}
       <div class="pending-actions">
         <button class="btn-approve" onclick="setGameFormMode('edit', GAMES.find(x=>x.id==='${g.id}'))">✏️ 編集</button>
         <button class="btn-reject" style="flex:none;padding:12px 18px;" onclick="deleteGame('${g.id}')">削除</button>
