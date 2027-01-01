@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=30"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=32"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -2426,7 +2426,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
         <div id="cmBox" style="display:none;">
           <div class="cma-now" id="cmNow"></div>
           <div class="cma-w" id="cmTeams"></div>
-          <div class="cma-w"><button type="button" onclick="cmAdd('ヒット！')">ヒット！</button><button type="button" onclick="cmAdd('二塁打！')">二塁打！</button><button type="button" onclick="cmAdd('三塁打！')">三塁打！</button><button type="button" onclick="cmAdd('ホームラン！')">ホームラン！</button><button type="button" onclick="cmAdd('タイムリー！')">タイムリー！</button><button type="button" onclick="cmAdd('四球')">四球</button><button type="button" onclick="cmAdd('盗塁成功！')">盗塁成功！</button><button type="button" onclick="cmAdd('三振！')">三振！</button><button type="button" onclick="cmAdd('ファインプレー！')">ファインプレー！</button><button type="button" onclick="cmAdd('チェンジ')">チェンジ</button><button type="button" onclick="cmAdd('試合開始！')">試合開始！</button><button type="button" onclick="cmAdd('ゲームセット！')">ゲームセット！</button></div>
+          <div class="cma-w"><button type="button" onclick="cmAdd('ヒット！')">ヒット！</button><button type="button" onclick="cmAdd('二塁打！')">二塁打！</button><button type="button" onclick="cmAdd('三塁打！')">三塁打！</button><button type="button" onclick="cmAdd('ホームラン！')">ホームラン！</button><button type="button" onclick="cmAdd('タイムリー！')">タイムリー！</button><button type="button" onclick="cmAdd('追加点！')">追加点！</button><button type="button" onclick="cmAdd('逆転！')">逆転！</button><button type="button" onclick="cmAdd('四球')">四球</button><button type="button" onclick="cmAdd('盗塁成功！')">盗塁成功！</button><button type="button" onclick="cmAdd('三振！')">三振！</button><button type="button" onclick="cmAdd('ファインプレー！')">ファインプレー！</button><button type="button" onclick="cmAdd('チェンジ')">チェンジ</button><button type="button" onclick="cmAdd('試合開始！')">試合開始！</button><button type="button" onclick="cmAdd('ゲームセット！')">ゲームセット！</button></div>
           <textarea id="cmMsg" rows="2" maxlength="60" oninput="cmCount()" placeholder="例：5番、レフト前ヒット！" aria-label="実況の文"></textarea>
           <div class="cma-n" id="cmLeft">あと60文字</div>
           <button type="button" class="ubtn" id="cmSend" onclick="sendComment()">実況を出す</button>
@@ -3224,12 +3224,23 @@ function renderCommentAdmin(){
   document.getElementById('cmList').innerHTML=gameComments(g.id).reverse().map(c=>`<li><span><small>${esc(c.inning)} ${cmTime(c)}</small>${esc(c.msg)}</span><button type="button" data-c="${esc(c.id)}" onclick="deleteComment(this.dataset.c)">消す</button></li>`).join('')||'<li class="none">まだありません</li>';
 }
 function cmPick(){ try{ localStorage.setItem('hk_cm_game',document.getElementById('cmGame').value); }catch(e){} document.getElementById('cmStatus').textContent=''; renderCommentAdmin(); }
-function cmAdd(w){ const i=document.getElementById('cmMsg'); i.value=(i.value+w).slice(0,60); cmCount(); }
+// ボタンの言葉のあとに文が続くときは「！」を外してつなぐ（例：タイムリー！＋追加点！→タイムリーで追加点！、逆転！＋ホームラン！→逆転ホームラン！）。手で打った言葉の「！」はそのまま
+function cmJoin(t){
+  const hit='ヒット|二塁打|三塁打|ホームラン|タイムリー', run='追加点|逆転', words=hit+'|'+run+'|盗塁成功|三振|ファインプレー|試合開始|ゲームセット';
+  return t.replace(new RegExp('('+words+')！(?=[^！!？?」』）)])','g'),(m,w,at,all)=>{
+      const next=all.slice(at+m.length), starts=p=>new RegExp('^('+p+')').test(next);
+      if(/^[ぁ-ん、。]/.test(next)) return w;
+      if(starts(run)&&new RegExp('^('+hit+'|盗塁成功)$').test(w)) return w+'で';
+      if(w==='逆転'&&starts(hit)) return w;
+      return w+'、';
+    }).replace(new RegExp('四球(?=('+run+'))','g'),'四球で').replace(new RegExp('(四球|チェンジ)(?=('+words+'|四球|チェンジ))','g'),'$1、');
+}
+function cmAdd(w){ const i=document.getElementById('cmMsg'); i.value=cmJoin(i.value+w).slice(0,60); cmCount(); }
 function cmCount(){ document.getElementById('cmLeft').textContent='あと'+(60-document.getElementById('cmMsg').value.length)+'文字'; }
 function cmScore(){ const g=cmGame(); if(g) setGameFormMode('edit',g); }
 function newUuid(){ const b=crypto.getRandomValues(new Uint8Array(16)); b[6]=b[6]&15|64; b[8]=b[8]&63|128; const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join(''); return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-'); }
 async function sendComment(){
-  const g=cmGame(), i=document.getElementById('cmMsg'), msg=i.value.replace(/\s+/g,' ').trim(), st=document.getElementById('cmStatus'), btn=document.getElementById('cmSend');
+  const g=cmGame(), i=document.getElementById('cmMsg'), msg=cmJoin(i.value.replace(/\s+/g,' ').trim()).slice(0,60), st=document.getElementById('cmStatus'), btn=document.getElementById('cmSend');
   if(!g||btn.disabled) return; if(!msg){ st.textContent='ひとこと入れてください。'; return; }
   btn.disabled=true; st.textContent='送っています…'; let error=null;
   const row={id:newUuid(),game_id:g.id,inning:gameInning(g),msg};
@@ -4494,7 +4505,7 @@ async function downloadInfoTemplate(){
     ['会場','東部グラウンド'],
     ['当日：7:45〜8:15','受付'],
     ['試合時刻A級：準決勝 1','9:30〜11:00'],
-    ['試合の流れ：1','試合開始の10分前に、オーダー表を交換'],
+    ['試合の流れ：試合前1','試合開始の10分前に、オーダー表を交換'],
     ['催し：遠投','チームの代表選手で競います'],
     ['A級ルール：試合時間','90分'],
     ['A級ルール：同点のとき','タイブレークを2回まで。それでも同点なら抽選'],
@@ -8986,8 +8997,8 @@ function infoDayHtml(day,times,flow){
   let h='';
   if(day.length) h+='<section class="ru"><div class="sl">当日の流れ</div><ol class="tl">'+day.map(x=>{ const [t,...sub]=String(x[1]).split(/\r\n|\n/).map(v=>v.trim()).filter(Boolean); return '<li><time>'+esc(x[0])+'</time><div><b>'+esc(t||'')+'</b>'+sub.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></li>'; }).join('')+'</ol></section>';
   if(times.length) h+='<section class="ru"><div class="sl">試合の時刻</div><div class="tt2">'+[...new Set(times.map(x=>x[0]))].map(n=>'<div><h3>'+esc(n)+'</h3><dl>'+times.filter(x=>x[0]===n).map(x=>'<div><dt>'+esc(x[1]).replace(/\s+(?=第)/g,'<br>').replace(/\((\d{1,2})\)/g,(_,n)=>noHtml(n))+'</dt><dd>'+esc(x[2])+'</dd></div>').join('')+'</dl></div>').join('')+'</div></section>';
-  // 試合の流れ：項目名が「試合の流れ：1」の形。内容の1行目が見出し、2行目からが説明
-  if(flow.length) h+='<section class="ru"><div class="sl">1試合の流れ</div><ol class="fl">'+flow.map((v,i)=>{ const [t,...sub]=String(v).split(/\r\n|\n/).map(x=>x.trim()).filter(Boolean); return '<li><i aria-hidden="true">'+(i+1)+'</i><div><b>'+esc(t||'')+'</b>'+sub.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></li>'; }).join('')+'</ol></section>';
+  // 試合の流れ：項目名が「試合の流れ：試合前1」の形。数字の前が同じものを、ひとつのくくりにまとめる。内容の1行目が見出し、2行目からが説明
+  if(flow.length) h+='<section class="ru"><div class="sl">1試合の流れ</div>'+[...new Set(flow.map(x=>x[0]))].map(n=>(n?'<h3>'+esc(n)+'</h3>':'')+'<ol class="fl">'+flow.filter(x=>x[0]===n).map((x,i)=>{ const [t,...sub]=String(x[1]).split(/\r\n|\n/).map(v=>v.trim()).filter(Boolean); return '<li><i aria-hidden="true">'+(i+1)+'</i><div><b>'+esc(t||'')+'</b>'+sub.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></li>'; }).join('')+'</ol>').join('')+'</section>';
   return h;
 }
 function infoEventsHtml(events){
@@ -9004,7 +9015,7 @@ function renderTournamentInfo(items){
     const k=String(it.key||''), v=String(it.val==null?'':it.val), head='<div class="if-k"><span aria-hidden="true">'+infoIcon(k)+'</span>'+esc(k)+'</div>';
     const nk=k.normalize('NFKC').replace(/~/g,'〜'), sp=nk.match(/^(当日|催し|試合の流れ|試合時刻(.*?))\s*:\s*(.+)$/);
     if(nk.trim()==='仮'){ kari=v.trim(); return; } // 項目名「仮」：まだ案であることの知らせ。行を消すと出なくなる
-    if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else if(sp[1]==='試合の流れ') flow.push(v); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
+    if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else if(sp[1]==='試合の流れ') flow.push([sp[3].replace(/\s*\d+\s*$/,'').trim(),v]); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
     const gd=nk.match(/^グラウンド\s*:\s*(.+)$/); if(gd){ grounds.push([gd[1].trim(),v]); return; }
     const ru=k.normalize('NFKC').match(/^(.*?)ルール\s*[:\/]\s*(.+)$/); if(ru){ rules.push([ru[1].trim()||'共通',ru[2].trim(),v]); return; }
     if(k==='大会名') return; // 大会名はトップとページ上部で分かるため、一覧の最後にまとめる
