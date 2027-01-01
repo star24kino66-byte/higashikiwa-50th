@@ -21,7 +21,7 @@
 <script>
 // ?demo=1 を付けて開くと「見本モード」。架空の協賛・写真・メッセージを表示し、保存はしない（demo/demo.js）
 const DEMO=/[?&]demo=1(&|$)/.test(location.search);
-if(DEMO) document.write('<script src="demo/demo.js?v=28"><\/script>');
+if(DEMO) document.write('<script src="demo/demo.js?v=29"><\/script>');
 </script>
 <script>
 const SUPABASE_URL = 'https://imaaemmldqqjiealaqxc.supabase.co';
@@ -1647,6 +1647,8 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 @media(max-width:350px){html.uni .lk-t tbody th{font-size:12px}html.uni .lk-t th,html.uni .lk-t td{padding-left:1px;padding-right:1px}}
 .pl{flex:none;display:inline-block;padding:1px 8px;border:1.5px solid currentColor;font-size:13px;font-weight:700;line-height:1.45;white-space:nowrap;letter-spacing:.01em;} .bk-pl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;font-size:15px;color:var(--sbd,#16264a);} .bk-pl b{margin-right:3px;font-size:14px;} .bk-pl .pl{font-size:15px;} .gb-h .pl{color:#1a3260;} html.uni .lk>b small.pp{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.35;color:#42506d;letter-spacing:0;} .gdl dd{display:flex;flex-wrap:wrap;gap:6px;} .lmn{flex-wrap:nowrap;} @media(max-width:400px){.lv-m{gap:6px !important;} .lv-m .pl{padding:1px 5px;font-size:12.5px;}}
 .lv-m>*,.gb-h>*{flex:none;white-space:nowrap;} .gb-h{flex-wrap:wrap;row-gap:4px;} .gdl{margin-bottom:26px;}
+.fl{list-style:none;margin:0;padding:0;} .fl li{display:flex;gap:14px;padding:14px 2px;border-bottom:2px solid var(--ln,#e3e7f0);} .fl i{flex:none;width:30px;height:30px;background:#16264a;color:#fff;font:700 19px/30px var(--f-num);text-align:center;} .fl li>div{min-width:0;} .fl b{display:block;font-size:17px;line-height:1.55;color:#16264a;} .fl span{display:block;margin-top:3px;font-size:15px;line-height:1.7;color:#42506d;}
+.if-kari{align-items:flex-start;margin:0 0 18px;} #infoBlocks{margin-top:2.2rem;}
 @media(max-width:460px){.lv-m.two{flex-wrap:wrap;row-gap:3px;} .lv-m.two em{order:1;} .lv-m.two::after{content:'';flex:0 0 100%;height:0;order:1;} .lv-m.two em~*,.lv-m.two :is(.pl,.tb,.lv-j){order:2;}}
 @media(max-width:360px){.lv-g:not(.champ) .lv-m{flex-wrap:wrap;row-gap:3px;} .lv-m em{order:1;} .lv-g:not(.champ) .lv-m::after{content:'';flex:0 0 100%;height:0;order:1;} .lv-m :is(.pl,.tb,.lv-j){order:2;}}
 </style>
@@ -4487,6 +4489,7 @@ async function downloadInfoTemplate(){
     ['会場','東部グラウンド'],
     ['当日：7:45〜8:15','受付'],
     ['試合時刻A級：準決勝 1','9:30〜11:00'],
+    ['試合の流れ：1','試合開始の10分前に、オーダー表を交換'],
     ['催し：遠投','チームの代表選手で競います'],
     ['A級ルール：試合時間','90分'],
     ['A級ルール：同点のとき','タイブレーク（無死一・二塁から）'],
@@ -8974,10 +8977,16 @@ function infoRulesHtml(rules){
   return '<section class="ru"><div class="sl">試合のルール</div>'+g.map(n=>'<h3>'+esc(n)+'</h3><dl>'+rules.filter(x=>x[0]===n).map(x=>'<div><dt>'+esc(x[1])+'</dt><dd>'+infoValueHtml(x[2])+'</dd></div>').join('')+'</dl>').join('')+'</section>';
 }
 // 当日の流れ・試合の時刻・催し：項目名が「当日：8:30」「試合時刻A級：準決勝」「催し：遠投」の形なら、それぞれの欄にまとめる
-function infoDayHtml(day,times,events){
+function infoDayHtml(day,times,flow){
   let h='';
   if(day.length) h+='<section class="ru"><div class="sl">当日の流れ</div><ol class="tl">'+day.map(x=>{ const [t,...sub]=String(x[1]).split(/\r\n|\n/).map(v=>v.trim()).filter(Boolean); return '<li><time>'+esc(x[0])+'</time><div><b>'+esc(t||'')+'</b>'+sub.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div></li>'; }).join('')+'</ol></section>';
   if(times.length) h+='<section class="ru"><div class="sl">試合の時刻</div><div class="tt2">'+[...new Set(times.map(x=>x[0]))].map(n=>'<div><h3>'+esc(n)+'</h3><dl>'+times.filter(x=>x[0]===n).map(x=>'<div><dt>'+esc(x[1]).replace(/\s+(?=第)/g,'<br>').replace(/\((\d{1,2})\)/g,(_,n)=>noHtml(n))+'</dt><dd>'+esc(x[2])+'</dd></div>').join('')+'</dl></div>').join('')+'</div></section>';
+  // 試合の流れ：項目名が「試合の流れ：1」の形。内容の1行目が見出し、2行目からが説明
+  if(flow.length) h+='<section class="ru"><div class="sl">1試合の流れ</div><ol class="fl">'+flow.map((v,i)=>{ const [t,...sub]=String(v).split(/\r\n|\n/).map(x=>x.trim()).filter(Boolean); return '<li><i aria-hidden="true">'+(i+1)+'</i><div><b>'+esc(t||'')+'</b>'+sub.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></li>'; }).join('')+'</ol></section>';
+  return h;
+}
+function infoEventsHtml(events){
+  let h='';
   if(events.length) h+='<section class="ru"><div class="sl">催し</div><dl>'+events.map(x=>'<div class="ev"><dt>'+esc(x[0])+'</dt><dd>'+infoValueHtml(x[1])+'</dd></div>').join('')+'</dl></section>';
   return h;
 }
@@ -8985,11 +8994,12 @@ function infoDayHtml(day,times,events){
 function renderTournamentInfo(items){
   const el=document.getElementById('tournamentInfoBody');
   if(!el) return;
-  const rest=[], tiles=[], rules=[], day=[], times=[], events=[], grounds=[]; let wide='';
+  const rest=[], tiles=[], rules=[], day=[], times=[], events=[], grounds=[], flow=[]; let wide='', kari='';
   items.forEach(it=>{
     const k=String(it.key||''), v=String(it.val==null?'':it.val), head='<div class="if-k"><span aria-hidden="true">'+infoIcon(k)+'</span>'+esc(k)+'</div>';
-    const nk=k.normalize('NFKC').replace(/~/g,'〜'), sp=nk.match(/^(当日|催し|試合時刻(.*?))\s*:\s*(.+)$/);
-    if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
+    const nk=k.normalize('NFKC').replace(/~/g,'〜'), sp=nk.match(/^(当日|催し|試合の流れ|試合時刻(.*?))\s*:\s*(.+)$/);
+    if(nk.trim()==='仮'){ kari=v.trim(); return; } // 項目名「仮」：まだ案であることの知らせ。行を消すと出なくなる
+    if(sp){ if(sp[1]==='当日') day.push([sp[3].trim(),v]); else if(sp[1]==='催し') events.push([sp[3].trim(),v]); else if(sp[1]==='試合の流れ') flow.push(v); else times.push([sp[2].trim()||'試合',sp[3].trim(),v]); return; }
     const gd=nk.match(/^グラウンド\s*:\s*(.+)$/); if(gd){ grounds.push([gd[1].trim(),v]); return; }
     const ru=k.normalize('NFKC').match(/^(.*?)ルール\s*[:\/]\s*(.+)$/); if(ru){ rules.push([ru[1].trim()||'共通',ru[2].trim(),v]); return; }
     if(k==='大会名') return; // 大会名はトップとページ上部で分かるため、一覧の最後にまとめる
@@ -9004,7 +9014,7 @@ function renderTournamentInfo(items){
   });
   if(tiles.length%2) tiles[tiles.length-1]=tiles[tiles.length-1].replace('class="if-tile"','class="if-tile" style="grid-column:1/-1;min-height:0;"');
   const name=items.find(it=>it.key==='大会名'); if(name) rest.unshift([name.key,name.val]);
-  el.innerHTML='<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+(grounds.length?'<section class="ru"><div class="sl">グラウンドの割り当て</div><dl class="gdl">'+grounds.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+String(x[1]).split(/[、,]/).map(p=>p.trim()).filter(Boolean).map(placeTag).join('')+'</dd></div>').join('')+'</dl></section>':'')+'<div id="infoBlocks" class="sc" style="display:none;"></div>'+infoDayHtml(day,times,events)+infoRulesHtml(rules);
+  el.innerHTML=(kari?'<p class="bk-t if-kari"><b>仮</b><span>'+esc(kari)+'</span></p>':'')+'<div class="if-grid">'+wide+tiles.join('')+'</div>'+(rest.length?'<div class="sc if-list">'+rest.map(([k,v])=>'<div class="if-row"><span class="if-ic" aria-hidden="true">'+(k==='大会名'?icon('ball'):infoIcon(k))+'</span><div><div class="if-k">'+esc(k)+'</div><div class="if-v">'+infoValueHtml(v)+'</div></div></div>').join('')+'</div>':'')+(grounds.length?'<section class="ru"><div class="sl">グラウンドの割り当て</div><dl class="gdl">'+grounds.map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+String(x[1]).split(/[、,]/).map(p=>p.trim()).filter(Boolean).map(placeTag).join('')+'</dd></div>').join('')+'</dl></section>':'')+infoDayHtml(day,times,flow)+infoRulesHtml(rules)+'<div id="infoBlocks" class="sc" style="display:none;"></div>'+infoEventsHtml(events);
   renderInfoBlocks(true);
 }
 
