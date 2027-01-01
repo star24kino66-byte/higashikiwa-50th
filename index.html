@@ -1650,6 +1650,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
 .lv-m>*,.gb-h>*{flex:none;white-space:nowrap;} .gb-h{flex-wrap:wrap;row-gap:4px;} .gdl{margin-bottom:26px;}
 .fl{list-style:none;margin:0;padding:0;} .fl li{display:flex;gap:14px;padding:14px 2px;border-bottom:2px solid var(--ln,#e3e7f0);} .fl i{flex:none;width:30px;height:30px;background:#16264a;color:#fff;font:700 19px/30px var(--f-num);text-align:center;} .fl li>div{min-width:0;} .fl b{display:block;font-size:17px;line-height:1.55;color:#16264a;} .fl span{display:block;margin-top:3px;font-size:15px;line-height:1.7;color:#42506d;}
 .bk-box dl{margin:0 0 16px;} .bk-box dl>div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #dfe4ee;} .bk-box dt{flex:0 0 7em;font-size:14.5px;color:#42506d;} .bk-box dd{flex:1;min-width:0;margin:0;font-size:15.5px;font-weight:700;color:#16264a;} .bk-box p{margin:14px 0 0;font-size:14.5px;line-height:1.8;color:#33405c;} #bkStatus{margin-top:10px;font-size:15px;line-height:1.7;color:#16264a;}
+#bkDl{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid #16264a;background:#fff;color:#16264a;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer;} #bkPick:disabled,#bkDl:disabled{opacity:.45;} #bkHow{margin-top:14px;padding:12px 14px;background:#f2f4f9;} #bkHow:empty{display:none;} #bkHow b{color:#16264a;font-size:15px;} #bkHow p{margin:6px 0 0;} #bkHow span{overflow-wrap:anywhere;}
 #bkNudge{margin:0 0 16px;padding:14px 16px;border:2px solid #d61f77;background:#fff;} #bkNudge[hidden]{display:none;} #bkNudge p{margin:0 0 10px;font-size:15px;line-height:1.7;color:#16264a;} #bkNudge button{width:100%;min-height:48px;border:0;background:#d61f77;color:#fff;font:700 16px/1.4 inherit;font-family:inherit;cursor:pointer;} #bkNudge button:disabled{opacity:.6;}
 .if-kari{align-items:flex-start;margin:0 0 18px;} #infoBlocks{margin-top:2.2rem;}
 @media(max-width:460px){.lv-m.two{flex-wrap:wrap;row-gap:3px;} .lv-m.two em{order:1;} .lv-m.two::after{content:'';flex:0 0 100%;height:0;order:1;} .lv-m.two em~*,.lv-m.two :is(.pl,.tb,.lv-j){order:2;}}
@@ -2227,7 +2228,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
         <button class="admin-close" onclick="adminLogout()">🔓 ログアウト</button>
       </div>
     </div>
-    <div id="bkNudge" role="status" hidden><p></p><button type="button" onclick="saveAllData(this)">今すぐ全データを保存</button></div>
+    <div id="bkNudge" role="status" hidden><p></p><button type="button" onclick="document.getElementById('bkTab').click()">データの保存を開く</button></div>
     <div class="admin-tabs">
       <div class="admin-tab-group"><span class="admin-tab-group-label">📷 フォトベスト9</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'pendingPhotos')">未承認写真 <span class="pending-count" id="photoCount">0</span></button><button class="admin-tab" onclick="switchAdminTab(this,'approvedPhotos')">承認済写真</button><button class="admin-tab" onclick="switchAdminTab(this,'bestNineAdmin')" style="grid-column:span 2;">🏆 ベスト9選定</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">💬 応援メッセージ</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'pendingCheers')">未承認メッセージ <span class="pending-count" id="cheerCount">0</span></button><button class="admin-tab" onclick="switchAdminTab(this,'approvedCheers')">承認済メッセージ</button></div></div>
@@ -2236,7 +2237,7 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
       <div class="admin-tab-group"><span class="admin-tab-group-label">⚾ ホームランチャレンジ</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'gameRankAdmin');renderGameRankAdmin();">🏅 順位の管理</button></div></div>
       <div class="admin-tab-group"><span class="admin-tab-group-label">👥 選手・大会情報</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'csvAdmin')">👥 選手登録</button><button class="admin-tab" onclick="switchAdminTab(this,'infoAdmin')">⚙️ 大会設定</button><button class="admin-tab" onclick="switchAdminTab(this,'teamLinkAdmin')">🔗 チーム入力リンク</button><button class="admin-tab" onclick="switchAdminTab(this,'rosterPendingAdmin')">📋 名簿承認待ち <span class="pending-count" id="rosterPendingCount">0</span></button></div></div>
       <div class="admin-tab-group" id="donationAdminTabGroup"><span class="admin-tab-group-label">💰 寄付金・協賛</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'donationAdmin')">💰 寄付金管理</button><button class="admin-tab" onclick="switchAdminTab(this,'albumAdmin')">🖼 活動アルバム</button></div></div>
-      <div class="admin-tab-group"><span class="admin-tab-group-label">⚙️ サイト設定</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'periodAdmin')">⏰ 期間設定</button><button class="admin-tab" id="bkTab" onclick="switchAdminTab(this,'backupAdmin');loadBackupStatus();">💾 データの保存</button></div></div>
+      <div class="admin-tab-group"><span class="admin-tab-group-label">⚙️ サイト設定</span><div class="admin-tab-group-btns"><button class="admin-tab" onclick="switchAdminTab(this,'periodAdmin')">⏰ 期間設定</button><button class="admin-tab" id="bkTab" onclick="switchAdminTab(this,'backupAdmin');loadBackupStatus();prepareBackup();">💾 データの保存</button></div></div>
     </div>
     <div class="admin-modal-backdrop" id="adminModalBackdrop" onclick="closeAdminModal()"></div>
     <div class="admin-section" id="pendingPhotos"><div id="pendingPhotoList"></div></div>
@@ -2565,8 +2566,10 @@ html.uni .lv-j{padding:0 9px;background:var(--sbd);color:#fff;font-size:13px;fon
         <div class="admin-form-title">データの保存</div>
         <div class="bk-box">
           <dl><div><dt>自動の控え</dt><dd id="bkAuto">確認中…</dd></div><div><dt>端末への保存</dt><dd id="bkExport">確認中…</dd></div></dl>
-          <button type="button" class="ubtn" id="bkBtn" onclick="saveAllData(this)">全データを保存</button>
+          <button type="button" class="ubtn" id="bkPick" onclick="saveBackup(true)" disabled>保存先を選んで保存</button>
+          <button type="button" id="bkDl" onclick="saveBackup(false)" disabled>「ダウンロード」に保存</button>
           <div id="bkStatus" role="status"></div>
+          <div id="bkHow"></div>
           <p>名簿、試合結果、実況、寄付者、応援メッセージ、スピード、大会要綱などを、1つのファイルにまとめてこの端末に保存します。データが消えたときは、このファイルから元に戻せます。</p>
           <p><b>このファイルには、選手の名前や寄付の金額が入っています。</b>ほかの人に送ったり、公開の場所に置いたりしないでください。</p>
           <p>写真そのものは入りません。選手の写真は「選手登録」の④から保存できます。</p>
@@ -6425,18 +6428,42 @@ async function loadBackupStatus(){
   const need=!!data&&(!data.export_at||Date.now()-new Date(data.export_at)>bkEvery()*86400000); n.hidden=!need;
   if(need) n.querySelector('p').textContent=data.export_at?`全データの保存から${Math.floor((Date.now()-new Date(data.export_at))/86400000)}日たちました。もう一度保存しておきましょう。`:'全データをまだ端末に保存していません。消えたときに備えて、保存しておきましょう。';
 }
-async function saveAllData(btn){
-  const st=document.getElementById('bkStatus'), np=document.querySelector('#bkNudge p'), say=t=>{ st.textContent=t; if(!document.getElementById('bkNudge').hidden) np.textContent=t; };
-  if(btn.disabled) return; btn.disabled=true; say('まとめています…');
+// 保存先を選ぶ画面は、ボタンを押した直後でないと開けない。そのため、この欄を開いたときに先にまとめておく
+let _bkFile=null, _bkInfo='', _bkMade=0;
+const _bkIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), _bkAndroid=/Android/.test(navigator.userAgent);
+function bkCanShare(f){ try{ return !!(navigator.canShare&&navigator.canShare({files:[f]})); }catch(e){ return false; } }
+function bkSay(t){ document.getElementById('bkStatus').textContent=t; }
+async function prepareBackup(){
+  if(DEMO){ bkSay('見本の画面なので、保存はできません。'); return; }
+  const pick=document.getElementById('bkPick'), dl=document.getElementById('bkDl'); pick.disabled=dl.disabled=true; _bkFile=null; bkSay('まとめています…');
   try{
     const {data,error}=await withTimeout(sb.rpc('export_backup'),60000);
     if(error||!data||!data.data) throw error||new Error('empty');
-    const d=new Date(Date.now()+9*3600000).toISOString(), name='東岐波50周年_データ控え_'+d.slice(0,10).replace(/-/g,'')+'_'+d.slice(11,16).replace(':','')+'.json';
-    const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
-    const c=data.counts||{}; await loadBackupStatus();
-    say(`保存しました。チーム${c.teams||0}、試合${c.games||0}、寄付・協賛${c.donors||0}、応援${c.messages||0}、写真の情報${c.photos||0}、スピード${c.speed_records||0}件が入っています。`);
-  }catch(e){ console.error('全データの保存エラー:',e&&e.message||e); say('保存できませんでした。ログインし直して、もう一度押してください。'); }
-  btn.disabled=false;
+    const d=new Date(Date.now()+9*3600000).toISOString(), name='東岐波50周年_データ控え_'+d.slice(0,10).replace(/-/g,'')+'_'+d.slice(11,16).replace(':','')+'.txt';
+    _bkFile=new File([JSON.stringify(data)],name,{type:'text/plain'}); _bkMade=Date.now(); const c=data.counts||{};
+    _bkInfo=`チーム${c.teams||0}、試合${c.games||0}、寄付・協賛${c.donors||0}、応援${c.messages||0}、写真の情報${c.photos||0}、スピード${c.speed_records||0}件`;
+    const can=!!window.showSaveFilePicker||bkCanShare(_bkFile); pick.style.display=can?'':'none'; pick.disabled=dl.disabled=false; bkSay('準備ができました。'+_bkInfo+'が入ります。');
+    document.getElementById('bkHow').innerHTML=!can?`<p>${_bkIOS?'「ファイル」アプリの「ダウンロード」':_bkAndroid?'「Files」（ファイル）アプリの「ダウンロード」':'パソコンの「ダウンロード」フォルダ'}に入ります。入れたい場所を選ぶときは、${_bkIOS?'Safari':'Chrome'}でこのサイトを開いてください。</p><p>ファイルの名前：<span>${esc(name)}</span></p>`:'<b>保存先の選び方</b>'+(_bkIOS?'<p>「保存先を選んで保存」を押す →「<b>“ファイル”に保存</b>」→ 入れたい場所（iCloud Driveなど）を選ぶ →「保存」</p><p>「ダウンロード」に保存したときは、「ファイル」アプリの「ダウンロード」に入ります。</p>':_bkAndroid?'<p>「保存先を選んで保存」を押す → 入れたい場所（ドライブ、ダウンロードなど）を選ぶ →「保存」</p><p>「ダウンロード」に保存したときは、「Files」（ファイル）アプリの「ダウンロード」に入ります。</p>':'<p>「保存先を選んで保存」を押す → 入れたいフォルダを選ぶ →「保存」</p><p>「ダウンロード」に保存したときは、パソコンの「ダウンロード」フォルダに入ります。</p>')+`<p>ファイルの名前：<span>${esc(name)}</span></p>`;
+  }catch(e){ console.error('全データの準備エラー:',e&&e.message||e); bkSay('データをまとめられませんでした。ログインし直して、もう一度開いてください。'); }
+}
+async function saveBackup(choose){
+  const f=_bkFile; if(!f) return;
+  if(Date.now()-_bkMade>600000){ await prepareBackup(); if(_bkFile) bkSay('時間がたったので、新しくまとめ直しました。もう一度押してください。'); return; }
+  let where='';
+  try{
+    if(choose){
+      if(window.showSaveFilePicker){
+        const h=await window.showSaveFilePicker({suggestedName:f.name,types:[{description:'データの控え',accept:{'text/plain':['.txt']}}]}), w=await h.createWritable(); await w.write(f); await w.close(); where='選んだ場所に「'+h.name+'」を';
+      }else{ await navigator.share({files:[f]}); where='選んだ場所に'; }
+    }else{
+      const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); where='「ダウンロード」に';
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError'){ bkSay('保存をやめました。まだ保存されていません。'); return; }
+    console.error('控えの保存エラー:',e&&e.message||e); bkSay('保存先を選ぶ画面を開けませんでした。「ダウンロード」に保存 を使ってください。'); return;
+  }
+  try{ await withTimeout(sb.rpc('mark_backup_saved'),10000); }catch(e){}
+  await loadBackupStatus(); bkSay(where+'保存しました。');
 }
 async function adminLogout(){
   if(!confirm('ログアウトしますか？')) return;
